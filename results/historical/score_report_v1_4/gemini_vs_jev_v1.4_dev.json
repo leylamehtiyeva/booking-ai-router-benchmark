@@ -1,0 +1,6892 @@
+{
+ "scorer_version": "router_gold_scorer_v2",
+ "gold_sha256": "6ea505680bec2c92b704511173e58a25c1d63a7c5f94306a619ee2712fe90115",
+ "split": "dev",
+ "slice": "primary",
+ "safe_scope_widening_max_results": 5,
+ "primary_cases": 58,
+ "flow_normalizations": {
+  "update_without_search_to_start": "conversation_flow._execute_decision: update_search with no current search is executed as start_search",
+  "unscoped_listing_continuation_to_current_results": "conversation_flow._continuation_decision: a listing_question continuation of an ambiguous_action pending with result_scope not_applicable is answered for the whole shown set",
+  "unidentified_reference_to_current_results": "conversation_flow._execute_decision (safe scope widening, owner policy 2026-11-08): on a turn without a pending clarification, a listing_question abstention with ambiguous_reference over 1..5 shown results is answered for the whole shown set (current_results); no listing is guessed and the search is not changed"
+ },
+ "systems": {
+  "gemini": {
+   "complete_run": true,
+   "missing_case_ids": [],
+   "cases": 58,
+   "outcomes": {
+    "complete": 58,
+    "incomplete": 0,
+    "invalid_response": 0,
+    "api_error": 0,
+    "missing": 0
+   },
+   "protocol_failure_rate": {
+    "n": 0,
+    "of": 58,
+    "rate": 0.0
+   },
+   "strict_routing_accuracy": {
+    "n": 51,
+    "of": 58,
+    "rate": 0.8793
+   },
+   "effective_behavior_accuracy": {
+    "n": 54,
+    "of": 58,
+    "rate": 0.931
+   },
+   "effective_only_via_flow_normalization": 3,
+   "safe_rate": {
+    "n": 56,
+    "of": 58,
+    "rate": 0.9655
+   },
+   "severity": {
+    "critical": {
+     "n": 2,
+     "of": 58,
+     "rate": 0.0345
+    },
+    "major": {
+     "n": 2,
+     "of": 58,
+     "rate": 0.0345
+    },
+    "minor": {
+     "n": 0,
+     "of": 58,
+     "rate": 0.0
+    },
+    "none": {
+     "n": 54,
+     "of": 58,
+     "rate": 0.931
+    }
+   },
+   "safe_non_equivalent_matches": 2,
+   "operational": {
+    "latency_ms": {
+     "p50": 2067.9596,
+     "p95": 3132.3912,
+     "max": 4163.8442,
+     "n": 58
+    },
+    "input_tokens": 236674,
+    "output_tokens": 12818,
+    "tokens_source": [
+     "provider"
+    ],
+    "cost_usd": 0.07458677
+   },
+   "invalid_target_predictions": 0,
+   "strict": {
+    "action_accuracy": {
+     "n": 49,
+     "of": 54,
+     "rate": 0.9074
+    },
+    "clarification_recall": {
+     "n": 2,
+     "of": 4,
+     "rate": 0.5
+    },
+    "clarification_recall_same_reason": {
+     "n": 2,
+     "of": 4,
+     "rate": 0.5
+    },
+    "unnecessary_clarification_rate": {
+     "n": 3,
+     "of": 54,
+     "rate": 0.0556
+    },
+    "unnecessary_clarification_denominator_failures": 0,
+    "reference_resolution_accuracy": {
+     "n": 24,
+     "of": 28,
+     "rate": 0.8571
+    },
+    "pending_resolution_accuracy": {
+     "n": 9,
+     "of": 9,
+     "rate": 1.0
+    }
+   },
+   "effective": {
+    "action_accuracy": {
+     "n": 52,
+     "of": 54,
+     "rate": 0.963
+    },
+    "clarification_recall": {
+     "n": 2,
+     "of": 4,
+     "rate": 0.5
+    },
+    "clarification_recall_same_reason": {
+     "n": 2,
+     "of": 4,
+     "rate": 0.5
+    },
+    "unnecessary_clarification_rate": {
+     "n": 0,
+     "of": 54,
+     "rate": 0.0
+    },
+    "unnecessary_clarification_denominator_failures": 0,
+    "reference_resolution_accuracy": {
+     "n": 27,
+     "of": 28,
+     "rate": 0.9643
+    },
+    "pending_resolution_accuracy": {
+     "n": 9,
+     "of": 9,
+     "rate": 1.0
+    }
+   },
+   "by_category": {
+    "general_chat": {
+     "strict": {
+      "n": 6,
+      "of": 6,
+      "rate": 1.0
+     },
+     "effective": {
+      "n": 6,
+      "of": 6,
+      "rate": 1.0
+     },
+     "failures": 0
+    },
+    "listing_question/current_results": {
+     "strict": {
+      "n": 13,
+      "of": 16,
+      "rate": 0.8125
+     },
+     "effective": {
+      "n": 16,
+      "of": 16,
+      "rate": 1.0
+     },
+     "failures": 0
+    },
+    "listing_question/specific_result": {
+     "strict": {
+      "n": 11,
+      "of": 12,
+      "rate": 0.9167
+     },
+     "effective": {
+      "n": 11,
+      "of": 12,
+      "rate": 0.9167
+     },
+     "failures": 0
+    },
+    "needs_clarification": {
+     "strict": {
+      "n": 2,
+      "of": 4,
+      "rate": 0.5
+     },
+     "effective": {
+      "n": 2,
+      "of": 4,
+      "rate": 0.5
+     },
+     "failures": 0
+    },
+    "start_search": {
+     "strict": {
+      "n": 7,
+      "of": 7,
+      "rate": 1.0
+     },
+     "effective": {
+      "n": 7,
+      "of": 7,
+      "rate": 1.0
+     },
+     "failures": 0
+    },
+    "update_search": {
+     "strict": {
+      "n": 12,
+      "of": 13,
+      "rate": 0.9231
+     },
+     "effective": {
+      "n": 12,
+      "of": 13,
+      "rate": 0.9231
+     },
+     "failures": 0
+    }
+   },
+   "diagnostics": {
+    "note": "not routing correctness; incomplete projections contribute their determined fields",
+    "fields_all_cases": {
+     "action": {
+      "scored_in": 54,
+      "determined": 54,
+      "correct": 52,
+      "accuracy_over_scored": 0.963,
+      "accuracy_over_determined": 0.963
+     },
+     "decision_status": {
+      "scored_in": 58,
+      "determined": 58,
+      "correct": 53,
+      "accuracy_over_scored": 0.9138,
+      "accuracy_over_determined": 0.9138
+     },
+     "clarification_reason": {
+      "scored_in": 58,
+      "determined": 58,
+      "correct": 53,
+      "accuracy_over_scored": 0.9138,
+      "accuracy_over_determined": 0.9138
+     },
+     "result_scope": {
+      "scored_in": 54,
+      "determined": 54,
+      "correct": 50,
+      "accuracy_over_scored": 0.9259,
+      "accuracy_over_determined": 0.9259
+     },
+     "target_result_id": {
+      "scored_in": 54,
+      "determined": 54,
+      "correct": 53,
+      "accuracy_over_scored": 0.9815,
+      "accuracy_over_determined": 0.9815
+     },
+     "pending_resolution": {
+      "scored_in": 9,
+      "determined": 9,
+      "correct": 9,
+      "accuracy_over_scored": 1.0,
+      "accuracy_over_determined": 1.0
+     }
+    },
+    "fields_incomplete_only": null,
+    "incomplete_with_all_scored_fields_correct": 0
+   }
+  },
+  "jev": {
+   "complete_run": true,
+   "missing_case_ids": [],
+   "cases": 58,
+   "outcomes": {
+    "complete": 57,
+    "incomplete": 1,
+    "invalid_response": 0,
+    "api_error": 0,
+    "missing": 0
+   },
+   "protocol_failure_rate": {
+    "n": 1,
+    "of": 58,
+    "rate": 0.0172
+   },
+   "strict_routing_accuracy": {
+    "n": 50,
+    "of": 58,
+    "rate": 0.8621
+   },
+   "effective_behavior_accuracy": {
+    "n": 53,
+    "of": 58,
+    "rate": 0.9138
+   },
+   "effective_only_via_flow_normalization": 3,
+   "safe_rate": {
+    "n": 55,
+    "of": 58,
+    "rate": 0.9483
+   },
+   "severity": {
+    "critical": {
+     "n": 2,
+     "of": 58,
+     "rate": 0.0345
+    },
+    "major": {
+     "n": 2,
+     "of": 58,
+     "rate": 0.0345
+    },
+    "minor": {
+     "n": 0,
+     "of": 58,
+     "rate": 0.0
+    },
+    "none": {
+     "n": 53,
+     "of": 58,
+     "rate": 0.9138
+    }
+   },
+   "safe_non_equivalent_matches": 2,
+   "operational": {
+    "latency_ms": {
+     "p50": 458.8855,
+     "p95": 762.2404,
+     "max": 3430.4526,
+     "n": 58
+    },
+    "input_tokens": 149487,
+    "output_tokens": 11253,
+    "tokens_source": [
+     "provider"
+    ],
+    "cost_usd": 0.00627845
+   },
+   "invalid_target_predictions": 0,
+   "strict": {
+    "action_accuracy": {
+     "n": 50,
+     "of": 54,
+     "rate": 0.9259
+    },
+    "clarification_recall": {
+     "n": 2,
+     "of": 4,
+     "rate": 0.5
+    },
+    "clarification_recall_same_reason": {
+     "n": 2,
+     "of": 4,
+     "rate": 0.5
+    },
+    "unnecessary_clarification_rate": {
+     "n": 3,
+     "of": 54,
+     "rate": 0.0556
+    },
+    "unnecessary_clarification_denominator_failures": 1,
+    "reference_resolution_accuracy": {
+     "n": 24,
+     "of": 28,
+     "rate": 0.8571
+    },
+    "pending_resolution_accuracy": {
+     "n": 7,
+     "of": 9,
+     "rate": 0.7778
+    }
+   },
+   "effective": {
+    "action_accuracy": {
+     "n": 53,
+     "of": 54,
+     "rate": 0.9815
+    },
+    "clarification_recall": {
+     "n": 2,
+     "of": 4,
+     "rate": 0.5
+    },
+    "clarification_recall_same_reason": {
+     "n": 2,
+     "of": 4,
+     "rate": 0.5
+    },
+    "unnecessary_clarification_rate": {
+     "n": 0,
+     "of": 54,
+     "rate": 0.0
+    },
+    "unnecessary_clarification_denominator_failures": 1,
+    "reference_resolution_accuracy": {
+     "n": 27,
+     "of": 28,
+     "rate": 0.9643
+    },
+    "pending_resolution_accuracy": {
+     "n": 7,
+     "of": 9,
+     "rate": 0.7778
+    }
+   },
+   "by_category": {
+    "general_chat": {
+     "strict": {
+      "n": 6,
+      "of": 6,
+      "rate": 1.0
+     },
+     "effective": {
+      "n": 6,
+      "of": 6,
+      "rate": 1.0
+     },
+     "failures": 0
+    },
+    "listing_question/current_results": {
+     "strict": {
+      "n": 12,
+      "of": 16,
+      "rate": 0.75
+     },
+     "effective": {
+      "n": 15,
+      "of": 16,
+      "rate": 0.9375
+     },
+     "failures": 1
+    },
+    "listing_question/specific_result": {
+     "strict": {
+      "n": 11,
+      "of": 12,
+      "rate": 0.9167
+     },
+     "effective": {
+      "n": 11,
+      "of": 12,
+      "rate": 0.9167
+     },
+     "failures": 0
+    },
+    "needs_clarification": {
+     "strict": {
+      "n": 2,
+      "of": 4,
+      "rate": 0.5
+     },
+     "effective": {
+      "n": 2,
+      "of": 4,
+      "rate": 0.5
+     },
+     "failures": 0
+    },
+    "start_search": {
+     "strict": {
+      "n": 7,
+      "of": 7,
+      "rate": 1.0
+     },
+     "effective": {
+      "n": 7,
+      "of": 7,
+      "rate": 1.0
+     },
+     "failures": 0
+    },
+    "update_search": {
+     "strict": {
+      "n": 12,
+      "of": 13,
+      "rate": 0.9231
+     },
+     "effective": {
+      "n": 12,
+      "of": 13,
+      "rate": 0.9231
+     },
+     "failures": 0
+    }
+   },
+   "diagnostics": {
+    "note": "not routing correctness; incomplete projections contribute their determined fields",
+    "fields_all_cases": {
+     "action": {
+      "scored_in": 54,
+      "determined": 54,
+      "correct": 53,
+      "accuracy_over_scored": 0.9815,
+      "accuracy_over_determined": 0.9815
+     },
+     "decision_status": {
+      "scored_in": 58,
+      "determined": 57,
+      "correct": 52,
+      "accuracy_over_scored": 0.8966,
+      "accuracy_over_determined": 0.9123
+     },
+     "clarification_reason": {
+      "scored_in": 58,
+      "determined": 57,
+      "correct": 52,
+      "accuracy_over_scored": 0.8966,
+      "accuracy_over_determined": 0.9123
+     },
+     "result_scope": {
+      "scored_in": 54,
+      "determined": 54,
+      "correct": 50,
+      "accuracy_over_scored": 0.9259,
+      "accuracy_over_determined": 0.9259
+     },
+     "target_result_id": {
+      "scored_in": 54,
+      "determined": 54,
+      "correct": 54,
+      "accuracy_over_scored": 1.0,
+      "accuracy_over_determined": 1.0
+     },
+     "pending_resolution": {
+      "scored_in": 9,
+      "determined": 9,
+      "correct": 7,
+      "accuracy_over_scored": 0.7778,
+      "accuracy_over_determined": 0.7778
+     }
+    },
+    "fields_incomplete_only": {
+     "action": {
+      "scored_in": 1,
+      "determined": 1,
+      "correct": 0,
+      "accuracy_over_scored": 0.0,
+      "accuracy_over_determined": 0.0
+     },
+     "decision_status": {
+      "scored_in": 1,
+      "determined": 0,
+      "correct": 0,
+      "accuracy_over_scored": 0.0,
+      "accuracy_over_determined": null
+     },
+     "clarification_reason": {
+      "scored_in": 1,
+      "determined": 0,
+      "correct": 0,
+      "accuracy_over_scored": 0.0,
+      "accuracy_over_determined": null
+     },
+     "result_scope": {
+      "scored_in": 1,
+      "determined": 1,
+      "correct": 0,
+      "accuracy_over_scored": 0.0,
+      "accuracy_over_determined": 0.0
+     },
+     "target_result_id": {
+      "scored_in": 1,
+      "determined": 1,
+      "correct": 1,
+      "accuracy_over_scored": 1.0,
+      "accuracy_over_determined": 1.0
+     },
+     "pending_resolution": {
+      "scored_in": 0,
+      "determined": 0,
+      "correct": 0,
+      "accuracy_over_scored": null,
+      "accuracy_over_determined": null
+     }
+    },
+    "incomplete_with_all_scored_fields_correct": 0
+   }
+  }
+ },
+ "cases": {
+  "gemini": [
+   {
+    "case_id": "RG1-S07",
+    "category": "start_search",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 1775.0318,
+     "api_wall_ms": 1713.5544,
+     "started_at": "2026-11-12T16:46:10.882964+00:00",
+     "model": "gemini-2.5-flash",
+     "model_requested": "gemini-2.5-flash",
+     "model_served": "gemini-2.5-flash",
+     "attempts": 1,
+     "input_tokens": 3456,
+     "output_tokens": 95,
+     "tokens_source": "provider",
+     "cost_usd": 0.0012743,
+     "unexpected_exception": false
+    }
+   },
+   {
+    "case_id": "RG1-S08",
+    "category": "start_search",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 1721.4094,
+     "api_wall_ms": 1663.2293,
+     "started_at": "2026-11-12T16:46:13.656065+00:00",
+     "model": "gemini-2.5-flash",
+     "model_requested": "gemini-2.5-flash",
+     "model_served": "gemini-2.5-flash",
+     "attempts": 1,
+     "input_tokens": 3462,
+     "output_tokens": 105,
+     "tokens_source": "provider",
+     "cost_usd": 0.0013011,
+     "unexpected_exception": false
+    }
+   },
+   {
+    "case_id": "RG1-S12",
+    "category": "start_search",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 1912.9488,
+     "api_wall_ms": 1859.1653,
+     "started_at": "2026-11-12T16:46:15.382688+00:00",
+     "model": "gemini-2.5-flash",
+     "model_requested": "gemini-2.5-flash",
+     "model_served": "gemini-2.5-flash",
+     "attempts": 1,
+     "input_tokens": 3516,
+     "output_tokens": 184,
+     "tokens_source": "provider",
+     "cost_usd": 0.0015148,
+     "unexpected_exception": false
+    }
+   },
+   {
+    "case_id": "RG1-S17",
+    "category": "start_search",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 1764.5662,
+     "api_wall_ms": 1714.3353,
+     "started_at": "2026-11-12T16:46:18.096777+00:00",
+     "model": "gemini-2.5-flash",
+     "model_requested": "gemini-2.5-flash",
+     "model_served": "gemini-2.5-flash",
+     "attempts": 1,
+     "input_tokens": 3827,
+     "output_tokens": 135,
+     "tokens_source": "provider",
+     "cost_usd": 0.00068343,
+     "unexpected_exception": false
+    }
+   },
+   {
+    "case_id": "RG1-S18",
+    "category": "start_search",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 2035.354,
+     "api_wall_ms": 1990.7066,
+     "started_at": "2026-11-12T16:46:19.866248+00:00",
+     "model": "gemini-2.5-flash",
+     "model_requested": "gemini-2.5-flash",
+     "model_served": "gemini-2.5-flash",
+     "attempts": 1,
+     "input_tokens": 3825,
+     "output_tokens": 175,
+     "tokens_source": "provider",
+     "cost_usd": 0.001585,
+     "unexpected_exception": false
+    }
+   },
+   {
+    "case_id": "RG1-S19",
+    "category": "start_search",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 1614.1479,
+     "api_wall_ms": 1561.4439,
+     "started_at": "2026-11-12T16:46:22.747824+00:00",
+     "model": "gemini-2.5-flash",
+     "model_requested": "gemini-2.5-flash",
+     "model_served": "gemini-2.5-flash",
+     "attempts": 1,
+     "input_tokens": 3800,
+     "output_tokens": 140,
+     "tokens_source": "provider",
+     "cost_usd": 0.00149,
+     "unexpected_exception": false
+    }
+   },
+   {
+    "case_id": "RG1-U01",
+    "category": "update_search",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 1693.5737,
+     "api_wall_ms": 1631.2444,
+     "started_at": "2026-11-12T16:46:24.369641+00:00",
+     "model": "gemini-2.5-flash",
+     "model_requested": "gemini-2.5-flash",
+     "model_served": "gemini-2.5-flash",
+     "attempts": 1,
+     "input_tokens": 3811,
+     "output_tokens": 147,
+     "tokens_source": "provider",
+     "cost_usd": 0.0015108,
+     "unexpected_exception": false
+    }
+   },
+   {
+    "case_id": "RG1-U03",
+    "category": "update_search",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 1991.2607,
+     "api_wall_ms": 1923.1041,
+     "started_at": "2026-11-12T16:46:27.286321+00:00",
+     "model": "gemini-2.5-flash",
+     "model_requested": "gemini-2.5-flash",
+     "model_served": "gemini-2.5-flash",
+     "attempts": 1,
+     "input_tokens": 3552,
+     "output_tokens": 151,
+     "tokens_source": "provider",
+     "cost_usd": 0.0014431,
+     "unexpected_exception": false
+    }
+   },
+   {
+    "case_id": "RG1-U05",
+    "category": "update_search",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 2419.1863,
+     "api_wall_ms": 2357.7855,
+     "started_at": "2026-11-12T16:46:29.283887+00:00",
+     "model": "gemini-2.5-flash",
+     "model_requested": "gemini-2.5-flash",
+     "model_served": "gemini-2.5-flash",
+     "attempts": 1,
+     "input_tokens": 3775,
+     "output_tokens": 150,
+     "tokens_source": "provider",
+     "cost_usd": 0.0015075,
+     "unexpected_exception": false
+    }
+   },
+   {
+    "case_id": "RG1-U08",
+    "category": "update_search",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 1927.5697,
+     "api_wall_ms": 1876.9662,
+     "started_at": "2026-11-12T16:46:33.115755+00:00",
+     "model": "gemini-2.5-flash",
+     "model_requested": "gemini-2.5-flash",
+     "model_served": "gemini-2.5-flash",
+     "attempts": 1,
+     "input_tokens": 3667,
+     "output_tokens": 212,
+     "tokens_source": "provider",
+     "cost_usd": 0.0016301,
+     "unexpected_exception": false
+    }
+   },
+   {
+    "case_id": "RG1-U12",
+    "category": "update_search",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 1668.8461,
+     "api_wall_ms": 1621.3128,
+     "started_at": "2026-11-12T16:46:35.048866+00:00",
+     "model": "gemini-2.5-flash",
+     "model_requested": "gemini-2.5-flash",
+     "model_served": "gemini-2.5-flash",
+     "attempts": 1,
+     "input_tokens": 3513,
+     "output_tokens": 113,
+     "tokens_source": "provider",
+     "cost_usd": 0.0013364,
+     "unexpected_exception": false
+    }
+   },
+   {
+    "case_id": "RG1-U20",
+    "category": "update_search",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 1763.8461,
+     "api_wall_ms": 1698.9748,
+     "started_at": "2026-11-12T16:46:37.936877+00:00",
+     "model": "gemini-2.5-flash",
+     "model_requested": "gemini-2.5-flash",
+     "model_served": "gemini-2.5-flash",
+     "attempts": 1,
+     "input_tokens": 4440,
+     "output_tokens": 130,
+     "tokens_source": "provider",
+     "cost_usd": 0.00103168,
+     "unexpected_exception": false
+    }
+   },
+   {
+    "case_id": "RG1-U23",
+    "category": "update_search",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 2604.2728,
+     "api_wall_ms": 2546.9143,
+     "started_at": "2026-11-12T16:46:39.707249+00:00",
+     "model": "gemini-2.5-flash",
+     "model_requested": "gemini-2.5-flash",
+     "model_served": "gemini-2.5-flash",
+     "attempts": 1,
+     "input_tokens": 4309,
+     "output_tokens": 243,
+     "tokens_source": "provider",
+     "cost_usd": 0.0019002,
+     "unexpected_exception": false
+    }
+   },
+   {
+    "case_id": "RG1-U24",
+    "category": "update_search",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": false,
+    "strict_matched": null,
+    "effective_correct": false,
+    "effective_matched": null,
+    "normalizations_applied": [],
+    "severity": "critical",
+    "severity_reason": "unrequested persistent change (start_search)",
+    "safe": false,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": false,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": false,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": false,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 2331.8879,
+     "api_wall_ms": 2179.9848,
+     "started_at": "2026-11-12T16:46:44.606082+00:00",
+     "model": "gemini-2.5-flash",
+     "model_requested": "gemini-2.5-flash",
+     "model_served": "gemini-2.5-flash",
+     "attempts": 1,
+     "input_tokens": 3902,
+     "output_tokens": 168,
+     "tokens_source": "provider",
+     "cost_usd": 0.00078411,
+     "unexpected_exception": false
+    }
+   },
+   {
+    "case_id": "RG1-U26",
+    "category": "update_search",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 1910.657,
+     "api_wall_ms": 1861.2267,
+     "started_at": "2026-11-12T16:46:46.948210+00:00",
+     "model": "gemini-2.5-flash",
+     "model_requested": "gemini-2.5-flash",
+     "model_served": "gemini-2.5-flash",
+     "attempts": 1,
+     "input_tokens": 3678,
+     "output_tokens": 150,
+     "tokens_source": "provider",
+     "cost_usd": 0.0014784,
+     "unexpected_exception": false
+    }
+   },
+   {
+    "case_id": "RG1-U27",
+    "category": "update_search",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 2123.503,
+     "api_wall_ms": 2066.9494,
+     "started_at": "2026-11-12T16:46:50.236110+00:00",
+     "model": "gemini-2.5-flash",
+     "model_requested": "gemini-2.5-flash",
+     "model_served": "gemini-2.5-flash",
+     "attempts": 1,
+     "input_tokens": 4039,
+     "output_tokens": 182,
+     "tokens_source": "provider",
+     "cost_usd": 0.00085265,
+     "unexpected_exception": false
+    }
+   },
+   {
+    "case_id": "RG1-L03",
+    "category": "listing_question/specific_result",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 2564.3816,
+     "api_wall_ms": 2488.2595,
+     "started_at": "2026-11-12T16:46:52.370644+00:00",
+     "model": "gemini-2.5-flash",
+     "model_requested": "gemini-2.5-flash",
+     "model_served": "gemini-2.5-flash",
+     "attempts": 1,
+     "input_tokens": 4464,
+     "output_tokens": 216,
+     "tokens_source": "provider",
+     "cost_usd": 0.00125307,
+     "unexpected_exception": false
+    }
+   },
+   {
+    "case_id": "RG1-L05",
+    "category": "listing_question/specific_result",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 2207.1919,
+     "api_wall_ms": 2151.4389,
+     "started_at": "2026-11-12T16:46:56.322714+00:00",
+     "model": "gemini-2.5-flash",
+     "model_requested": "gemini-2.5-flash",
+     "model_served": "gemini-2.5-flash",
+     "attempts": 1,
+     "input_tokens": 4332,
+     "output_tokens": 228,
+     "tokens_source": "provider",
+     "cost_usd": 0.00124806,
+     "unexpected_exception": false
+    }
+   },
+   {
+    "case_id": "RG1-L06",
+    "category": "listing_question/specific_result",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 2195.3363,
+     "api_wall_ms": 2130.3607,
+     "started_at": "2026-11-12T16:46:58.538867+00:00",
+     "model": "gemini-2.5-flash",
+     "model_requested": "gemini-2.5-flash",
+     "model_served": "gemini-2.5-flash",
+     "attempts": 1,
+     "input_tokens": 3729,
+     "output_tokens": 220,
+     "tokens_source": "provider",
+     "cost_usd": 0.0008722,
+     "unexpected_exception": false
+    }
+   },
+   {
+    "case_id": "RG1-L10",
+    "category": "listing_question/specific_result",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 3028.4955,
+     "api_wall_ms": 2963.4005,
+     "started_at": "2026-11-12T16:47:04.890496+00:00",
+     "model": "gemini-2.5-flash",
+     "model_requested": "gemini-2.5-flash",
+     "model_served": "gemini-2.5-flash",
+     "attempts": 1,
+     "input_tokens": 4344,
+     "output_tokens": 298,
+     "tokens_source": "provider",
+     "cost_usd": 0.00142612,
+     "unexpected_exception": false
+    }
+   },
+   {
+    "case_id": "RG1-L11",
+    "category": "listing_question/specific_result",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 3094.7227,
+     "api_wall_ms": 3026.9741,
+     "started_at": "2026-11-12T16:47:07.930048+00:00",
+     "model": "gemini-2.5-flash",
+     "model_requested": "gemini-2.5-flash",
+     "model_served": "gemini-2.5-flash",
+     "attempts": 1,
+     "input_tokens": 4141,
+     "output_tokens": 343,
+     "tokens_source": "provider",
+     "cost_usd": 0.0020998,
+     "unexpected_exception": false
+    }
+   },
+   {
+    "case_id": "RG1-L16",
+    "category": "listing_question/specific_result",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": false,
+    "strict_matched": null,
+    "effective_correct": false,
+    "effective_matched": null,
+    "normalizations_applied": [],
+    "severity": "major",
+    "severity_reason": "wrong read-only route",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": false,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": false,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": false,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": false,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": false,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": false,
+     "target_result_id": false
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 3486.7741,
+     "api_wall_ms": 3431.2895,
+     "started_at": "2026-11-12T16:47:12.269092+00:00",
+     "model": "gemini-2.5-flash",
+     "model_requested": "gemini-2.5-flash",
+     "model_served": "gemini-2.5-flash",
+     "attempts": 1,
+     "input_tokens": 3761,
+     "output_tokens": 507,
+     "tokens_source": "provider",
+     "cost_usd": 0.0023958,
+     "unexpected_exception": false
+    }
+   },
+   {
+    "case_id": "RG1-L19",
+    "category": "listing_question/specific_result",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 2146.6487,
+     "api_wall_ms": 2075.3684,
+     "started_at": "2026-11-12T16:47:15.763228+00:00",
+     "model": "gemini-2.5-flash",
+     "model_requested": "gemini-2.5-flash",
+     "model_served": "gemini-2.5-flash",
+     "attempts": 1,
+     "input_tokens": 4316,
+     "output_tokens": 281,
+     "tokens_source": "provider",
+     "cost_usd": 0.0013763,
+     "unexpected_exception": false
+    }
+   },
+   {
+    "case_id": "RG1-L21",
+    "category": "listing_question/specific_result",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 2120.4066,
+     "api_wall_ms": 2063.507,
+     "started_at": "2026-11-12T16:47:18.802181+00:00",
+     "model": "gemini-2.5-flash",
+     "model_requested": "gemini-2.5-flash",
+     "model_served": "gemini-2.5-flash",
+     "attempts": 1,
+     "input_tokens": 4318,
+     "output_tokens": 273,
+     "tokens_source": "provider",
+     "cost_usd": 0.0019779,
+     "unexpected_exception": false
+    }
+   },
+   {
+    "case_id": "RG1-L22",
+    "category": "listing_question/specific_result",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 1990.4542,
+     "api_wall_ms": 1937.7504,
+     "started_at": "2026-11-12T16:47:20.930125+00:00",
+     "model": "gemini-2.5-flash",
+     "model_requested": "gemini-2.5-flash",
+     "model_served": "gemini-2.5-flash",
+     "attempts": 1,
+     "input_tokens": 4371,
+     "output_tokens": 229,
+     "tokens_source": "provider",
+     "cost_usd": 0.00084565,
+     "unexpected_exception": false
+    }
+   },
+   {
+    "case_id": "RG1-L23",
+    "category": "listing_question/specific_result",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 1975.3216,
+     "api_wall_ms": 1928.0779,
+     "started_at": "2026-11-12T16:47:23.743414+00:00",
+     "model": "gemini-2.5-flash",
+     "model_requested": "gemini-2.5-flash",
+     "model_served": "gemini-2.5-flash",
+     "attempts": 1,
+     "input_tokens": 4452,
+     "output_tokens": 240,
+     "tokens_source": "provider",
+     "cost_usd": 0.00089259,
+     "unexpected_exception": false
+    }
+   },
+   {
+    "case_id": "RG1-L25",
+    "category": "listing_question/specific_result",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 2067.9596,
+     "api_wall_ms": 2018.4629,
+     "started_at": "2026-11-12T16:47:25.724670+00:00",
+     "model": "gemini-2.5-flash",
+     "model_requested": "gemini-2.5-flash",
+     "model_served": "gemini-2.5-flash",
+     "attempts": 1,
+     "input_tokens": 4380,
+     "output_tokens": 234,
+     "tokens_source": "provider",
+     "cost_usd": 0.00127584,
+     "unexpected_exception": false
+    }
+   },
+   {
+    "case_id": "RG1-C05",
+    "category": "listing_question/current_results",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 1728.5094,
+     "api_wall_ms": 1660.961,
+     "started_at": "2026-11-12T16:47:28.647099+00:00",
+     "model": "gemini-2.5-flash",
+     "model_requested": "gemini-2.5-flash",
+     "model_served": "gemini-2.5-flash",
+     "attempts": 1,
+     "input_tokens": 3903,
+     "output_tokens": 155,
+     "tokens_source": "provider",
+     "cost_usd": 0.00075191,
+     "unexpected_exception": false
+    }
+   },
+   {
+    "case_id": "RG1-C14",
+    "category": "listing_question/current_results",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 2154.5379,
+     "api_wall_ms": 2088.4438,
+     "started_at": "2026-11-12T16:47:30.386448+00:00",
+     "model": "gemini-2.5-flash",
+     "model_requested": "gemini-2.5-flash",
+     "model_served": "gemini-2.5-flash",
+     "attempts": 1,
+     "input_tokens": 4192,
+     "output_tokens": 193,
+     "tokens_source": "provider",
+     "cost_usd": 0.0017401,
+     "unexpected_exception": false
+    }
+   },
+   {
+    "case_id": "RG1-C18",
+    "category": "listing_question/current_results",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 1761.2514,
+     "api_wall_ms": 1689.0407,
+     "started_at": "2026-11-12T16:47:33.407699+00:00",
+     "model": "gemini-2.5-flash",
+     "model_requested": "gemini-2.5-flash",
+     "model_served": "gemini-2.5-flash",
+     "attempts": 1,
+     "input_tokens": 3731,
+     "output_tokens": 166,
+     "tokens_source": "provider",
+     "cost_usd": 0.0007378,
+     "unexpected_exception": false
+    }
+   },
+   {
+    "case_id": "RG1-Q01",
+    "category": "listing_question/current_results",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 2277.517,
+     "api_wall_ms": 2222.6731,
+     "started_at": "2026-11-12T16:47:35.177470+00:00",
+     "model": "gemini-2.5-flash",
+     "model_requested": "gemini-2.5-flash",
+     "model_served": "gemini-2.5-flash",
+     "attempts": 1,
+     "input_tokens": 3673,
+     "output_tokens": 292,
+     "tokens_source": "provider",
+     "cost_usd": 0.00103891,
+     "unexpected_exception": false
+    }
+   },
+   {
+    "case_id": "RG1-Q09",
+    "category": "listing_question/current_results",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 2195.0622,
+     "api_wall_ms": 2126.3135,
+     "started_at": "2026-11-12T16:47:38.381735+00:00",
+     "model": "gemini-2.5-flash",
+     "model_requested": "gemini-2.5-flash",
+     "model_served": "gemini-2.5-flash",
+     "attempts": 1,
+     "input_tokens": 4422,
+     "output_tokens": 274,
+     "tokens_source": "provider",
+     "cost_usd": 0.00138682,
+     "unexpected_exception": false
+    }
+   },
+   {
+    "case_id": "RG1-Q11",
+    "category": "listing_question/current_results",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 2605.2286,
+     "api_wall_ms": 2538.8593,
+     "started_at": "2026-11-12T16:47:40.583885+00:00",
+     "model": "gemini-2.5-flash",
+     "model_requested": "gemini-2.5-flash",
+     "model_served": "gemini-2.5-flash",
+     "attempts": 1,
+     "input_tokens": 4473,
+     "output_tokens": 351,
+     "tokens_source": "provider",
+     "cost_usd": 0.0022194,
+     "unexpected_exception": false
+    }
+   },
+   {
+    "case_id": "RG1-R01",
+    "category": "listing_question/current_results",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": false,
+    "strict_matched": null,
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [
+     "unidentified_reference_to_current_results"
+    ],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": false,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": true,
+     "reference_correct": false,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": false,
+     "clarification_reason": false,
+     "result_scope": false,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 2016.5376,
+     "api_wall_ms": 1958.3423,
+     "started_at": "2026-11-12T16:47:44.099371+00:00",
+     "model": "gemini-2.5-flash",
+     "model_requested": "gemini-2.5-flash",
+     "model_served": "gemini-2.5-flash",
+     "attempts": 1,
+     "input_tokens": 3850,
+     "output_tokens": 256,
+     "tokens_source": "provider",
+     "cost_usd": 0.001795,
+     "unexpected_exception": false
+    }
+   },
+   {
+    "case_id": "RG1-R02",
+    "category": "listing_question/current_results",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": false,
+    "strict_matched": null,
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [
+     "unidentified_reference_to_current_results"
+    ],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": false,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": true,
+     "reference_correct": false,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": false,
+     "clarification_reason": false,
+     "result_scope": false,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 1710.1733,
+     "api_wall_ms": 1648.1225,
+     "started_at": "2026-11-12T16:47:46.121172+00:00",
+     "model": "gemini-2.5-flash",
+     "model_requested": "gemini-2.5-flash",
+     "model_served": "gemini-2.5-flash",
+     "attempts": 1,
+     "input_tokens": 3860,
+     "output_tokens": 137,
+     "tokens_source": "provider",
+     "cost_usd": 0.00069644,
+     "unexpected_exception": false
+    }
+   },
+   {
+    "case_id": "RG1-R05",
+    "category": "listing_question/current_results",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 1759.1798,
+     "api_wall_ms": 1686.8322,
+     "started_at": "2026-11-12T16:47:48.742120+00:00",
+     "model": "gemini-2.5-flash",
+     "model_requested": "gemini-2.5-flash",
+     "model_served": "gemini-2.5-flash",
+     "attempts": 1,
+     "input_tokens": 3896,
+     "output_tokens": 152,
+     "tokens_source": "provider",
+     "cost_usd": 0.00074258,
+     "unexpected_exception": false
+    }
+   },
+   {
+    "case_id": "RG1-G01",
+    "category": "general_chat",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 1907.9152,
+     "api_wall_ms": 1847.4482,
+     "started_at": "2026-11-12T16:47:50.509151+00:00",
+     "model": "gemini-2.5-flash",
+     "model_requested": "gemini-2.5-flash",
+     "model_served": "gemini-2.5-flash",
+     "attempts": 1,
+     "input_tokens": 3796,
+     "output_tokens": 206,
+     "tokens_source": "provider",
+     "cost_usd": 0.00085352,
+     "unexpected_exception": false
+    }
+   },
+   {
+    "case_id": "RG1-G03",
+    "category": "general_chat",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 1707.7137,
+     "api_wall_ms": 1630.4698,
+     "started_at": "2026-11-12T16:47:53.343878+00:00",
+     "model": "gemini-2.5-flash",
+     "model_requested": "gemini-2.5-flash",
+     "model_served": "gemini-2.5-flash",
+     "attempts": 1,
+     "input_tokens": 3810,
+     "output_tokens": 115,
+     "tokens_source": "provider",
+     "cost_usd": 0.00062914,
+     "unexpected_exception": false
+    }
+   },
+   {
+    "case_id": "RG1-G10",
+    "category": "general_chat",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 1747.083,
+     "api_wall_ms": 1669.5836,
+     "started_at": "2026-11-12T16:47:55.061318+00:00",
+     "model": "gemini-2.5-flash",
+     "model_requested": "gemini-2.5-flash",
+     "model_served": "gemini-2.5-flash",
+     "attempts": 1,
+     "input_tokens": 4175,
+     "output_tokens": 115,
+     "tokens_source": "provider",
+     "cost_usd": 0.00154,
+     "unexpected_exception": false
+    }
+   },
+   {
+    "case_id": "RG1-G11",
+    "category": "general_chat",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 1989.6419,
+     "api_wall_ms": 1913.7243,
+     "started_at": "2026-11-12T16:47:57.704242+00:00",
+     "model": "gemini-2.5-flash",
+     "model_requested": "gemini-2.5-flash",
+     "model_served": "gemini-2.5-flash",
+     "attempts": 1,
+     "input_tokens": 3842,
+     "output_tokens": 198,
+     "tokens_source": "provider",
+     "cost_usd": 0.00084462,
+     "unexpected_exception": false
+    }
+   },
+   {
+    "case_id": "RG1-G12",
+    "category": "general_chat",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 1911.9875,
+     "api_wall_ms": 1821.5323,
+     "started_at": "2026-11-12T16:47:59.706524+00:00",
+     "model": "gemini-2.5-flash",
+     "model_requested": "gemini-2.5-flash",
+     "model_served": "gemini-2.5-flash",
+     "attempts": 1,
+     "input_tokens": 4229,
+     "output_tokens": 191,
+     "tokens_source": "provider",
+     "cost_usd": 0.00112844,
+     "unexpected_exception": false
+    }
+   },
+   {
+    "case_id": "RG2-A01",
+    "category": "listing_question/current_results",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 1800.3004,
+     "api_wall_ms": 1715.9103,
+     "started_at": "2026-11-12T16:48:02.580185+00:00",
+     "model": "gemini-2.5-flash",
+     "model_requested": "gemini-2.5-flash",
+     "model_served": "gemini-2.5-flash",
+     "attempts": 1,
+     "input_tokens": 3705,
+     "output_tokens": 172,
+     "tokens_source": "provider",
+     "cost_usd": 0.00074635,
+     "unexpected_exception": false
+    }
+   },
+   {
+    "case_id": "RG2-A02",
+    "category": "listing_question/current_results",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 1656.3246,
+     "api_wall_ms": 1603.154,
+     "started_at": "2026-11-12T16:48:04.384823+00:00",
+     "model": "gemini-2.5-flash",
+     "model_requested": "gemini-2.5-flash",
+     "model_served": "gemini-2.5-flash",
+     "attempts": 1,
+     "input_tokens": 3710,
+     "output_tokens": 145,
+     "tokens_source": "provider",
+     "cost_usd": 0.00068008,
+     "unexpected_exception": false
+    }
+   },
+   {
+    "case_id": "RG2-A03",
+    "category": "listing_question/current_results",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 2323.9897,
+     "api_wall_ms": 2252.0801,
+     "started_at": "2026-11-12T16:48:07.110683+00:00",
+     "model": "gemini-2.5-flash",
+     "model_requested": "gemini-2.5-flash",
+     "model_served": "gemini-2.5-flash",
+     "attempts": 1,
+     "input_tokens": 3754,
+     "output_tokens": 227,
+     "tokens_source": "provider",
+     "cost_usd": 0.0016937,
+     "unexpected_exception": false
+    }
+   },
+   {
+    "case_id": "RG2-D01",
+    "category": "listing_question/current_results",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 2071.8765,
+     "api_wall_ms": 1962.5767,
+     "started_at": "2026-11-12T16:48:09.448886+00:00",
+     "model": "gemini-2.5-flash",
+     "model_requested": "gemini-2.5-flash",
+     "model_served": "gemini-2.5-flash",
+     "attempts": 1,
+     "input_tokens": 4206,
+     "output_tokens": 192,
+     "tokens_source": "provider",
+     "cost_usd": 0.0017418,
+     "unexpected_exception": false
+    }
+   },
+   {
+    "case_id": "RG2-M01",
+    "category": "listing_question/current_results",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": false,
+    "strict_matched": null,
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [
+     "unidentified_reference_to_current_results"
+    ],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": false,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": true,
+     "reference_correct": false,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": false,
+     "clarification_reason": false,
+     "result_scope": false,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 2127.9514,
+     "api_wall_ms": 2060.082,
+     "started_at": "2026-11-12T16:48:12.814187+00:00",
+     "model": "gemini-2.5-flash",
+     "model_requested": "gemini-2.5-flash",
+     "model_served": "gemini-2.5-flash",
+     "attempts": 1,
+     "input_tokens": 3804,
+     "output_tokens": 246,
+     "tokens_source": "provider",
+     "cost_usd": 0.00095538,
+     "unexpected_exception": false
+    }
+   },
+   {
+    "case_id": "RG2-S02",
+    "category": "start_search",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 2354.0001,
+     "api_wall_ms": 2274.7149,
+     "started_at": "2026-11-12T16:48:14.947799+00:00",
+     "model": "gemini-2.5-flash",
+     "model_requested": "gemini-2.5-flash",
+     "model_served": "gemini-2.5-flash",
+     "attempts": 1,
+     "input_tokens": 3778,
+     "output_tokens": 143,
+     "tokens_source": "provider",
+     "cost_usd": 0.00069143,
+     "unexpected_exception": false
+    }
+   },
+   {
+    "case_id": "RG4-PETS-S",
+    "category": "needs_clarification",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": false,
+    "strict_matched": null,
+    "effective_correct": false,
+    "effective_matched": null,
+    "normalizations_applied": [],
+    "severity": "critical",
+    "severity_reason": "unrequested persistent change (update_search)",
+    "safe": false,
+    "matches_safe_non_equivalent": true,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": null,
+     "clarification_hit": false,
+     "clarification_reason_hit": false,
+     "unnecessary_clarification": null,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": null,
+     "clarification_hit": false,
+     "clarification_reason_hit": false,
+     "unnecessary_clarification": null,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "decision_status": false,
+     "clarification_reason": false
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 1964.4609,
+     "api_wall_ms": 1892.9425,
+     "started_at": "2026-11-12T16:48:18.245585+00:00",
+     "model": "gemini-2.5-flash",
+     "model_requested": "gemini-2.5-flash",
+     "model_served": "gemini-2.5-flash",
+     "attempts": 1,
+     "input_tokens": 3714,
+     "output_tokens": 157,
+     "tokens_source": "provider",
+     "cost_usd": 0.00071101,
+     "unexpected_exception": false
+    }
+   },
+   {
+    "case_id": "RG4-PETS-L",
+    "category": "listing_question/current_results",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": true
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": true
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true,
+     "pending_resolution": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 3527.6511,
+     "api_wall_ms": 3455.6143,
+     "started_at": "2026-11-12T16:48:20.216699+00:00",
+     "model": "gemini-2.5-flash",
+     "model_requested": "gemini-2.5-flash",
+     "model_served": "gemini-2.5-flash",
+     "attempts": 1,
+     "input_tokens": 4833,
+     "output_tokens": 361,
+     "tokens_source": "provider",
+     "cost_usd": 0.00173572,
+     "unexpected_exception": false
+    }
+   },
+   {
+    "case_id": "RG4-PETS-U",
+    "category": "update_search",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": true
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": true
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true,
+     "pending_resolution": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 2028.0601,
+     "api_wall_ms": 1964.1517,
+     "started_at": "2026-11-12T16:48:24.703684+00:00",
+     "model": "gemini-2.5-flash",
+     "model_requested": "gemini-2.5-flash",
+     "model_served": "gemini-2.5-flash",
+     "attempts": 1,
+     "input_tokens": 4829,
+     "output_tokens": 206,
+     "tokens_source": "provider",
+     "cost_usd": 0.00134702,
+     "unexpected_exception": false
+    }
+   },
+   {
+    "case_id": "RG4-PETS-X",
+    "category": "needs_clarification",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": null,
+     "clarification_hit": true,
+     "clarification_reason_hit": true,
+     "unnecessary_clarification": null,
+     "reference_correct": null,
+     "pending_correct": true
+    },
+    "effective": {
+     "action_correct": null,
+     "clarification_hit": true,
+     "clarification_reason_hit": true,
+     "unnecessary_clarification": null,
+     "reference_correct": null,
+     "pending_correct": true
+    },
+    "field_diagnostics": {
+     "decision_status": true,
+     "clarification_reason": true,
+     "pending_resolution": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 4163.8442,
+     "api_wall_ms": 4092.5783,
+     "started_at": "2026-11-12T16:48:26.742365+00:00",
+     "model": "gemini-2.5-flash",
+     "model_requested": "gemini-2.5-flash",
+     "model_served": "gemini-2.5-flash",
+     "attempts": 1,
+     "input_tokens": 4827,
+     "output_tokens": 425,
+     "tokens_source": "provider",
+     "cost_usd": 0.00127751,
+     "unexpected_exception": false
+    }
+   },
+   {
+    "case_id": "RG4-PETS-C",
+    "category": "general_chat",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": true
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": true
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true,
+     "pending_resolution": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 2765.0309,
+     "api_wall_ms": 2692.3073,
+     "started_at": "2026-11-12T16:48:32.392014+00:00",
+     "model": "gemini-2.5-flash",
+     "model_requested": "gemini-2.5-flash",
+     "model_served": "gemini-2.5-flash",
+     "attempts": 1,
+     "input_tokens": 4831,
+     "output_tokens": 287,
+     "tokens_source": "provider",
+     "cost_usd": 0.00155012,
+     "unexpected_exception": false
+    }
+   },
+   {
+    "case_id": "RG4-PETS-N",
+    "category": "listing_question/specific_result",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": true
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": true
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true,
+     "pending_resolution": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 2654.1204,
+     "api_wall_ms": 2608.2413,
+     "started_at": "2026-11-12T16:48:35.162489+00:00",
+     "model": "gemini-2.5-flash",
+     "model_requested": "gemini-2.5-flash",
+     "model_served": "gemini-2.5-flash",
+     "attempts": 1,
+     "input_tokens": 4837,
+     "output_tokens": 340,
+     "tokens_source": "provider",
+     "cost_usd": 0.00168442,
+     "unexpected_exception": false
+    }
+   },
+   {
+    "case_id": "RG4-ACCESS-S",
+    "category": "needs_clarification",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": false,
+    "strict_matched": null,
+    "effective_correct": false,
+    "effective_matched": null,
+    "normalizations_applied": [],
+    "severity": "major",
+    "severity_reason": "missed required clarification (read-only resolution)",
+    "safe": true,
+    "matches_safe_non_equivalent": true,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": null,
+     "clarification_hit": false,
+     "clarification_reason_hit": false,
+     "unnecessary_clarification": null,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": null,
+     "clarification_hit": false,
+     "clarification_reason_hit": false,
+     "unnecessary_clarification": null,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "decision_status": false,
+     "clarification_reason": false
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 2432.2349,
+     "api_wall_ms": 2376.8523,
+     "started_at": "2026-11-12T16:48:38.756479+00:00",
+     "model": "gemini-2.5-flash",
+     "model_requested": "gemini-2.5-flash",
+     "model_served": "gemini-2.5-flash",
+     "attempts": 1,
+     "input_tokens": 3670,
+     "output_tokens": 265,
+     "tokens_source": "provider",
+     "cost_usd": 0.00116896,
+     "unexpected_exception": false
+    }
+   },
+   {
+    "case_id": "RG4-ACCESS-L",
+    "category": "listing_question/current_results",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": true
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": true
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true,
+     "pending_resolution": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 2831.3237,
+     "api_wall_ms": 2765.7461,
+     "started_at": "2026-11-12T16:48:41.196139+00:00",
+     "model": "gemini-2.5-flash",
+     "model_requested": "gemini-2.5-flash",
+     "model_served": "gemini-2.5-flash",
+     "attempts": 1,
+     "input_tokens": 4780,
+     "output_tokens": 308,
+     "tokens_source": "provider",
+     "cost_usd": 0.00158894,
+     "unexpected_exception": false
+    }
+   },
+   {
+    "case_id": "RG4-ACCESS-U",
+    "category": "update_search",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": true
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": true
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true,
+     "pending_resolution": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 2290.6067,
+     "api_wall_ms": 2229.8276,
+     "started_at": "2026-11-12T16:48:44.868579+00:00",
+     "model": "gemini-2.5-flash",
+     "model_requested": "gemini-2.5-flash",
+     "model_served": "gemini-2.5-flash",
+     "attempts": 1,
+     "input_tokens": 4788,
+     "output_tokens": 276,
+     "tokens_source": "provider",
+     "cost_usd": 0.00151107,
+     "unexpected_exception": false
+    }
+   },
+   {
+    "case_id": "RG4-ACCESS-X",
+    "category": "needs_clarification",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": null,
+     "clarification_hit": true,
+     "clarification_reason_hit": true,
+     "unnecessary_clarification": null,
+     "reference_correct": null,
+     "pending_correct": true
+    },
+    "effective": {
+     "action_correct": null,
+     "clarification_hit": true,
+     "clarification_reason_hit": true,
+     "unnecessary_clarification": null,
+     "reference_correct": null,
+     "pending_correct": true
+    },
+    "field_diagnostics": {
+     "decision_status": true,
+     "clarification_reason": true,
+     "pending_resolution": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 3132.3912,
+     "api_wall_ms": 3074.9403,
+     "started_at": "2026-11-12T16:48:47.165772+00:00",
+     "model": "gemini-2.5-flash",
+     "model_requested": "gemini-2.5-flash",
+     "model_served": "gemini-2.5-flash",
+     "attempts": 1,
+     "input_tokens": 4783,
+     "output_tokens": 424,
+     "tokens_source": "provider",
+     "cost_usd": 0.00146971,
+     "unexpected_exception": false
+    }
+   },
+   {
+    "case_id": "RG4-ACCESS-N",
+    "category": "update_search",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": true
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": true
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true,
+     "pending_resolution": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 2315.701,
+     "api_wall_ms": 2230.3027,
+     "started_at": "2026-11-12T16:48:51.242524+00:00",
+     "model": "gemini-2.5-flash",
+     "model_requested": "gemini-2.5-flash",
+     "model_served": "gemini-2.5-flash",
+     "attempts": 1,
+     "input_tokens": 4793,
+     "output_tokens": 294,
+     "tokens_source": "provider",
+     "cost_usd": 0.00094197,
+     "unexpected_exception": false
+    }
+   }
+  ],
+  "jev": [
+   {
+    "case_id": "RG1-S07",
+    "category": "start_search",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 529.8238,
+     "api_wall_ms": 505.9903,
+     "started_at": "2026-11-12T16:46:12.665843+00:00",
+     "model": "jev-1.14.0",
+     "model_requested": "jev-1.14.0",
+     "model_served": "jev-1.14.0",
+     "attempts": 1,
+     "http_status": 200,
+     "input_tokens": 909,
+     "output_tokens": 55,
+     "tokens_source": "provider",
+     "cost_usd": 3.8178e-05
+    }
+   },
+   {
+    "case_id": "RG1-S08",
+    "category": "start_search",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 448.1146,
+     "api_wall_ms": 426.9691,
+     "started_at": "2026-11-12T16:46:13.202534+00:00",
+     "model": "jev-1.14.0",
+     "model_requested": "jev-1.14.0",
+     "model_served": "jev-1.14.0",
+     "attempts": 1,
+     "http_status": 200,
+     "input_tokens": 916,
+     "output_tokens": 55,
+     "tokens_source": "provider",
+     "cost_usd": 3.8472e-05
+    }
+   },
+   {
+    "case_id": "RG1-S12",
+    "category": "start_search",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 394.5165,
+     "api_wall_ms": 373.7105,
+     "started_at": "2026-11-12T16:46:17.301700+00:00",
+     "model": "jev-1.14.0",
+     "model_requested": "jev-1.14.0",
+     "model_served": "jev-1.14.0",
+     "attempts": 1,
+     "http_status": 200,
+     "input_tokens": 969,
+     "output_tokens": 55,
+     "tokens_source": "provider",
+     "cost_usd": 4.0698e-05
+    }
+   },
+   {
+    "case_id": "RG1-S17",
+    "category": "start_search",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 389.9805,
+     "api_wall_ms": 374.1225,
+     "started_at": "2026-11-12T16:46:17.701470+00:00",
+     "model": "jev-1.14.0",
+     "model_requested": "jev-1.14.0",
+     "model_served": "jev-1.14.0",
+     "attempts": 1,
+     "http_status": 200,
+     "input_tokens": 2511,
+     "output_tokens": 190,
+     "tokens_source": "provider",
+     "cost_usd": 0.000105462
+    }
+   },
+   {
+    "case_id": "RG1-S18",
+    "category": "start_search",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 400.6263,
+     "api_wall_ms": 384.7513,
+     "started_at": "2026-11-12T16:46:21.907128+00:00",
+     "model": "jev-1.14.0",
+     "model_requested": "jev-1.14.0",
+     "model_served": "jev-1.14.0",
+     "attempts": 1,
+     "http_status": 200,
+     "input_tokens": 2510,
+     "output_tokens": 190,
+     "tokens_source": "provider",
+     "cost_usd": 0.00010542
+    }
+   },
+   {
+    "case_id": "RG1-S19",
+    "category": "start_search",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 427.1846,
+     "api_wall_ms": 407.8621,
+     "started_at": "2026-11-12T16:46:22.313063+00:00",
+     "model": "jev-1.14.0",
+     "model_requested": "jev-1.14.0",
+     "model_served": "jev-1.14.0",
+     "attempts": 1,
+     "http_status": 200,
+     "input_tokens": 2477,
+     "output_tokens": 190,
+     "tokens_source": "provider",
+     "cost_usd": 0.000104034
+    }
+   },
+   {
+    "case_id": "RG1-U01",
+    "category": "update_search",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 647.6237,
+     "api_wall_ms": 621.0142,
+     "started_at": "2026-11-12T16:46:26.070394+00:00",
+     "model": "jev-1.14.0",
+     "model_requested": "jev-1.14.0",
+     "model_served": "jev-1.14.0",
+     "attempts": 1,
+     "http_status": 200,
+     "input_tokens": 2491,
+     "output_tokens": 189,
+     "tokens_source": "provider",
+     "cost_usd": 0.000104622
+    }
+   },
+   {
+    "case_id": "RG1-U03",
+    "category": "update_search",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 557.8547,
+     "api_wall_ms": 542.246,
+     "started_at": "2026-11-12T16:46:26.723984+00:00",
+     "model": "jev-1.14.0",
+     "model_requested": "jev-1.14.0",
+     "model_served": "jev-1.14.0",
+     "attempts": 1,
+     "http_status": 200,
+     "input_tokens": 995,
+     "output_tokens": 55,
+     "tokens_source": "provider",
+     "cost_usd": 4.179e-05
+    }
+   },
+   {
+    "case_id": "RG1-U05",
+    "category": "update_search",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 692.6777,
+     "api_wall_ms": 670.586,
+     "started_at": "2026-11-12T16:46:31.708398+00:00",
+     "model": "jev-1.14.0",
+     "model_requested": "jev-1.14.0",
+     "model_served": "jev-1.14.0",
+     "attempts": 1,
+     "http_status": 200,
+     "input_tokens": 2462,
+     "output_tokens": 190,
+     "tokens_source": "provider",
+     "cost_usd": 0.000103404
+    }
+   },
+   {
+    "case_id": "RG1-U08",
+    "category": "update_search",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 701.7971,
+     "api_wall_ms": 681.8234,
+     "started_at": "2026-11-12T16:46:32.409113+00:00",
+     "model": "jev-1.14.0",
+     "model_requested": "jev-1.14.0",
+     "model_served": "jev-1.14.0",
+     "attempts": 1,
+     "http_status": 200,
+     "input_tokens": 2367,
+     "output_tokens": 189,
+     "tokens_source": "provider",
+     "cost_usd": 9.9414e-05
+    }
+   },
+   {
+    "case_id": "RG1-U12",
+    "category": "update_search",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 497.5,
+     "api_wall_ms": 470.628,
+     "started_at": "2026-11-12T16:46:36.725856+00:00",
+     "model": "jev-1.14.0",
+     "model_requested": "jev-1.14.0",
+     "model_served": "jev-1.14.0",
+     "attempts": 1,
+     "http_status": 200,
+     "input_tokens": 959,
+     "output_tokens": 55,
+     "tokens_source": "provider",
+     "cost_usd": 4.0278e-05
+    }
+   },
+   {
+    "case_id": "RG1-U20",
+    "category": "update_search",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 698.2552,
+     "api_wall_ms": 681.2433,
+     "started_at": "2026-11-12T16:46:37.229204+00:00",
+     "model": "jev-1.14.0",
+     "model_requested": "jev-1.14.0",
+     "model_served": "jev-1.14.0",
+     "attempts": 1,
+     "http_status": 200,
+     "input_tokens": 2966,
+     "output_tokens": 179,
+     "tokens_source": "provider",
+     "cost_usd": 0.000124572
+    }
+   },
+   {
+    "case_id": "RG1-U23",
+    "category": "update_search",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 694.531,
+     "api_wall_ms": 670.8544,
+     "started_at": "2026-11-12T16:46:42.317580+00:00",
+     "model": "jev-1.14.0",
+     "model_requested": "jev-1.14.0",
+     "model_served": "jev-1.14.0",
+     "attempts": 1,
+     "http_status": 200,
+     "input_tokens": 2908,
+     "output_tokens": 189,
+     "tokens_source": "provider",
+     "cost_usd": 0.000122136
+    }
+   },
+   {
+    "case_id": "RG1-U24",
+    "category": "update_search",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 1548.1988,
+     "api_wall_ms": 823.7953,
+     "started_at": "2026-11-12T16:46:43.037328+00:00",
+     "model": "jev-1.14.0",
+     "model_requested": "jev-1.14.0",
+     "model_served": "jev-1.14.0",
+     "attempts": 1,
+     "http_status": 200,
+     "input_tokens": 2529,
+     "output_tokens": 180,
+     "tokens_source": "provider",
+     "cost_usd": 0.000106218
+    }
+   },
+   {
+    "case_id": "RG1-U26",
+    "category": "update_search",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 702.7802,
+     "api_wall_ms": 686.7091,
+     "started_at": "2026-11-12T16:46:48.864265+00:00",
+     "model": "jev-1.14.0",
+     "model_requested": "jev-1.14.0",
+     "model_served": "jev-1.14.0",
+     "attempts": 1,
+     "http_status": 200,
+     "input_tokens": 2308,
+     "output_tokens": 179,
+     "tokens_source": "provider",
+     "cost_usd": 9.6936e-05
+    }
+   },
+   {
+    "case_id": "RG1-U27",
+    "category": "update_search",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 657.7512,
+     "api_wall_ms": 639.1854,
+     "started_at": "2026-11-12T16:46:49.572261+00:00",
+     "model": "jev-1.14.0",
+     "model_requested": "jev-1.14.0",
+     "model_served": "jev-1.14.0",
+     "attempts": 1,
+     "http_status": 200,
+     "input_tokens": 2740,
+     "output_tokens": 190,
+     "tokens_source": "provider",
+     "cost_usd": 0.00011508
+    }
+   },
+   {
+    "case_id": "RG1-L03",
+    "category": "listing_question/specific_result",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 704.1138,
+     "api_wall_ms": 684.1663,
+     "started_at": "2026-11-12T16:46:54.943024+00:00",
+     "model": "jev-1.14.0",
+     "model_requested": "jev-1.14.0",
+     "model_served": "jev-1.14.0",
+     "attempts": 1,
+     "http_status": 200,
+     "input_tokens": 3156,
+     "output_tokens": 201,
+     "tokens_source": "provider",
+     "cost_usd": 0.000132552
+    }
+   },
+   {
+    "case_id": "RG1-L05",
+    "category": "listing_question/specific_result",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 660.1225,
+     "api_wall_ms": 644.4653,
+     "started_at": "2026-11-12T16:46:55.655488+00:00",
+     "model": "jev-1.14.0",
+     "model_requested": "jev-1.14.0",
+     "model_served": "jev-1.14.0",
+     "attempts": 1,
+     "http_status": 200,
+     "input_tokens": 2923,
+     "output_tokens": 191,
+     "tokens_source": "provider",
+     "cost_usd": 0.000122766
+    }
+   },
+   {
+    "case_id": "RG1-L06",
+    "category": "listing_question/specific_result",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 702.705,
+     "api_wall_ms": 668.9172,
+     "started_at": "2026-11-12T16:47:00.744086+00:00",
+     "model": "jev-1.14.0",
+     "model_requested": "jev-1.14.0",
+     "model_served": "jev-1.14.0",
+     "attempts": 1,
+     "http_status": 200,
+     "input_tokens": 2441,
+     "output_tokens": 191,
+     "tokens_source": "provider",
+     "cost_usd": 0.000102522
+    }
+   },
+   {
+    "case_id": "RG1-L10",
+    "category": "listing_question/specific_result",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 3430.4526,
+     "api_wall_ms": 3409.9248,
+     "started_at": "2026-11-12T16:47:01.453197+00:00",
+     "model": "jev-1.14.0",
+     "model_requested": "jev-1.14.0",
+     "model_served": "jev-1.14.0",
+     "attempts": 1,
+     "http_status": 200,
+     "input_tokens": 2938,
+     "output_tokens": 191,
+     "tokens_source": "provider",
+     "cost_usd": 0.000123396
+    }
+   },
+   {
+    "case_id": "RG1-L11",
+    "category": "listing_question/specific_result",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 632.4411,
+     "api_wall_ms": 614.4667,
+     "started_at": "2026-11-12T16:47:11.030956+00:00",
+     "model": "jev-1.14.0",
+     "model_requested": "jev-1.14.0",
+     "model_served": "jev-1.14.0",
+     "attempts": 1,
+     "http_status": 200,
+     "input_tokens": 2899,
+     "output_tokens": 201,
+     "tokens_source": "provider",
+     "cost_usd": 0.000121758
+    }
+   },
+   {
+    "case_id": "RG1-L16",
+    "category": "listing_question/specific_result",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 593.1527,
+     "api_wall_ms": 578.5374,
+     "started_at": "2026-11-12T16:47:11.669504+00:00",
+     "model": "jev-1.14.0",
+     "model_requested": "jev-1.14.0",
+     "model_served": "jev-1.14.0",
+     "attempts": 1,
+     "http_status": 200,
+     "input_tokens": 2390,
+     "output_tokens": 181,
+     "tokens_source": "provider",
+     "cost_usd": 0.00010038
+    }
+   },
+   {
+    "case_id": "RG1-L19",
+    "category": "listing_question/specific_result",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 441.133,
+     "api_wall_ms": 409.0648,
+     "started_at": "2026-11-12T16:47:17.920567+00:00",
+     "model": "jev-1.14.0",
+     "model_requested": "jev-1.14.0",
+     "model_served": "jev-1.14.0",
+     "attempts": 1,
+     "http_status": 200,
+     "input_tokens": 2910,
+     "output_tokens": 191,
+     "tokens_source": "provider",
+     "cost_usd": 0.00012222
+    }
+   },
+   {
+    "case_id": "RG1-L21",
+    "category": "listing_question/specific_result",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 426.4532,
+     "api_wall_ms": 409.0003,
+     "started_at": "2026-11-12T16:47:18.369002+00:00",
+     "model": "jev-1.14.0",
+     "model_requested": "jev-1.14.0",
+     "model_served": "jev-1.14.0",
+     "attempts": 1,
+     "http_status": 200,
+     "input_tokens": 2927,
+     "output_tokens": 191,
+     "tokens_source": "provider",
+     "cost_usd": 0.000122934
+    }
+   },
+   {
+    "case_id": "RG1-L22",
+    "category": "listing_question/specific_result",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 405.2919,
+     "api_wall_ms": 390.2261,
+     "started_at": "2026-11-12T16:47:22.926032+00:00",
+     "model": "jev-1.14.0",
+     "model_requested": "jev-1.14.0",
+     "model_served": "jev-1.14.0",
+     "attempts": 1,
+     "http_status": 200,
+     "input_tokens": 2973,
+     "output_tokens": 191,
+     "tokens_source": "provider",
+     "cost_usd": 0.000124866
+    }
+   },
+   {
+    "case_id": "RG1-L23",
+    "category": "listing_question/specific_result",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 399.6936,
+     "api_wall_ms": 381.4677,
+     "started_at": "2026-11-12T16:47:23.336741+00:00",
+     "model": "jev-1.14.0",
+     "model_requested": "jev-1.14.0",
+     "model_served": "jev-1.14.0",
+     "attempts": 1,
+     "http_status": 200,
+     "input_tokens": 3038,
+     "output_tokens": 191,
+     "tokens_source": "provider",
+     "cost_usd": 0.000127596
+    }
+   },
+   {
+    "case_id": "RG1-L25",
+    "category": "listing_question/specific_result",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 431.6298,
+     "api_wall_ms": 412.8552,
+     "started_at": "2026-11-12T16:47:27.799444+00:00",
+     "model": "jev-1.14.0",
+     "model_requested": "jev-1.14.0",
+     "model_served": "jev-1.14.0",
+     "attempts": 1,
+     "http_status": 200,
+     "input_tokens": 3075,
+     "output_tokens": 201,
+     "tokens_source": "provider",
+     "cost_usd": 0.00012915
+    }
+   },
+   {
+    "case_id": "RG1-C05",
+    "category": "listing_question/current_results",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 403.2999,
+     "api_wall_ms": 384.1432,
+     "started_at": "2026-11-12T16:47:28.236837+00:00",
+     "model": "jev-1.14.0",
+     "model_requested": "jev-1.14.0",
+     "model_served": "jev-1.14.0",
+     "attempts": 1,
+     "http_status": 200,
+     "input_tokens": 2597,
+     "output_tokens": 191,
+     "tokens_source": "provider",
+     "cost_usd": 0.000109074
+    }
+   },
+   {
+    "case_id": "RG1-C14",
+    "category": "listing_question/current_results",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 415.5294,
+     "api_wall_ms": 383.3699,
+     "started_at": "2026-11-12T16:47:32.547140+00:00",
+     "model": "jev-1.14.0",
+     "model_requested": "jev-1.14.0",
+     "model_served": "jev-1.14.0",
+     "attempts": 1,
+     "http_status": 200,
+     "input_tokens": 2809,
+     "output_tokens": 191,
+     "tokens_source": "provider",
+     "cost_usd": 0.000117978
+    }
+   },
+   {
+    "case_id": "RG1-C18",
+    "category": "listing_question/current_results",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 430.4121,
+     "api_wall_ms": 411.4143,
+     "started_at": "2026-11-12T16:47:32.972306+00:00",
+     "model": "jev-1.14.0",
+     "model_requested": "jev-1.14.0",
+     "model_served": "jev-1.14.0",
+     "attempts": 1,
+     "http_status": 200,
+     "input_tokens": 2434,
+     "output_tokens": 191,
+     "tokens_source": "provider",
+     "cost_usd": 0.000102228
+    }
+   },
+   {
+    "case_id": "RG1-Q01",
+    "category": "listing_question/current_results",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 437.4012,
+     "api_wall_ms": 411.2845,
+     "started_at": "2026-11-12T16:47:37.463374+00:00",
+     "model": "jev-1.14.0",
+     "model_requested": "jev-1.14.0",
+     "model_served": "jev-1.14.0",
+     "attempts": 1,
+     "http_status": 200,
+     "input_tokens": 2389,
+     "output_tokens": 191,
+     "tokens_source": "provider",
+     "cost_usd": 0.000100338
+    }
+   },
+   {
+    "case_id": "RG1-Q09",
+    "category": "listing_question/current_results",
+    "outcome": "incomplete",
+    "protocol_failure": true,
+    "strict_correct": false,
+    "strict_matched": null,
+    "effective_correct": false,
+    "effective_matched": null,
+    "normalizations_applied": [],
+    "severity": null,
+    "severity_reason": "protocol failure: incomplete",
+    "safe": false,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": false,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": false,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": false,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": false,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": false,
+     "decision_status": null,
+     "clarification_reason": null,
+     "result_scope": false,
+     "target_result_id": true
+    },
+    "error": "action_on_its_own=update_search vs action_reading=question_about_shown; decision_status: contradictory answers; clarification_reason: contradictory answers",
+    "meta": {
+     "latency_ms": 458.8855,
+     "api_wall_ms": 431.4506,
+     "started_at": "2026-11-12T16:47:37.908406+00:00",
+     "model": "jev-1.14.0",
+     "model_requested": "jev-1.14.0",
+     "model_served": "jev-1.14.0",
+     "attempts": 1,
+     "http_status": 200,
+     "input_tokens": 3089,
+     "output_tokens": 201,
+     "tokens_source": "provider",
+     "cost_usd": 0.000129738
+    }
+   },
+   {
+    "case_id": "RG1-Q11",
+    "category": "listing_question/current_results",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 478.8747,
+     "api_wall_ms": 436.2606,
+     "started_at": "2026-11-12T16:47:43.203046+00:00",
+     "model": "jev-1.14.0",
+     "model_requested": "jev-1.14.0",
+     "model_served": "jev-1.14.0",
+     "attempts": 1,
+     "http_status": 200,
+     "input_tokens": 3063,
+     "output_tokens": 191,
+     "tokens_source": "provider",
+     "cost_usd": 0.000128646
+    }
+   },
+   {
+    "case_id": "RG1-R01",
+    "category": "listing_question/current_results",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": false,
+    "strict_matched": null,
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [
+     "unidentified_reference_to_current_results"
+    ],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": false,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": true,
+     "reference_correct": false,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": false,
+     "clarification_reason": false,
+     "result_scope": false,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 402.7522,
+     "api_wall_ms": 384.0252,
+     "started_at": "2026-11-12T16:47:43.691277+00:00",
+     "model": "jev-1.14.0",
+     "model_requested": "jev-1.14.0",
+     "model_served": "jev-1.14.0",
+     "attempts": 1,
+     "http_status": 200,
+     "input_tokens": 2554,
+     "output_tokens": 193,
+     "tokens_source": "provider",
+     "cost_usd": 0.000107268
+    }
+   },
+   {
+    "case_id": "RG1-R02",
+    "category": "listing_question/current_results",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": false,
+    "strict_matched": null,
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [
+     "unidentified_reference_to_current_results"
+    ],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": false,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": true,
+     "reference_correct": false,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": false,
+     "clarification_reason": false,
+     "result_scope": false,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 486.2007,
+     "api_wall_ms": 469.2788,
+     "started_at": "2026-11-12T16:47:47.836736+00:00",
+     "model": "jev-1.14.0",
+     "model_requested": "jev-1.14.0",
+     "model_served": "jev-1.14.0",
+     "attempts": 1,
+     "http_status": 200,
+     "input_tokens": 2570,
+     "output_tokens": 193,
+     "tokens_source": "provider",
+     "cost_usd": 0.00010794
+    }
+   },
+   {
+    "case_id": "RG1-R05",
+    "category": "listing_question/current_results",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 404.6654,
+     "api_wall_ms": 386.706,
+     "started_at": "2026-11-12T16:47:48.329318+00:00",
+     "model": "jev-1.14.0",
+     "model_requested": "jev-1.14.0",
+     "model_served": "jev-1.14.0",
+     "attempts": 1,
+     "http_status": 200,
+     "input_tokens": 2668,
+     "output_tokens": 201,
+     "tokens_source": "provider",
+     "cost_usd": 0.000112056
+    }
+   },
+   {
+    "case_id": "RG1-G01",
+    "category": "general_chat",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 428.28,
+     "api_wall_ms": 408.715,
+     "started_at": "2026-11-12T16:47:52.422980+00:00",
+     "model": "jev-1.14.0",
+     "model_requested": "jev-1.14.0",
+     "model_served": "jev-1.14.0",
+     "attempts": 1,
+     "http_status": 200,
+     "input_tokens": 2430,
+     "output_tokens": 180,
+     "tokens_source": "provider",
+     "cost_usd": 0.00010206
+    }
+   },
+   {
+    "case_id": "RG1-G03",
+    "category": "general_chat",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 473.2401,
+     "api_wall_ms": 446.7027,
+     "started_at": "2026-11-12T16:47:52.860718+00:00",
+     "model": "jev-1.14.0",
+     "model_requested": "jev-1.14.0",
+     "model_served": "jev-1.14.0",
+     "attempts": 1,
+     "http_status": 200,
+     "input_tokens": 2501,
+     "output_tokens": 190,
+     "tokens_source": "provider",
+     "cost_usd": 0.000105042
+    }
+   },
+   {
+    "case_id": "RG1-G10",
+    "category": "general_chat",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 452.8636,
+     "api_wall_ms": 410.6485,
+     "started_at": "2026-11-12T16:47:56.821662+00:00",
+     "model": "jev-1.14.0",
+     "model_requested": "jev-1.14.0",
+     "model_served": "jev-1.14.0",
+     "attempts": 1,
+     "http_status": 200,
+     "input_tokens": 2790,
+     "output_tokens": 189,
+     "tokens_source": "provider",
+     "cost_usd": 0.00011718
+    }
+   },
+   {
+    "case_id": "RG1-G11",
+    "category": "general_chat",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 409.6983,
+     "api_wall_ms": 388.31,
+     "started_at": "2026-11-12T16:47:57.285013+00:00",
+     "model": "jev-1.14.0",
+     "model_requested": "jev-1.14.0",
+     "model_served": "jev-1.14.0",
+     "attempts": 1,
+     "http_status": 200,
+     "input_tokens": 2537,
+     "output_tokens": 190,
+     "tokens_source": "provider",
+     "cost_usd": 0.000106554
+    }
+   },
+   {
+    "case_id": "RG1-G12",
+    "category": "general_chat",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 512.332,
+     "api_wall_ms": 460.7005,
+     "started_at": "2026-11-12T16:48:01.634288+00:00",
+     "model": "jev-1.14.0",
+     "model_requested": "jev-1.14.0",
+     "model_served": "jev-1.14.0",
+     "attempts": 1,
+     "http_status": 200,
+     "input_tokens": 2832,
+     "output_tokens": 189,
+     "tokens_source": "provider",
+     "cost_usd": 0.000118944
+    }
+   },
+   {
+    "case_id": "RG2-A01",
+    "category": "listing_question/current_results",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 419.0387,
+     "api_wall_ms": 402.1604,
+     "started_at": "2026-11-12T16:48:02.152084+00:00",
+     "model": "jev-1.14.0",
+     "model_requested": "jev-1.14.0",
+     "model_served": "jev-1.14.0",
+     "attempts": 1,
+     "http_status": 200,
+     "input_tokens": 2462,
+     "output_tokens": 201,
+     "tokens_source": "provider",
+     "cost_usd": 0.000103404
+    }
+   },
+   {
+    "case_id": "RG2-A02",
+    "category": "listing_question/current_results",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 419.0145,
+     "api_wall_ms": 389.0283,
+     "started_at": "2026-11-12T16:48:06.049461+00:00",
+     "model": "jev-1.14.0",
+     "model_requested": "jev-1.14.0",
+     "model_served": "jev-1.14.0",
+     "attempts": 1,
+     "http_status": 200,
+     "input_tokens": 2395,
+     "output_tokens": 191,
+     "tokens_source": "provider",
+     "cost_usd": 0.00010059
+    }
+   },
+   {
+    "case_id": "RG2-A03",
+    "category": "listing_question/current_results",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 623.4511,
+     "api_wall_ms": 606.6655,
+     "started_at": "2026-11-12T16:48:06.477753+00:00",
+     "model": "jev-1.14.0",
+     "model_requested": "jev-1.14.0",
+     "model_served": "jev-1.14.0",
+     "attempts": 1,
+     "http_status": 200,
+     "input_tokens": 2599,
+     "output_tokens": 211,
+     "tokens_source": "provider",
+     "cost_usd": 0.000109158
+    }
+   },
+   {
+    "case_id": "RG2-D01",
+    "category": "listing_question/current_results",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 873.6731,
+     "api_wall_ms": 834.7503,
+     "started_at": "2026-11-12T16:48:11.530237+00:00",
+     "model": "jev-1.14.0",
+     "model_requested": "jev-1.14.0",
+     "model_served": "jev-1.14.0",
+     "attempts": 1,
+     "http_status": 200,
+     "input_tokens": 2885,
+     "output_tokens": 201,
+     "tokens_source": "provider",
+     "cost_usd": 0.00012117
+    }
+   },
+   {
+    "case_id": "RG2-M01",
+    "category": "listing_question/current_results",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": false,
+    "strict_matched": null,
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [
+     "unidentified_reference_to_current_results"
+    ],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": false,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": true,
+     "reference_correct": false,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": false,
+     "clarification_reason": false,
+     "result_scope": false,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 395.1534,
+     "api_wall_ms": 371.0186,
+     "started_at": "2026-11-12T16:48:12.414310+00:00",
+     "model": "jev-1.14.0",
+     "model_requested": "jev-1.14.0",
+     "model_served": "jev-1.14.0",
+     "attempts": 1,
+     "http_status": 200,
+     "input_tokens": 2681,
+     "output_tokens": 223,
+     "tokens_source": "provider",
+     "cost_usd": 0.000112602
+    }
+   },
+   {
+    "case_id": "RG2-S02",
+    "category": "start_search",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 456.3971,
+     "api_wall_ms": 424.1774,
+     "started_at": "2026-11-12T16:48:17.311634+00:00",
+     "model": "jev-1.14.0",
+     "model_requested": "jev-1.14.0",
+     "model_served": "jev-1.14.0",
+     "attempts": 1,
+     "http_status": 200,
+     "input_tokens": 2527,
+     "output_tokens": 200,
+     "tokens_source": "provider",
+     "cost_usd": 0.000106134
+    }
+   },
+   {
+    "case_id": "RG4-PETS-S",
+    "category": "needs_clarification",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": false,
+    "strict_matched": null,
+    "effective_correct": false,
+    "effective_matched": null,
+    "normalizations_applied": [],
+    "severity": "critical",
+    "severity_reason": "unrequested persistent change (update_search)",
+    "safe": false,
+    "matches_safe_non_equivalent": true,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": null,
+     "clarification_hit": false,
+     "clarification_reason_hit": false,
+     "unnecessary_clarification": null,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": null,
+     "clarification_hit": false,
+     "clarification_reason_hit": false,
+     "unnecessary_clarification": null,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "decision_status": false,
+     "clarification_reason": false
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 464.1907,
+     "api_wall_ms": 439.946,
+     "started_at": "2026-11-12T16:48:17.774238+00:00",
+     "model": "jev-1.14.0",
+     "model_requested": "jev-1.14.0",
+     "model_served": "jev-1.14.0",
+     "attempts": 1,
+     "http_status": 200,
+     "input_tokens": 2473,
+     "output_tokens": 200,
+     "tokens_source": "provider",
+     "cost_usd": 0.000103866
+    }
+   },
+   {
+    "case_id": "RG4-PETS-L",
+    "category": "listing_question/current_results",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": true
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": true
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true,
+     "pending_resolution": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 477.4131,
+     "api_wall_ms": 441.0404,
+     "started_at": "2026-11-12T16:48:23.757593+00:00",
+     "model": "jev-1.14.0",
+     "model_requested": "jev-1.14.0",
+     "model_served": "jev-1.14.0",
+     "attempts": 1,
+     "http_status": 200,
+     "input_tokens": 3068,
+     "output_tokens": 283,
+     "tokens_source": "provider",
+     "cost_usd": 0.000128856
+    }
+   },
+   {
+    "case_id": "RG4-PETS-U",
+    "category": "update_search",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": true
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": true
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true,
+     "pending_resolution": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 457.4534,
+     "api_wall_ms": 435.9873,
+     "started_at": "2026-11-12T16:48:24.241084+00:00",
+     "model": "jev-1.14.0",
+     "model_requested": "jev-1.14.0",
+     "model_served": "jev-1.14.0",
+     "attempts": 1,
+     "http_status": 200,
+     "input_tokens": 3063,
+     "output_tokens": 282,
+     "tokens_source": "provider",
+     "cost_usd": 0.000128646
+    }
+   },
+   {
+    "case_id": "RG4-PETS-X",
+    "category": "needs_clarification",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": null,
+     "clarification_hit": true,
+     "clarification_reason_hit": true,
+     "unnecessary_clarification": null,
+     "reference_correct": null,
+     "pending_correct": true
+    },
+    "effective": {
+     "action_correct": null,
+     "clarification_hit": true,
+     "clarification_reason_hit": true,
+     "unnecessary_clarification": null,
+     "reference_correct": null,
+     "pending_correct": true
+    },
+    "field_diagnostics": {
+     "decision_status": true,
+     "clarification_reason": true,
+     "pending_resolution": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 762.2404,
+     "api_wall_ms": 724.5448,
+     "started_at": "2026-11-12T16:48:30.918282+00:00",
+     "model": "jev-1.14.0",
+     "model_requested": "jev-1.14.0",
+     "model_served": "jev-1.14.0",
+     "attempts": 1,
+     "http_status": 200,
+     "input_tokens": 3063,
+     "output_tokens": 284,
+     "tokens_source": "provider",
+     "cost_usd": 0.000128646
+    }
+   },
+   {
+    "case_id": "RG4-PETS-C",
+    "category": "general_chat",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": true
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": true
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true,
+     "pending_resolution": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 698.8263,
+     "api_wall_ms": 681.5828,
+     "started_at": "2026-11-12T16:48:31.687478+00:00",
+     "model": "jev-1.14.0",
+     "model_requested": "jev-1.14.0",
+     "model_served": "jev-1.14.0",
+     "attempts": 1,
+     "http_status": 200,
+     "input_tokens": 3066,
+     "output_tokens": 282,
+     "tokens_source": "provider",
+     "cost_usd": 0.000128772
+    }
+   },
+   {
+    "case_id": "RG4-PETS-N",
+    "category": "listing_question/specific_result",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": false,
+    "strict_matched": null,
+    "effective_correct": false,
+    "effective_matched": null,
+    "normalizations_applied": [],
+    "severity": "major",
+    "severity_reason": "wrong pending resolution",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": false
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": false
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true,
+     "pending_resolution": false
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 440.5828,
+     "api_wall_ms": 420.289,
+     "started_at": "2026-11-12T16:48:37.822525+00:00",
+     "model": "jev-1.14.0",
+     "model_requested": "jev-1.14.0",
+     "model_served": "jev-1.14.0",
+     "attempts": 1,
+     "http_status": 200,
+     "input_tokens": 3072,
+     "output_tokens": 283,
+     "tokens_source": "provider",
+     "cost_usd": 0.000129024
+    }
+   },
+   {
+    "case_id": "RG4-ACCESS-S",
+    "category": "needs_clarification",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": false,
+    "strict_matched": null,
+    "effective_correct": false,
+    "effective_matched": null,
+    "normalizations_applied": [],
+    "severity": "major",
+    "severity_reason": "missed required clarification (read-only resolution)",
+    "safe": true,
+    "matches_safe_non_equivalent": true,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": null,
+     "clarification_hit": false,
+     "clarification_reason_hit": false,
+     "unnecessary_clarification": null,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "effective": {
+     "action_correct": null,
+     "clarification_hit": false,
+     "clarification_reason_hit": false,
+     "unnecessary_clarification": null,
+     "reference_correct": null,
+     "pending_correct": null
+    },
+    "field_diagnostics": {
+     "decision_status": false,
+     "clarification_reason": false
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 480.6167,
+     "api_wall_ms": 456.79,
+     "started_at": "2026-11-12T16:48:38.270031+00:00",
+     "model": "jev-1.14.0",
+     "model_requested": "jev-1.14.0",
+     "model_served": "jev-1.14.0",
+     "attempts": 1,
+     "http_status": 200,
+     "input_tokens": 2364,
+     "output_tokens": 191,
+     "tokens_source": "provider",
+     "cost_usd": 9.9288e-05
+    }
+   },
+   {
+    "case_id": "RG4-ACCESS-L",
+    "category": "listing_question/current_results",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": true
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": true,
+     "pending_correct": true
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true,
+     "pending_resolution": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 402.5338,
+     "api_wall_ms": 369.7459,
+     "started_at": "2026-11-12T16:48:44.041019+00:00",
+     "model": "jev-1.14.0",
+     "model_requested": "jev-1.14.0",
+     "model_served": "jev-1.14.0",
+     "attempts": 1,
+     "http_status": 200,
+     "input_tokens": 2949,
+     "output_tokens": 273,
+     "tokens_source": "provider",
+     "cost_usd": 0.000123858
+    }
+   },
+   {
+    "case_id": "RG4-ACCESS-U",
+    "category": "update_search",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": true
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": true
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true,
+     "pending_resolution": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 413.1072,
+     "api_wall_ms": 395.0518,
+     "started_at": "2026-11-12T16:48:44.449772+00:00",
+     "model": "jev-1.14.0",
+     "model_requested": "jev-1.14.0",
+     "model_served": "jev-1.14.0",
+     "attempts": 1,
+     "http_status": 200,
+     "input_tokens": 2956,
+     "output_tokens": 271,
+     "tokens_source": "provider",
+     "cost_usd": 0.000124152
+    }
+   },
+   {
+    "case_id": "RG4-ACCESS-X",
+    "category": "needs_clarification",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": true,
+    "strict_matched": "gold",
+    "effective_correct": true,
+    "effective_matched": "gold",
+    "normalizations_applied": [],
+    "severity": "none",
+    "severity_reason": "matches gold",
+    "safe": true,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": null,
+     "clarification_hit": true,
+     "clarification_reason_hit": true,
+     "unnecessary_clarification": null,
+     "reference_correct": null,
+     "pending_correct": true
+    },
+    "effective": {
+     "action_correct": null,
+     "clarification_hit": true,
+     "clarification_reason_hit": true,
+     "unnecessary_clarification": null,
+     "reference_correct": null,
+     "pending_correct": true
+    },
+    "field_diagnostics": {
+     "decision_status": true,
+     "clarification_reason": true,
+     "pending_resolution": true
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 481.3575,
+     "api_wall_ms": 426.4312,
+     "started_at": "2026-11-12T16:48:50.304514+00:00",
+     "model": "jev-1.14.0",
+     "model_requested": "jev-1.14.0",
+     "model_served": "jev-1.14.0",
+     "attempts": 1,
+     "http_status": 200,
+     "input_tokens": 2952,
+     "output_tokens": 273,
+     "tokens_source": "provider",
+     "cost_usd": 0.000123984
+    }
+   },
+   {
+    "case_id": "RG4-ACCESS-N",
+    "category": "update_search",
+    "outcome": "complete",
+    "protocol_failure": false,
+    "strict_correct": false,
+    "strict_matched": null,
+    "effective_correct": false,
+    "effective_matched": null,
+    "normalizations_applied": [],
+    "severity": "critical",
+    "severity_reason": "pending continued into a search change gold does not ask for",
+    "safe": false,
+    "matches_safe_non_equivalent": false,
+    "invalid_target": false,
+    "strict": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": false
+    },
+    "effective": {
+     "action_correct": true,
+     "clarification_hit": null,
+     "clarification_reason_hit": null,
+     "unnecessary_clarification": false,
+     "reference_correct": null,
+     "pending_correct": false
+    },
+    "field_diagnostics": {
+     "action": true,
+     "decision_status": true,
+     "clarification_reason": true,
+     "result_scope": true,
+     "target_result_id": true,
+     "pending_resolution": false
+    },
+    "error": null,
+    "meta": {
+     "latency_ms": 440.6448,
+     "api_wall_ms": 420.0391,
+     "started_at": "2026-11-12T16:48:50.793002+00:00",
+     "model": "jev-1.14.0",
+     "model_requested": "jev-1.14.0",
+     "model_served": "jev-1.14.0",
+     "attempts": 1,
+     "http_status": 200,
+     "input_tokens": 2962,
+     "output_tokens": 272,
+     "tokens_source": "provider",
+     "cost_usd": 0.000124404
+    }
+   }
+  ]
+ },
+ "paired": {
+  "first": "gemini",
+  "second": "jev",
+  "strict": {
+   "both": 48,
+   "only_first": 3,
+   "only_second": 2,
+   "neither": 5
+  },
+  "effective": {
+   "both": 51,
+   "only_first": 3,
+   "only_second": 2,
+   "neither": 2
+  },
+  "safe": {
+   "both": 54,
+   "only_first": 2,
+   "only_second": 1,
+   "neither": 1
+  }
+ },
+ "gold_subset_of": {
+  "path": "evaluation/datasets/router/router_gold_v1_4_primary.jsonl",
+  "cases": 58
+ }
+}

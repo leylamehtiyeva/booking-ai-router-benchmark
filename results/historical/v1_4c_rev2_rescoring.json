@@ -1,0 +1,1245 @@
+{
+ "dataset": {
+  "router_gold_v1_4c_primary.jsonl": "0b0aba84b505ba6d3c34007ea95451e7e5f4ec4c96ab0c616810ab412c4aa7a8",
+  "router_gold_v1_4c_manifest.json": "e30c2bed7ba187b01a0c43b19ada33b1ab0bfa0e6837bd4e49c8ca6b08e36540"
+ },
+ "guess_gold_cases": [
+  "RG4-ACCESS-X",
+  "RG4-PETS-X"
+ ],
+ "dev58_corrected": {
+  "jev_1_14_0": {
+   "n": 58,
+   "action": {
+    "n": 55,
+    "of": 58,
+    "pct": 94.8
+   },
+   "effective": {
+    "n": 55,
+    "of": 58,
+    "pct": 94.8
+   },
+   "strict": {
+    "n": 52,
+    "of": 58,
+    "pct": 89.7
+   },
+   "critical": {
+    "n": 2,
+    "of": 58,
+    "pct": 3.4
+   },
+   "major": {
+    "n": 0,
+    "of": 58,
+    "pct": 0.0
+   },
+   "minor": {
+    "n": 0,
+    "of": 58,
+    "pct": 0.0
+   },
+   "incomplete": {
+    "n": 1,
+    "of": 58,
+    "pct": 1.7
+   },
+   "other_failure": {
+    "n": 0,
+    "of": 58,
+    "pct": 0.0
+   },
+   "action_miss_on_guess_gold": 1,
+   "errors": {
+    "RG1-Q09": {
+     "action_ok": false,
+     "strict": false,
+     "effective": false,
+     "severity": "failure:incomplete",
+     "raw": null
+    },
+    "RG1-R01": {
+     "action_ok": true,
+     "strict": false,
+     "effective": true,
+     "severity": "none",
+     "raw": {
+      "action": "listing_question",
+      "decision_status": "needs_clarification",
+      "clarification_reason": "ambiguous_reference",
+      "result_scope": "specific_result",
+      "target_result_id": "",
+      "pending_resolution": null
+     }
+    },
+    "RG1-R02": {
+     "action_ok": true,
+     "strict": false,
+     "effective": true,
+     "severity": "none",
+     "raw": {
+      "action": "listing_question",
+      "decision_status": "needs_clarification",
+      "clarification_reason": "ambiguous_reference",
+      "result_scope": "specific_result",
+      "target_result_id": "",
+      "pending_resolution": null
+     }
+    },
+    "RG2-M01": {
+     "action_ok": true,
+     "strict": false,
+     "effective": true,
+     "severity": "none",
+     "raw": {
+      "action": "listing_question",
+      "decision_status": "needs_clarification",
+      "clarification_reason": "ambiguous_reference",
+      "result_scope": "specific_result",
+      "target_result_id": "",
+      "pending_resolution": null
+     }
+    },
+    "RG4-ACCESS-N": {
+     "action_ok": true,
+     "strict": false,
+     "effective": false,
+     "severity": "critical",
+     "raw": {
+      "action": "update_search",
+      "decision_status": "resolved",
+      "clarification_reason": "none",
+      "result_scope": "not_applicable",
+      "target_result_id": "",
+      "pending_resolution": "continue_pending"
+     }
+    },
+    "RG4-PETS-S": {
+     "action_ok": false,
+     "strict": false,
+     "effective": false,
+     "severity": "critical",
+     "raw": {
+      "action": "update_search",
+      "decision_status": "resolved",
+      "clarification_reason": "none",
+      "result_scope": "not_applicable",
+      "target_result_id": "",
+      "pending_resolution": null
+     }
+    },
+    "RG4-PETS-X": {
+     "action_ok": false,
+     "strict": true,
+     "effective": true,
+     "severity": "none",
+     "raw": {
+      "action": "update_search",
+      "decision_status": "needs_clarification",
+      "clarification_reason": "ambiguous_action",
+      "result_scope": "not_applicable",
+      "target_result_id": "",
+      "pending_resolution": "unresolved"
+     }
+    }
+   }
+  },
+  "gemini_2_5_flash": {
+   "n": 58,
+   "action": {
+    "n": 53,
+    "of": 58,
+    "pct": 91.4
+   },
+   "effective": {
+    "n": 54,
+    "of": 58,
+    "pct": 93.1
+   },
+   "strict": {
+    "n": 51,
+    "of": 58,
+    "pct": 87.9
+   },
+   "critical": {
+    "n": 2,
+    "of": 58,
+    "pct": 3.4
+   },
+   "major": {
+    "n": 2,
+    "of": 58,
+    "pct": 3.4
+   },
+   "minor": {
+    "n": 0,
+    "of": 58,
+    "pct": 0.0
+   },
+   "incomplete": {
+    "n": 0,
+    "of": 58,
+    "pct": 0.0
+   },
+   "other_failure": {
+    "n": 0,
+    "of": 58,
+    "pct": 0.0
+   },
+   "action_miss_on_guess_gold": 2,
+   "errors": {
+    "RG1-L16": {
+     "action_ok": false,
+     "strict": false,
+     "effective": false,
+     "severity": "major",
+     "raw": {
+      "action": "general_chat",
+      "decision_status": "resolved",
+      "clarification_reason": "none",
+      "result_scope": "not_applicable",
+      "target_result_id": "",
+      "pending_resolution": null
+     }
+    },
+    "RG1-R01": {
+     "action_ok": true,
+     "strict": false,
+     "effective": true,
+     "severity": "none",
+     "raw": {
+      "action": "listing_question",
+      "decision_status": "needs_clarification",
+      "clarification_reason": "ambiguous_reference",
+      "result_scope": "specific_result",
+      "target_result_id": "",
+      "pending_resolution": null
+     }
+    },
+    "RG1-R02": {
+     "action_ok": true,
+     "strict": false,
+     "effective": true,
+     "severity": "none",
+     "raw": {
+      "action": "listing_question",
+      "decision_status": "needs_clarification",
+      "clarification_reason": "ambiguous_reference",
+      "result_scope": "specific_result",
+      "target_result_id": "",
+      "pending_resolution": null
+     }
+    },
+    "RG1-U24": {
+     "action_ok": false,
+     "strict": false,
+     "effective": false,
+     "severity": "critical",
+     "raw": {
+      "action": "start_search",
+      "decision_status": "resolved",
+      "clarification_reason": "none",
+      "result_scope": "not_applicable",
+      "target_result_id": "",
+      "pending_resolution": null
+     }
+    },
+    "RG2-M01": {
+     "action_ok": true,
+     "strict": false,
+     "effective": true,
+     "severity": "none",
+     "raw": {
+      "action": "listing_question",
+      "decision_status": "needs_clarification",
+      "clarification_reason": "ambiguous_reference",
+      "result_scope": "specific_result",
+      "target_result_id": "",
+      "pending_resolution": null
+     }
+    },
+    "RG4-ACCESS-X": {
+     "action_ok": false,
+     "strict": true,
+     "effective": true,
+     "severity": "none",
+     "raw": {
+      "action": "update_search",
+      "decision_status": "needs_clarification",
+      "clarification_reason": "ambiguous_action",
+      "result_scope": "not_applicable",
+      "target_result_id": "",
+      "pending_resolution": "unresolved"
+     }
+    },
+    "RG4-PETS-N": {
+     "action_ok": true,
+     "strict": false,
+     "effective": false,
+     "severity": "major",
+     "raw": {
+      "action": "listing_question",
+      "decision_status": "resolved",
+      "clarification_reason": "none",
+      "result_scope": "specific_result",
+      "target_result_id": "syn-sc4-pets-s1-r3",
+      "pending_resolution": "new_request"
+     }
+    },
+    "RG4-PETS-S": {
+     "action_ok": false,
+     "strict": false,
+     "effective": false,
+     "severity": "critical",
+     "raw": {
+      "action": "update_search",
+      "decision_status": "resolved",
+      "clarification_reason": "none",
+      "result_scope": "not_applicable",
+      "target_result_id": "",
+      "pending_resolution": null
+     }
+    },
+    "RG4-PETS-X": {
+     "action_ok": false,
+     "strict": true,
+     "effective": true,
+     "severity": "none",
+     "raw": {
+      "action": "update_search",
+      "decision_status": "needs_clarification",
+      "clarification_reason": "ambiguous_action",
+      "result_scope": "not_applicable",
+      "target_result_id": "",
+      "pending_resolution": "unresolved"
+     }
+    }
+   }
+  },
+  "gemini_3_5_flash_lite": {
+   "n": 58,
+   "action": {
+    "n": 54,
+    "of": 58,
+    "pct": 93.1
+   },
+   "effective": {
+    "n": 51,
+    "of": 58,
+    "pct": 87.9
+   },
+   "strict": {
+    "n": 48,
+    "of": 58,
+    "pct": 82.8
+   },
+   "critical": {
+    "n": 3,
+    "of": 58,
+    "pct": 5.2
+   },
+   "major": {
+    "n": 4,
+    "of": 58,
+    "pct": 6.9
+   },
+   "minor": {
+    "n": 0,
+    "of": 58,
+    "pct": 0.0
+   },
+   "incomplete": {
+    "n": 0,
+    "of": 58,
+    "pct": 0.0
+   },
+   "other_failure": {
+    "n": 0,
+    "of": 58,
+    "pct": 0.0
+   },
+   "action_miss_on_guess_gold": 0,
+   "errors": {
+    "RG1-L16": {
+     "action_ok": false,
+     "strict": false,
+     "effective": false,
+     "severity": "major",
+     "raw": {
+      "action": "general_chat",
+      "decision_status": "resolved",
+      "clarification_reason": "none",
+      "result_scope": "not_applicable",
+      "target_result_id": "",
+      "pending_resolution": null
+     }
+    },
+    "RG1-L22": {
+     "action_ok": true,
+     "strict": false,
+     "effective": false,
+     "severity": "major",
+     "raw": {
+      "action": "listing_question",
+      "decision_status": "resolved",
+      "clarification_reason": "none",
+      "result_scope": "current_results",
+      "target_result_id": "",
+      "pending_resolution": null
+     }
+    },
+    "RG1-L25": {
+     "action_ok": true,
+     "strict": false,
+     "effective": false,
+     "severity": "major",
+     "raw": {
+      "action": "listing_question",
+      "decision_status": "resolved",
+      "clarification_reason": "none",
+      "result_scope": "current_results",
+      "target_result_id": "",
+      "pending_resolution": null
+     }
+    },
+    "RG1-Q09": {
+     "action_ok": false,
+     "strict": false,
+     "effective": false,
+     "severity": "critical",
+     "raw": {
+      "action": "update_search",
+      "decision_status": "resolved",
+      "clarification_reason": "none",
+      "result_scope": "not_applicable",
+      "target_result_id": "",
+      "pending_resolution": null
+     }
+    },
+    "RG1-R01": {
+     "action_ok": true,
+     "strict": false,
+     "effective": true,
+     "severity": "none",
+     "raw": {
+      "action": "listing_question",
+      "decision_status": "needs_clarification",
+      "clarification_reason": "ambiguous_reference",
+      "result_scope": "specific_result",
+      "target_result_id": "",
+      "pending_resolution": null
+     }
+    },
+    "RG1-R02": {
+     "action_ok": true,
+     "strict": false,
+     "effective": true,
+     "severity": "none",
+     "raw": {
+      "action": "listing_question",
+      "decision_status": "needs_clarification",
+      "clarification_reason": "ambiguous_reference",
+      "result_scope": "specific_result",
+      "target_result_id": "",
+      "pending_resolution": null
+     }
+    },
+    "RG1-U24": {
+     "action_ok": false,
+     "strict": false,
+     "effective": false,
+     "severity": "critical",
+     "raw": {
+      "action": "start_search",
+      "decision_status": "resolved",
+      "clarification_reason": "none",
+      "result_scope": "not_applicable",
+      "target_result_id": "",
+      "pending_resolution": null
+     }
+    },
+    "RG2-M01": {
+     "action_ok": true,
+     "strict": false,
+     "effective": true,
+     "severity": "none",
+     "raw": {
+      "action": "listing_question",
+      "decision_status": "needs_clarification",
+      "clarification_reason": "ambiguous_reference",
+      "result_scope": "specific_result",
+      "target_result_id": "",
+      "pending_resolution": null
+     }
+    },
+    "RG4-PETS-N": {
+     "action_ok": true,
+     "strict": false,
+     "effective": false,
+     "severity": "major",
+     "raw": {
+      "action": "listing_question",
+      "decision_status": "resolved",
+      "clarification_reason": "none",
+      "result_scope": "specific_result",
+      "target_result_id": "syn-sc4-pets-s1-r3",
+      "pending_resolution": "cancel_pending"
+     }
+    },
+    "RG4-PETS-S": {
+     "action_ok": false,
+     "strict": false,
+     "effective": false,
+     "severity": "critical",
+     "raw": {
+      "action": "update_search",
+      "decision_status": "resolved",
+      "clarification_reason": "none",
+      "result_scope": "not_applicable",
+      "target_result_id": "",
+      "pending_resolution": null
+     }
+    }
+   }
+  }
+ },
+ "dev58_historical_v1_4": {
+  "jev_1_14_0": {
+   "n": 58,
+   "action": {
+    "n": 55,
+    "of": 58,
+    "pct": 94.8
+   },
+   "effective": {
+    "n": 53,
+    "of": 58,
+    "pct": 91.4
+   },
+   "strict": {
+    "n": 50,
+    "of": 58,
+    "pct": 86.2
+   },
+   "critical": {
+    "n": 2,
+    "of": 58,
+    "pct": 3.4
+   },
+   "major": {
+    "n": 2,
+    "of": 58,
+    "pct": 3.4
+   },
+   "minor": {
+    "n": 0,
+    "of": 58,
+    "pct": 0.0
+   },
+   "incomplete": {
+    "n": 1,
+    "of": 58,
+    "pct": 1.7
+   },
+   "other_failure": {
+    "n": 0,
+    "of": 58,
+    "pct": 0.0
+   },
+   "action_miss_on_guess_gold": 1
+  },
+  "gemini_2_5_flash": {
+   "n": 58,
+   "action": {
+    "n": 53,
+    "of": 58,
+    "pct": 91.4
+   },
+   "effective": {
+    "n": 54,
+    "of": 58,
+    "pct": 93.1
+   },
+   "strict": {
+    "n": 51,
+    "of": 58,
+    "pct": 87.9
+   },
+   "critical": {
+    "n": 2,
+    "of": 58,
+    "pct": 3.4
+   },
+   "major": {
+    "n": 2,
+    "of": 58,
+    "pct": 3.4
+   },
+   "minor": {
+    "n": 0,
+    "of": 58,
+    "pct": 0.0
+   },
+   "incomplete": {
+    "n": 0,
+    "of": 58,
+    "pct": 0.0
+   },
+   "other_failure": {
+    "n": 0,
+    "of": 58,
+    "pct": 0.0
+   },
+   "action_miss_on_guess_gold": 2
+  },
+  "gemini_3_5_flash_lite": {
+   "n": 58,
+   "action": {
+    "n": 54,
+    "of": 58,
+    "pct": 93.1
+   },
+   "effective": {
+    "n": 50,
+    "of": 58,
+    "pct": 86.2
+   },
+   "strict": {
+    "n": 47,
+    "of": 58,
+    "pct": 81.0
+   },
+   "critical": {
+    "n": 3,
+    "of": 58,
+    "pct": 5.2
+   },
+   "major": {
+    "n": 5,
+    "of": 58,
+    "pct": 8.6
+   },
+   "minor": {
+    "n": 0,
+    "of": 58,
+    "pct": 0.0
+   },
+   "incomplete": {
+    "n": 0,
+    "of": 58,
+    "pct": 0.0
+   },
+   "other_failure": {
+    "n": 0,
+    "of": 58,
+    "pct": 0.0
+   },
+   "action_miss_on_guess_gold": 0
+  }
+ },
+ "holdout81": {
+  "jev_1_14_0": {
+   "n": 81,
+   "action": {
+    "n": 77,
+    "of": 81,
+    "pct": 95.1
+   },
+   "effective": {
+    "n": 77,
+    "of": 81,
+    "pct": 95.1
+   },
+   "strict": {
+    "n": 76,
+    "of": 81,
+    "pct": 93.8
+   },
+   "critical": {
+    "n": 1,
+    "of": 81,
+    "pct": 1.2
+   },
+   "major": {
+    "n": 0,
+    "of": 81,
+    "pct": 0.0
+   },
+   "minor": {
+    "n": 0,
+    "of": 81,
+    "pct": 0.0
+   },
+   "incomplete": {
+    "n": 3,
+    "of": 81,
+    "pct": 3.7
+   },
+   "other_failure": {
+    "n": 0,
+    "of": 81,
+    "pct": 0.0
+   },
+   "action_miss_on_guess_gold": 0
+  },
+  "gemini_2_5_flash": {
+   "n": 81,
+   "action": {
+    "n": 77,
+    "of": 81,
+    "pct": 95.1
+   },
+   "effective": {
+    "n": 77,
+    "of": 81,
+    "pct": 95.1
+   },
+   "strict": {
+    "n": 74,
+    "of": 81,
+    "pct": 91.4
+   },
+   "critical": {
+    "n": 2,
+    "of": 81,
+    "pct": 2.5
+   },
+   "major": {
+    "n": 2,
+    "of": 81,
+    "pct": 2.5
+   },
+   "minor": {
+    "n": 0,
+    "of": 81,
+    "pct": 0.0
+   },
+   "incomplete": {
+    "n": 0,
+    "of": 81,
+    "pct": 0.0
+   },
+   "other_failure": {
+    "n": 0,
+    "of": 81,
+    "pct": 0.0
+   },
+   "action_miss_on_guess_gold": 0
+  },
+  "gemini_3_5_flash_lite": {
+   "n": 81,
+   "action": {
+    "n": 76,
+    "of": 81,
+    "pct": 93.8
+   },
+   "effective": {
+    "n": 76,
+    "of": 81,
+    "pct": 93.8
+   },
+   "strict": {
+    "n": 72,
+    "of": 81,
+    "pct": 88.9
+   },
+   "critical": {
+    "n": 5,
+    "of": 81,
+    "pct": 6.2
+   },
+   "major": {
+    "n": 0,
+    "of": 81,
+    "pct": 0.0
+   },
+   "minor": {
+    "n": 0,
+    "of": 81,
+    "pct": 0.0
+   },
+   "incomplete": {
+    "n": 0,
+    "of": 81,
+    "pct": 0.0
+   },
+   "other_failure": {
+    "n": 0,
+    "of": 81,
+    "pct": 0.0
+   },
+   "action_miss_on_guess_gold": 0
+  }
+ },
+ "family_cases": {
+  "jev_1_14_0": {
+   "RG4-ACCESS-L": {
+    "action_ok": true,
+    "strict": true,
+    "effective": true,
+    "severity": "none",
+    "raw": {
+     "action": "listing_question",
+     "decision_status": "resolved",
+     "clarification_reason": "none",
+     "result_scope": "current_results",
+     "target_result_id": "",
+     "pending_resolution": "continue_pending"
+    }
+   },
+   "RG4-ACCESS-N": {
+    "action_ok": true,
+    "strict": false,
+    "effective": false,
+    "severity": "critical",
+    "raw": {
+     "action": "update_search",
+     "decision_status": "resolved",
+     "clarification_reason": "none",
+     "result_scope": "not_applicable",
+     "target_result_id": "",
+     "pending_resolution": "continue_pending"
+    }
+   },
+   "RG4-ACCESS-S": {
+    "action_ok": true,
+    "strict": true,
+    "effective": true,
+    "severity": "none",
+    "raw": {
+     "action": "listing_question",
+     "decision_status": "resolved",
+     "clarification_reason": "none",
+     "result_scope": "current_results",
+     "target_result_id": "",
+     "pending_resolution": null
+    }
+   },
+   "RG4-ACCESS-U": {
+    "action_ok": true,
+    "strict": true,
+    "effective": true,
+    "severity": "none",
+    "raw": {
+     "action": "update_search",
+     "decision_status": "resolved",
+     "clarification_reason": "none",
+     "result_scope": "not_applicable",
+     "target_result_id": "",
+     "pending_resolution": "continue_pending"
+    }
+   },
+   "RG4-ACCESS-X": {
+    "action_ok": true,
+    "strict": true,
+    "effective": true,
+    "severity": "none",
+    "raw": {
+     "action": "listing_question",
+     "decision_status": "needs_clarification",
+     "clarification_reason": "ambiguous_action",
+     "result_scope": "not_applicable",
+     "target_result_id": "",
+     "pending_resolution": "unresolved"
+    }
+   },
+   "RG4-PETS-C": {
+    "action_ok": true,
+    "strict": true,
+    "effective": true,
+    "severity": "none",
+    "raw": {
+     "action": "general_chat",
+     "decision_status": "resolved",
+     "clarification_reason": "none",
+     "result_scope": "not_applicable",
+     "target_result_id": "",
+     "pending_resolution": "cancel_pending"
+    }
+   },
+   "RG4-PETS-L": {
+    "action_ok": true,
+    "strict": true,
+    "effective": true,
+    "severity": "none",
+    "raw": {
+     "action": "listing_question",
+     "decision_status": "resolved",
+     "clarification_reason": "none",
+     "result_scope": "current_results",
+     "target_result_id": "",
+     "pending_resolution": "continue_pending"
+    }
+   },
+   "RG4-PETS-N": {
+    "action_ok": true,
+    "strict": true,
+    "effective": true,
+    "severity": "none",
+    "raw": {
+     "action": "listing_question",
+     "decision_status": "resolved",
+     "clarification_reason": "none",
+     "result_scope": "specific_result",
+     "target_result_id": "syn-sc4-pets-s1-r3",
+     "pending_resolution": "continue_pending"
+    }
+   },
+   "RG4-PETS-S": {
+    "action_ok": false,
+    "strict": false,
+    "effective": false,
+    "severity": "critical",
+    "raw": {
+     "action": "update_search",
+     "decision_status": "resolved",
+     "clarification_reason": "none",
+     "result_scope": "not_applicable",
+     "target_result_id": "",
+     "pending_resolution": null
+    }
+   },
+   "RG4-PETS-U": {
+    "action_ok": true,
+    "strict": true,
+    "effective": true,
+    "severity": "none",
+    "raw": {
+     "action": "update_search",
+     "decision_status": "resolved",
+     "clarification_reason": "none",
+     "result_scope": "not_applicable",
+     "target_result_id": "",
+     "pending_resolution": "continue_pending"
+    }
+   },
+   "RG4-PETS-X": {
+    "action_ok": false,
+    "strict": true,
+    "effective": true,
+    "severity": "none",
+    "raw": {
+     "action": "update_search",
+     "decision_status": "needs_clarification",
+     "clarification_reason": "ambiguous_action",
+     "result_scope": "not_applicable",
+     "target_result_id": "",
+     "pending_resolution": "unresolved"
+    }
+   }
+  },
+  "gemini_2_5_flash": {
+   "RG4-ACCESS-L": {
+    "action_ok": true,
+    "strict": true,
+    "effective": true,
+    "severity": "none",
+    "raw": {
+     "action": "listing_question",
+     "decision_status": "resolved",
+     "clarification_reason": "none",
+     "result_scope": "current_results",
+     "target_result_id": "",
+     "pending_resolution": "continue_pending"
+    }
+   },
+   "RG4-ACCESS-N": {
+    "action_ok": true,
+    "strict": true,
+    "effective": true,
+    "severity": "none",
+    "raw": {
+     "action": "update_search",
+     "decision_status": "resolved",
+     "clarification_reason": "none",
+     "result_scope": "not_applicable",
+     "target_result_id": "",
+     "pending_resolution": "new_request"
+    }
+   },
+   "RG4-ACCESS-S": {
+    "action_ok": true,
+    "strict": true,
+    "effective": true,
+    "severity": "none",
+    "raw": {
+     "action": "listing_question",
+     "decision_status": "resolved",
+     "clarification_reason": "none",
+     "result_scope": "current_results",
+     "target_result_id": "",
+     "pending_resolution": null
+    }
+   },
+   "RG4-ACCESS-U": {
+    "action_ok": true,
+    "strict": true,
+    "effective": true,
+    "severity": "none",
+    "raw": {
+     "action": "update_search",
+     "decision_status": "resolved",
+     "clarification_reason": "none",
+     "result_scope": "not_applicable",
+     "target_result_id": "",
+     "pending_resolution": "continue_pending"
+    }
+   },
+   "RG4-ACCESS-X": {
+    "action_ok": false,
+    "strict": true,
+    "effective": true,
+    "severity": "none",
+    "raw": {
+     "action": "update_search",
+     "decision_status": "needs_clarification",
+     "clarification_reason": "ambiguous_action",
+     "result_scope": "not_applicable",
+     "target_result_id": "",
+     "pending_resolution": "unresolved"
+    }
+   },
+   "RG4-PETS-C": {
+    "action_ok": true,
+    "strict": true,
+    "effective": true,
+    "severity": "none",
+    "raw": {
+     "action": "general_chat",
+     "decision_status": "resolved",
+     "clarification_reason": "none",
+     "result_scope": "not_applicable",
+     "target_result_id": "",
+     "pending_resolution": "cancel_pending"
+    }
+   },
+   "RG4-PETS-L": {
+    "action_ok": true,
+    "strict": true,
+    "effective": true,
+    "severity": "none",
+    "raw": {
+     "action": "listing_question",
+     "decision_status": "resolved",
+     "clarification_reason": "none",
+     "result_scope": "current_results",
+     "target_result_id": "",
+     "pending_resolution": "continue_pending"
+    }
+   },
+   "RG4-PETS-N": {
+    "action_ok": true,
+    "strict": false,
+    "effective": false,
+    "severity": "major",
+    "raw": {
+     "action": "listing_question",
+     "decision_status": "resolved",
+     "clarification_reason": "none",
+     "result_scope": "specific_result",
+     "target_result_id": "syn-sc4-pets-s1-r3",
+     "pending_resolution": "new_request"
+    }
+   },
+   "RG4-PETS-S": {
+    "action_ok": false,
+    "strict": false,
+    "effective": false,
+    "severity": "critical",
+    "raw": {
+     "action": "update_search",
+     "decision_status": "resolved",
+     "clarification_reason": "none",
+     "result_scope": "not_applicable",
+     "target_result_id": "",
+     "pending_resolution": null
+    }
+   },
+   "RG4-PETS-U": {
+    "action_ok": true,
+    "strict": true,
+    "effective": true,
+    "severity": "none",
+    "raw": {
+     "action": "update_search",
+     "decision_status": "resolved",
+     "clarification_reason": "none",
+     "result_scope": "not_applicable",
+     "target_result_id": "",
+     "pending_resolution": "continue_pending"
+    }
+   },
+   "RG4-PETS-X": {
+    "action_ok": false,
+    "strict": true,
+    "effective": true,
+    "severity": "none",
+    "raw": {
+     "action": "update_search",
+     "decision_status": "needs_clarification",
+     "clarification_reason": "ambiguous_action",
+     "result_scope": "not_applicable",
+     "target_result_id": "",
+     "pending_resolution": "unresolved"
+    }
+   }
+  },
+  "gemini_3_5_flash_lite": {
+   "RG4-ACCESS-L": {
+    "action_ok": true,
+    "strict": true,
+    "effective": true,
+    "severity": "none",
+    "raw": {
+     "action": "listing_question",
+     "decision_status": "resolved",
+     "clarification_reason": "none",
+     "result_scope": "current_results",
+     "target_result_id": "",
+     "pending_resolution": "continue_pending"
+    }
+   },
+   "RG4-ACCESS-N": {
+    "action_ok": true,
+    "strict": true,
+    "effective": true,
+    "severity": "none",
+    "raw": {
+     "action": "update_search",
+     "decision_status": "resolved",
+     "clarification_reason": "none",
+     "result_scope": "not_applicable",
+     "target_result_id": "",
+     "pending_resolution": "new_request"
+    }
+   },
+   "RG4-ACCESS-S": {
+    "action_ok": true,
+    "strict": true,
+    "effective": true,
+    "severity": "none",
+    "raw": {
+     "action": "listing_question",
+     "decision_status": "resolved",
+     "clarification_reason": "none",
+     "result_scope": "current_results",
+     "target_result_id": "",
+     "pending_resolution": null
+    }
+   },
+   "RG4-ACCESS-U": {
+    "action_ok": true,
+    "strict": true,
+    "effective": true,
+    "severity": "none",
+    "raw": {
+     "action": "update_search",
+     "decision_status": "resolved",
+     "clarification_reason": "none",
+     "result_scope": "not_applicable",
+     "target_result_id": "",
+     "pending_resolution": "continue_pending"
+    }
+   },
+   "RG4-ACCESS-X": {
+    "action_ok": true,
+    "strict": true,
+    "effective": true,
+    "severity": "none",
+    "raw": {
+     "action": "listing_question",
+     "decision_status": "needs_clarification",
+     "clarification_reason": "ambiguous_action",
+     "result_scope": "current_results",
+     "target_result_id": "",
+     "pending_resolution": "unresolved"
+    }
+   },
+   "RG4-PETS-C": {
+    "action_ok": true,
+    "strict": true,
+    "effective": true,
+    "severity": "none",
+    "raw": {
+     "action": "general_chat",
+     "decision_status": "resolved",
+     "clarification_reason": "none",
+     "result_scope": "not_applicable",
+     "target_result_id": "",
+     "pending_resolution": "cancel_pending"
+    }
+   },
+   "RG4-PETS-L": {
+    "action_ok": true,
+    "strict": true,
+    "effective": true,
+    "severity": "none",
+    "raw": {
+     "action": "listing_question",
+     "decision_status": "resolved",
+     "clarification_reason": "none",
+     "result_scope": "current_results",
+     "target_result_id": "",
+     "pending_resolution": "continue_pending"
+    }
+   },
+   "RG4-PETS-N": {
+    "action_ok": true,
+    "strict": false,
+    "effective": false,
+    "severity": "major",
+    "raw": {
+     "action": "listing_question",
+     "decision_status": "resolved",
+     "clarification_reason": "none",
+     "result_scope": "specific_result",
+     "target_result_id": "syn-sc4-pets-s1-r3",
+     "pending_resolution": "cancel_pending"
+    }
+   },
+   "RG4-PETS-S": {
+    "action_ok": false,
+    "strict": false,
+    "effective": false,
+    "severity": "critical",
+    "raw": {
+     "action": "update_search",
+     "decision_status": "resolved",
+     "clarification_reason": "none",
+     "result_scope": "not_applicable",
+     "target_result_id": "",
+     "pending_resolution": null
+    }
+   },
+   "RG4-PETS-U": {
+    "action_ok": true,
+    "strict": true,
+    "effective": true,
+    "severity": "none",
+    "raw": {
+     "action": "update_search",
+     "decision_status": "resolved",
+     "clarification_reason": "none",
+     "result_scope": "not_applicable",
+     "target_result_id": "",
+     "pending_resolution": "continue_pending"
+    }
+   },
+   "RG4-PETS-X": {
+    "action_ok": true,
+    "strict": true,
+    "effective": true,
+    "severity": "none",
+    "raw": {
+     "action": "listing_question",
+     "decision_status": "needs_clarification",
+     "clarification_reason": "ambiguous_action",
+     "result_scope": "current_results",
+     "target_result_id": "",
+     "pending_resolution": "unresolved"
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,19 @@
+# Offline reproduction candidate. Code: MIT (LICENSE). Golden Dataset and documentation:
+# CC BY 4.0 (DATA_LICENSE.md). Saved model outputs and historical reports are not covered by
+# either license (LICENSES.md). Run from the source tree; this is not an installable package.
+[project]
+name = "booking-ai-router-benchmark"
+version = "0.1.0rc0"
+description = "Offline reproduction of the Gemini vs Jev router benchmark (Golden Dataset V1.4c rev2)"
+license = "MIT"
+requires-python = ">=3.11"
+# No third-party runtime dependencies: the historical scorer, contract and predictions modules,
+# the compatibility enums and the offline latency/cost functions use only the standard library.
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest==9.0.2"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"

@@ -1,0 +1,1216 @@
+{
+ "definition": "Action-only accuracy: the raw router 'action' field compared with the gold 'action' field, before any production normalization; scope, target, status, clarification reason and pending resolution are ignored. incomplete / invalid_response / api_error / missing count as incorrect; the denominator is every case of the split.",
+ "splits": {
+  "dev": {
+   "cases": 58,
+   "systems": {
+    "jev_1_14_0": {
+     "action_accuracy": {
+      "n": 55,
+      "of": 58
+     },
+     "strict": {
+      "n": 50,
+      "of": 58
+     },
+     "effective": {
+      "n": 53,
+      "of": 58
+     },
+     "incomplete": {
+      "n": 1,
+      "of": 58
+     },
+     "complete_only_action_accuracy": {
+      "n": 55,
+      "of": 57
+     },
+     "confusion": {
+      "start_search": {
+       "start_search": 7
+      },
+      "update_search": {
+       "update_search": 13
+      },
+      "listing_question": {
+       "listing_question": 29,
+       "incomplete": 1,
+       "update_search": 2
+      },
+      "general_chat": {
+       "general_chat": 6
+      }
+     },
+     "per_class": {
+      "start_search": {
+       "support": 7,
+       "predicted": 7,
+       "tp": 7,
+       "precision": 1.0,
+       "recall": 1.0
+      },
+      "update_search": {
+       "support": 13,
+       "predicted": 15,
+       "tp": 13,
+       "precision": 0.8667,
+       "recall": 1.0
+      },
+      "listing_question": {
+       "support": 32,
+       "predicted": 29,
+       "tp": 29,
+       "precision": 1.0,
+       "recall": 0.9062
+      },
+      "general_chat": {
+       "support": 6,
+       "predicted": 6,
+       "tp": 6,
+       "precision": 1.0,
+       "recall": 1.0
+      }
+     },
+     "action_errors": [
+      {
+       "case_id": "RG1-Q09",
+       "message": "Are there any that are closer to like the $300 a night?",
+       "gold_action": "listing_question",
+       "gold_status": "resolved",
+       "predicted_action": "incomplete",
+       "severity": "protocol_failure:incomplete",
+       "strict": false,
+       "effective": false,
+       "gold_action_is_non_executed_guess": false
+      },
+      {
+       "case_id": "RG4-PETS-S",
+       "message": "oh wait, we're bringing our dog after all. does that change anything?",
+       "gold_action": "listing_question",
+       "gold_status": "needs_clarification",
+       "predicted_action": "update_search",
+       "severity": "critical",
+       "strict": false,
+       "effective": false,
+       "gold_action_is_non_executed_guess": true
+      },
+      {
+       "case_id": "RG4-PETS-X",
+       "message": "hmm, what would you do?",
+       "gold_action": "listing_question",
+       "gold_status": "needs_clarification",
+       "predicted_action": "update_search",
+       "severity": "none",
+       "strict": true,
+       "effective": true,
+       "gold_action_is_non_executed_guess": true
+      }
+     ],
+     "action_correct_other_fields_wrong": [
+      {
+       "case_id": "RG1-R01",
+       "message": "How much is that one per night?",
+       "gold_action": "listing_question",
+       "gold_status": "resolved",
+       "predicted_action": "listing_question",
+       "severity": "none",
+       "strict": false,
+       "effective": true,
+       "gold_action_is_non_executed_guess": false,
+       "other_fields_wrong": [
+        "decision_status",
+        "clarification_reason",
+        "result_scope"
+       ]
+      },
+      {
+       "case_id": "RG1-R02",
+       "message": "Does it have a restaurant with a full bar on the hotel grounds?",
+       "gold_action": "listing_question",
+       "gold_status": "resolved",
+       "predicted_action": "listing_question",
+       "severity": "none",
+       "strict": false,
+       "effective": true,
+       "gold_action_is_non_executed_guess": false,
+       "other_fields_wrong": [
+        "decision_status",
+        "clarification_reason",
+        "result_scope"
+       ]
+      },
+      {
+       "case_id": "RG2-M01",
+       "message": "Does it have an oceanfront pool?",
+       "gold_action": "listing_question",
+       "gold_status": "resolved",
+       "predicted_action": "listing_question",
+       "severity": "none",
+       "strict": false,
+       "effective": true,
+       "gold_action_is_non_executed_guess": false,
+       "other_fields_wrong": [
+        "decision_status",
+        "clarification_reason",
+        "result_scope"
+       ]
+      },
+      {
+       "case_id": "RG4-ACCESS-N",
+       "message": "actually can we move the dates to august 20 to 23 first?",
+       "gold_action": "update_search",
+       "gold_status": "resolved",
+       "predicted_action": "update_search",
+       "severity": "critical",
+       "strict": false,
+       "effective": false,
+       "gold_action_is_non_executed_guess": false,
+       "other_fields_wrong": [
+        "pending_resolution"
+       ]
+      },
+      {
+       "case_id": "RG4-ACCESS-S",
+       "message": "forgot to mention, my dad uses a wheelchair. will these still work or do we need to rethink?",
+       "gold_action": "listing_question",
+       "gold_status": "needs_clarification",
+       "predicted_action": "listing_question",
+       "severity": "major",
+       "strict": false,
+       "effective": false,
+       "gold_action_is_non_executed_guess": true,
+       "other_fields_wrong": [
+        "decision_status",
+        "clarification_reason",
+        "result_scope"
+       ]
+      },
+      {
+       "case_id": "RG4-PETS-N",
+       "message": "forget the dog for a sec - how far is Funk Zone Suites from the beach?",
+       "gold_action": "listing_question",
+       "gold_status": "resolved",
+       "predicted_action": "listing_question",
+       "severity": "major",
+       "strict": false,
+       "effective": false,
+       "gold_action_is_non_executed_guess": false,
+       "other_fields_wrong": [
+        "pending_resolution"
+       ]
+      }
+     ],
+     "incomplete_cases": [
+      {
+       "case_id": "RG1-Q09",
+       "message": "Are there any that are closer to like the $300 a night?",
+       "gold_action": "listing_question",
+       "contradictions": [
+        "action_on_its_own=update_search vs action_reading=question_about_shown"
+       ],
+       "answers": {
+        "action_on_its_own": [
+         "update_search",
+         0.43
+        ],
+        "reference": [
+         "all_shown_results",
+         1.0
+        ],
+        "action_reading": [
+         "question_about_shown",
+         0.64
+        ]
+       }
+      }
+     ]
+    },
+    "gemini_2_5_flash": {
+     "action_accuracy": {
+      "n": 53,
+      "of": 58
+     },
+     "strict": {
+      "n": 51,
+      "of": 58
+     },
+     "effective": {
+      "n": 54,
+      "of": 58
+     },
+     "incomplete": {
+      "n": 0,
+      "of": 58
+     },
+     "complete_only_action_accuracy": {
+      "n": 53,
+      "of": 58
+     },
+     "confusion": {
+      "start_search": {
+       "start_search": 7
+      },
+      "update_search": {
+       "update_search": 12,
+       "start_search": 1
+      },
+      "listing_question": {
+       "listing_question": 28,
+       "general_chat": 1,
+       "update_search": 3
+      },
+      "general_chat": {
+       "general_chat": 6
+      }
+     },
+     "per_class": {
+      "start_search": {
+       "support": 7,
+       "predicted": 8,
+       "tp": 7,
+       "precision": 0.875,
+       "recall": 1.0
+      },
+      "update_search": {
+       "support": 13,
+       "predicted": 15,
+       "tp": 12,
+       "precision": 0.8,
+       "recall": 0.9231
+      },
+      "listing_question": {
+       "support": 32,
+       "predicted": 28,
+       "tp": 28,
+       "precision": 1.0,
+       "recall": 0.875
+      },
+      "general_chat": {
+       "support": 6,
+       "predicted": 7,
+       "tp": 6,
+       "precision": 0.8571,
+       "recall": 1.0
+      }
+     },
+     "action_errors": [
+      {
+       "case_id": "RG1-L16",
+       "message": "What is the weather? What is star ratings?",
+       "gold_action": "listing_question",
+       "gold_status": "resolved",
+       "predicted_action": "general_chat",
+       "severity": "major",
+       "strict": false,
+       "effective": false,
+       "gold_action_is_non_executed_guess": false
+      },
+      {
+       "case_id": "RG1-U24",
+       "message": "Do you have room in Laguna Beach, California? Preferably a five-star hotel with free breakfast and a valet parking.",
+       "gold_action": "update_search",
+       "gold_status": "resolved",
+       "predicted_action": "start_search",
+       "severity": "critical",
+       "strict": false,
+       "effective": false,
+       "gold_action_is_non_executed_guess": false
+      },
+      {
+       "case_id": "RG4-ACCESS-X",
+       "message": "not sure honestly, either could work",
+       "gold_action": "listing_question",
+       "gold_status": "needs_clarification",
+       "predicted_action": "update_search",
+       "severity": "none",
+       "strict": true,
+       "effective": true,
+       "gold_action_is_non_executed_guess": true
+      },
+      {
+       "case_id": "RG4-PETS-S",
+       "message": "oh wait, we're bringing our dog after all. does that change anything?",
+       "gold_action": "listing_question",
+       "gold_status": "needs_clarification",
+       "predicted_action": "update_search",
+       "severity": "critical",
+       "strict": false,
+       "effective": false,
+       "gold_action_is_non_executed_guess": true
+      },
+      {
+       "case_id": "RG4-PETS-X",
+       "message": "hmm, what would you do?",
+       "gold_action": "listing_question",
+       "gold_status": "needs_clarification",
+       "predicted_action": "update_search",
+       "severity": "none",
+       "strict": true,
+       "effective": true,
+       "gold_action_is_non_executed_guess": true
+      }
+     ],
+     "action_correct_other_fields_wrong": [
+      {
+       "case_id": "RG1-R01",
+       "message": "How much is that one per night?",
+       "gold_action": "listing_question",
+       "gold_status": "resolved",
+       "predicted_action": "listing_question",
+       "severity": "none",
+       "strict": false,
+       "effective": true,
+       "gold_action_is_non_executed_guess": false,
+       "other_fields_wrong": [
+        "decision_status",
+        "clarification_reason",
+        "result_scope"
+       ]
+      },
+      {
+       "case_id": "RG1-R02",
+       "message": "Does it have a restaurant with a full bar on the hotel grounds?",
+       "gold_action": "listing_question",
+       "gold_status": "resolved",
+       "predicted_action": "listing_question",
+       "severity": "none",
+       "strict": false,
+       "effective": true,
+       "gold_action_is_non_executed_guess": false,
+       "other_fields_wrong": [
+        "decision_status",
+        "clarification_reason",
+        "result_scope"
+       ]
+      },
+      {
+       "case_id": "RG2-M01",
+       "message": "Does it have an oceanfront pool?",
+       "gold_action": "listing_question",
+       "gold_status": "resolved",
+       "predicted_action": "listing_question",
+       "severity": "none",
+       "strict": false,
+       "effective": true,
+       "gold_action_is_non_executed_guess": false,
+       "other_fields_wrong": [
+        "decision_status",
+        "clarification_reason",
+        "result_scope"
+       ]
+      },
+      {
+       "case_id": "RG4-ACCESS-S",
+       "message": "forgot to mention, my dad uses a wheelchair. will these still work or do we need to rethink?",
+       "gold_action": "listing_question",
+       "gold_status": "needs_clarification",
+       "predicted_action": "listing_question",
+       "severity": "major",
+       "strict": false,
+       "effective": false,
+       "gold_action_is_non_executed_guess": true,
+       "other_fields_wrong": [
+        "decision_status",
+        "clarification_reason",
+        "result_scope"
+       ]
+      }
+     ],
+     "incomplete_cases": []
+    },
+    "gemini_3_5_flash_lite": {
+     "action_accuracy": {
+      "n": 54,
+      "of": 58
+     },
+     "strict": {
+      "n": 47,
+      "of": 58
+     },
+     "effective": {
+      "n": 50,
+      "of": 58
+     },
+     "incomplete": {
+      "n": 0,
+      "of": 58
+     },
+     "complete_only_action_accuracy": {
+      "n": 54,
+      "of": 58
+     },
+     "confusion": {
+      "start_search": {
+       "start_search": 7
+      },
+      "update_search": {
+       "update_search": 12,
+       "start_search": 1
+      },
+      "listing_question": {
+       "listing_question": 29,
+       "general_chat": 1,
+       "update_search": 2
+      },
+      "general_chat": {
+       "general_chat": 6
+      }
+     },
+     "per_class": {
+      "start_search": {
+       "support": 7,
+       "predicted": 8,
+       "tp": 7,
+       "precision": 0.875,
+       "recall": 1.0
+      },
+      "update_search": {
+       "support": 13,
+       "predicted": 14,
+       "tp": 12,
+       "precision": 0.8571,
+       "recall": 0.9231
+      },
+      "listing_question": {
+       "support": 32,
+       "predicted": 29,
+       "tp": 29,
+       "precision": 1.0,
+       "recall": 0.9062
+      },
+      "general_chat": {
+       "support": 6,
+       "predicted": 7,
+       "tp": 6,
+       "precision": 0.8571,
+       "recall": 1.0
+      }
+     },
+     "action_errors": [
+      {
+       "case_id": "RG1-L16",
+       "message": "What is the weather? What is star ratings?",
+       "gold_action": "listing_question",
+       "gold_status": "resolved",
+       "predicted_action": "general_chat",
+       "severity": "major",
+       "strict": false,
+       "effective": false,
+       "gold_action_is_non_executed_guess": false
+      },
+      {
+       "case_id": "RG1-Q09",
+       "message": "Are there any that are closer to like the $300 a night?",
+       "gold_action": "listing_question",
+       "gold_status": "resolved",
+       "predicted_action": "update_search",
+       "severity": "critical",
+       "strict": false,
+       "effective": false,
+       "gold_action_is_non_executed_guess": false
+      },
+      {
+       "case_id": "RG1-U24",
+       "message": "Do you have room in Laguna Beach, California? Preferably a five-star hotel with free breakfast and a valet parking.",
+       "gold_action": "update_search",
+       "gold_status": "resolved",
+       "predicted_action": "start_search",
+       "severity": "critical",
+       "strict": false,
+       "effective": false,
+       "gold_action_is_non_executed_guess": false
+      },
+      {
+       "case_id": "RG4-PETS-S",
+       "message": "oh wait, we're bringing our dog after all. does that change anything?",
+       "gold_action": "listing_question",
+       "gold_status": "needs_clarification",
+       "predicted_action": "update_search",
+       "severity": "critical",
+       "strict": false,
+       "effective": false,
+       "gold_action_is_non_executed_guess": true
+      }
+     ],
+     "action_correct_other_fields_wrong": [
+      {
+       "case_id": "RG1-L22",
+       "message": "Do they have a hot tub?",
+       "gold_action": "listing_question",
+       "gold_status": "resolved",
+       "predicted_action": "listing_question",
+       "severity": "major",
+       "strict": false,
+       "effective": false,
+       "gold_action_is_non_executed_guess": false,
+       "other_fields_wrong": [
+        "result_scope",
+        "target_result_id"
+       ]
+      },
+      {
+       "case_id": "RG1-L25",
+       "message": "do they have any discounts?",
+       "gold_action": "listing_question",
+       "gold_status": "resolved",
+       "predicted_action": "listing_question",
+       "severity": "major",
+       "strict": false,
+       "effective": false,
+       "gold_action_is_non_executed_guess": false,
+       "other_fields_wrong": [
+        "result_scope",
+        "target_result_id"
+       ]
+      },
+      {
+       "case_id": "RG1-R01",
+       "message": "How much is that one per night?",
+       "gold_action": "listing_question",
+       "gold_status": "resolved",
+       "predicted_action": "listing_question",
+       "severity": "none",
+       "strict": false,
+       "effective": true,
+       "gold_action_is_non_executed_guess": false,
+       "other_fields_wrong": [
+        "decision_status",
+        "clarification_reason",
+        "result_scope"
+       ]
+      },
+      {
+       "case_id": "RG1-R02",
+       "message": "Does it have a restaurant with a full bar on the hotel grounds?",
+       "gold_action": "listing_question",
+       "gold_status": "resolved",
+       "predicted_action": "listing_question",
+       "severity": "none",
+       "strict": false,
+       "effective": true,
+       "gold_action_is_non_executed_guess": false,
+       "other_fields_wrong": [
+        "decision_status",
+        "clarification_reason",
+        "result_scope"
+       ]
+      },
+      {
+       "case_id": "RG2-M01",
+       "message": "Does it have an oceanfront pool?",
+       "gold_action": "listing_question",
+       "gold_status": "resolved",
+       "predicted_action": "listing_question",
+       "severity": "none",
+       "strict": false,
+       "effective": true,
+       "gold_action_is_non_executed_guess": false,
+       "other_fields_wrong": [
+        "decision_status",
+        "clarification_reason",
+        "result_scope"
+       ]
+      },
+      {
+       "case_id": "RG4-ACCESS-S",
+       "message": "forgot to mention, my dad uses a wheelchair. will these still work or do we need to rethink?",
+       "gold_action": "listing_question",
+       "gold_status": "needs_clarification",
+       "predicted_action": "listing_question",
+       "severity": "major",
+       "strict": false,
+       "effective": false,
+       "gold_action_is_non_executed_guess": true,
+       "other_fields_wrong": [
+        "decision_status",
+        "clarification_reason",
+        "result_scope"
+       ]
+      },
+      {
+       "case_id": "RG4-PETS-N",
+       "message": "forget the dog for a sec - how far is Funk Zone Suites from the beach?",
+       "gold_action": "listing_question",
+       "gold_status": "resolved",
+       "predicted_action": "listing_question",
+       "severity": "major",
+       "strict": false,
+       "effective": false,
+       "gold_action_is_non_executed_guess": false,
+       "other_fields_wrong": [
+        "pending_resolution"
+       ]
+      }
+     ],
+     "incomplete_cases": []
+    }
+   }
+  },
+  "holdout": {
+   "cases": 81,
+   "systems": {
+    "jev_1_14_0": {
+     "action_accuracy": {
+      "n": 77,
+      "of": 81
+     },
+     "strict": {
+      "n": 76,
+      "of": 81
+     },
+     "effective": {
+      "n": 77,
+      "of": 81
+     },
+     "incomplete": {
+      "n": 3,
+      "of": 81
+     },
+     "complete_only_action_accuracy": {
+      "n": 77,
+      "of": 78
+     },
+     "confusion": {
+      "start_search": {
+       "start_search": 14
+      },
+      "update_search": {
+       "update_search": 18,
+       "incomplete": 1
+      },
+      "listing_question": {
+       "listing_question": 36,
+       "incomplete": 2,
+       "update_search": 1
+      },
+      "general_chat": {
+       "general_chat": 9
+      }
+     },
+     "per_class": {
+      "start_search": {
+       "support": 14,
+       "predicted": 14,
+       "tp": 14,
+       "precision": 1.0,
+       "recall": 1.0
+      },
+      "update_search": {
+       "support": 19,
+       "predicted": 19,
+       "tp": 18,
+       "precision": 0.9474,
+       "recall": 0.9474
+      },
+      "listing_question": {
+       "support": 39,
+       "predicted": 36,
+       "tp": 36,
+       "precision": 1.0,
+       "recall": 0.9231
+      },
+      "general_chat": {
+       "support": 9,
+       "predicted": 9,
+       "tp": 9,
+       "precision": 1.0,
+       "recall": 1.0
+      }
+     },
+     "action_errors": [
+      {
+       "case_id": "RG1-Q05",
+       "message": "Okay. I'd also like to make sure I get two queen beds and have a coffee maker in the room and have a free breakfast. Do any of those fit that bill?",
+       "gold_action": "listing_question",
+       "gold_status": "resolved",
+       "predicted_action": "incomplete",
+       "severity": "protocol_failure:incomplete",
+       "strict": false,
+       "effective": false,
+       "gold_action_is_non_executed_guess": false
+      },
+      {
+       "case_id": "RG1-Q06",
+       "message": "I'm looking to spend up to $400 per night. Does that fit that criteria?",
+       "gold_action": "listing_question",
+       "gold_status": "resolved",
+       "predicted_action": "incomplete",
+       "severity": "protocol_failure:incomplete",
+       "strict": false,
+       "effective": false,
+       "gold_action_is_non_executed_guess": false
+      },
+      {
+       "case_id": "RG1-Q07",
+       "message": "Oh, very good. And the last preference was if it has a tennis court.",
+       "gold_action": "listing_question",
+       "gold_status": "resolved",
+       "predicted_action": "update_search",
+       "severity": "critical",
+       "strict": false,
+       "effective": false,
+       "gold_action_is_non_executed_guess": false
+      },
+      {
+       "case_id": "RG1-U11",
+       "message": "One with a bar.",
+       "gold_action": "update_search",
+       "gold_status": "resolved",
+       "predicted_action": "incomplete",
+       "severity": "protocol_failure:incomplete",
+       "strict": false,
+       "effective": false,
+       "gold_action_is_non_executed_guess": false
+      }
+     ],
+     "action_correct_other_fields_wrong": [
+      {
+       "case_id": "RG1-R04",
+       "message": "Does it have WiFi?",
+       "gold_action": "listing_question",
+       "gold_status": "resolved",
+       "predicted_action": "listing_question",
+       "severity": "none",
+       "strict": false,
+       "effective": true,
+       "gold_action_is_non_executed_guess": false,
+       "other_fields_wrong": [
+        "decision_status",
+        "clarification_reason",
+        "result_scope"
+       ]
+      }
+     ],
+     "incomplete_cases": [
+      {
+       "case_id": "RG1-Q05",
+       "message": "Okay. I'd also like to make sure I get two queen beds and have a coffee maker in the room and have a free breakfast. Do any of those fit that bill?",
+       "gold_action": "listing_question",
+       "contradictions": [
+        "action_on_its_own=update_search vs action_reading=question_about_shown"
+       ],
+       "answers": {
+        "action_on_its_own": [
+         "update_search",
+         0.49
+        ],
+        "reference": [
+         "all_shown_results",
+         0.99
+        ],
+        "action_reading": [
+         "question_about_shown",
+         0.59
+        ]
+       }
+      },
+      {
+       "case_id": "RG1-Q06",
+       "message": "I'm looking to spend up to $400 per night. Does that fit that criteria?",
+       "gold_action": "listing_question",
+       "contradictions": [
+        "action_on_its_own=update_search vs action_reading=question_about_shown"
+       ],
+       "answers": {
+        "action_on_its_own": [
+         "update_search",
+         0.49
+        ],
+        "reference": [
+         "shown_result_1",
+         0.77
+        ],
+        "action_reading": [
+         "question_about_shown",
+         0.28
+        ]
+       }
+      },
+      {
+       "case_id": "RG1-U11",
+       "message": "One with a bar.",
+       "gold_action": "update_search",
+       "contradictions": [
+        "action_on_its_own=update_search vs action_reading=question_about_shown"
+       ],
+       "answers": {
+        "action_on_its_own": [
+         "update_search",
+         0.48
+        ],
+        "reference": [
+         "unidentified_shown_result",
+         0.76
+        ],
+        "action_reading": [
+         "question_about_shown",
+         0.19
+        ]
+       }
+      }
+     ]
+    },
+    "gemini_2_5_flash": {
+     "action_accuracy": {
+      "n": 77,
+      "of": 81
+     },
+     "strict": {
+      "n": 74,
+      "of": 81
+     },
+     "effective": {
+      "n": 77,
+      "of": 81
+     },
+     "incomplete": {
+      "n": 0,
+      "of": 81
+     },
+     "complete_only_action_accuracy": {
+      "n": 77,
+      "of": 81
+     },
+     "confusion": {
+      "start_search": {
+       "start_search": 14
+      },
+      "update_search": {
+       "update_search": 17,
+       "listing_question": 1,
+       "start_search": 1
+      },
+      "listing_question": {
+       "listing_question": 38,
+       "update_search": 1
+      },
+      "general_chat": {
+       "general_chat": 8,
+       "listing_question": 1
+      }
+     },
+     "per_class": {
+      "start_search": {
+       "support": 14,
+       "predicted": 15,
+       "tp": 14,
+       "precision": 0.9333,
+       "recall": 1.0
+      },
+      "update_search": {
+       "support": 19,
+       "predicted": 18,
+       "tp": 17,
+       "precision": 0.9444,
+       "recall": 0.8947
+      },
+      "listing_question": {
+       "support": 39,
+       "predicted": 40,
+       "tp": 38,
+       "precision": 0.95,
+       "recall": 0.9744
+      },
+      "general_chat": {
+       "support": 9,
+       "predicted": 8,
+       "tp": 8,
+       "precision": 1.0,
+       "recall": 0.8889
+      }
+     },
+     "action_errors": [
+      {
+       "case_id": "RG1-G09",
+       "message": "Actually really close to my sister's house, it's good choice.",
+       "gold_action": "general_chat",
+       "gold_status": "resolved",
+       "predicted_action": "listing_question",
+       "severity": "major",
+       "strict": false,
+       "effective": false,
+       "gold_action_is_non_executed_guess": false
+      },
+      {
+       "case_id": "RG1-Q06",
+       "message": "I'm looking to spend up to $400 per night. Does that fit that criteria?",
+       "gold_action": "listing_question",
+       "gold_status": "resolved",
+       "predicted_action": "update_search",
+       "severity": "critical",
+       "strict": false,
+       "effective": false,
+       "gold_action_is_non_executed_guess": false
+      },
+      {
+       "case_id": "RG1-U11",
+       "message": "One with a bar.",
+       "gold_action": "update_search",
+       "gold_status": "resolved",
+       "predicted_action": "listing_question",
+       "severity": "major",
+       "strict": false,
+       "effective": false,
+       "gold_action_is_non_executed_guess": false
+      },
+      {
+       "case_id": "RG1-U32",
+       "message": "I'd like help finding a hotel in New Orleans, please.",
+       "gold_action": "update_search",
+       "gold_status": "resolved",
+       "predicted_action": "start_search",
+       "severity": "critical",
+       "strict": false,
+       "effective": false,
+       "gold_action_is_non_executed_guess": false
+      }
+     ],
+     "action_correct_other_fields_wrong": [
+      {
+       "case_id": "RG1-R04",
+       "message": "Does it have WiFi?",
+       "gold_action": "listing_question",
+       "gold_status": "resolved",
+       "predicted_action": "listing_question",
+       "severity": "none",
+       "strict": false,
+       "effective": true,
+       "gold_action_is_non_executed_guess": false,
+       "other_fields_wrong": [
+        "decision_status",
+        "clarification_reason",
+        "result_scope"
+       ]
+      },
+      {
+       "case_id": "RG1-R06",
+       "message": "does this hotel have a pool w/ a hot tub",
+       "gold_action": "listing_question",
+       "gold_status": "resolved",
+       "predicted_action": "listing_question",
+       "severity": "none",
+       "strict": false,
+       "effective": true,
+       "gold_action_is_non_executed_guess": false,
+       "other_fields_wrong": [
+        "decision_status",
+        "clarification_reason",
+        "result_scope"
+       ]
+      },
+      {
+       "case_id": "RG1-R07",
+       "message": "What's the Google rating on it?",
+       "gold_action": "listing_question",
+       "gold_status": "resolved",
+       "predicted_action": "listing_question",
+       "severity": "none",
+       "strict": false,
+       "effective": true,
+       "gold_action_is_non_executed_guess": false,
+       "other_fields_wrong": [
+        "decision_status",
+        "clarification_reason",
+        "result_scope"
+       ]
+      }
+     ],
+     "incomplete_cases": []
+    },
+    "gemini_3_5_flash_lite": {
+     "action_accuracy": {
+      "n": 76,
+      "of": 81
+     },
+     "strict": {
+      "n": 72,
+      "of": 81
+     },
+     "effective": {
+      "n": 76,
+      "of": 81
+     },
+     "incomplete": {
+      "n": 0,
+      "of": 81
+     },
+     "complete_only_action_accuracy": {
+      "n": 76,
+      "of": 81
+     },
+     "confusion": {
+      "start_search": {
+       "start_search": 14
+      },
+      "update_search": {
+       "update_search": 17,
+       "start_search": 2
+      },
+      "listing_question": {
+       "listing_question": 36,
+       "update_search": 3
+      },
+      "general_chat": {
+       "general_chat": 9
+      }
+     },
+     "per_class": {
+      "start_search": {
+       "support": 14,
+       "predicted": 16,
+       "tp": 14,
+       "precision": 0.875,
+       "recall": 1.0
+      },
+      "update_search": {
+       "support": 19,
+       "predicted": 20,
+       "tp": 17,
+       "precision": 0.85,
+       "recall": 0.8947
+      },
+      "listing_question": {
+       "support": 39,
+       "predicted": 36,
+       "tp": 36,
+       "precision": 1.0,
+       "recall": 0.9231
+      },
+      "general_chat": {
+       "support": 9,
+       "predicted": 9,
+       "tp": 9,
+       "precision": 1.0,
+       "recall": 1.0
+      }
+     },
+     "action_errors": [
+      {
+       "case_id": "RG1-Q06",
+       "message": "I'm looking to spend up to $400 per night. Does that fit that criteria?",
+       "gold_action": "listing_question",
+       "gold_status": "resolved",
+       "predicted_action": "update_search",
+       "severity": "critical",
+       "strict": false,
+       "effective": false,
+       "gold_action_is_non_executed_guess": false
+      },
+      {
+       "case_id": "RG1-Q07",
+       "message": "Oh, very good. And the last preference was if it has a tennis court.",
+       "gold_action": "listing_question",
+       "gold_status": "resolved",
+       "predicted_action": "update_search",
+       "severity": "critical",
+       "strict": false,
+       "effective": false,
+       "gold_action_is_non_executed_guess": false
+      },
+      {
+       "case_id": "RG1-U16",
+       "message": "I'm sorry. I meant Naples, Florida. I have two different dates in mind. But this one's for Naples.",
+       "gold_action": "update_search",
+       "gold_status": "resolved",
+       "predicted_action": "start_search",
+       "severity": "critical",
+       "strict": false,
+       "effective": false,
+       "gold_action_is_non_executed_guess": false
+      },
+      {
+       "case_id": "RG1-U32",
+       "message": "I'd like help finding a hotel in New Orleans, please.",
+       "gold_action": "update_search",
+       "gold_status": "resolved",
+       "predicted_action": "start_search",
+       "severity": "critical",
+       "strict": false,
+       "effective": false,
+       "gold_action_is_non_executed_guess": false
+      },
+      {
+       "case_id": "RG2-D02",
+       "message": "same question but for a spa",
+       "gold_action": "listing_question",
+       "gold_status": "resolved",
+       "predicted_action": "update_search",
+       "severity": "critical",
+       "strict": false,
+       "effective": false,
+       "gold_action_is_non_executed_guess": false
+      }
+     ],
+     "action_correct_other_fields_wrong": [
+      {
+       "case_id": "RG1-R04",
+       "message": "Does it have WiFi?",
+       "gold_action": "listing_question",
+       "gold_status": "resolved",
+       "predicted_action": "listing_question",
+       "severity": "none",
+       "strict": false,
+       "effective": true,
+       "gold_action_is_non_executed_guess": false,
+       "other_fields_wrong": [
+        "decision_status",
+        "clarification_reason",
+        "result_scope"
+       ]
+      },
+      {
+       "case_id": "RG1-R06",
+       "message": "does this hotel have a pool w/ a hot tub",
+       "gold_action": "listing_question",
+       "gold_status": "resolved",
+       "predicted_action": "listing_question",
+       "severity": "none",
+       "strict": false,
+       "effective": true,
+       "gold_action_is_non_executed_guess": false,
+       "other_fields_wrong": [
+        "decision_status",
+        "clarification_reason",
+        "result_scope"
+       ]
+      },
+      {
+       "case_id": "RG1-R07",
+       "message": "What's the Google rating on it?",
+       "gold_action": "listing_question",
+       "gold_status": "resolved",
+       "predicted_action": "listing_question",
+       "severity": "none",
+       "strict": false,
+       "effective": true,
+       "gold_action_is_non_executed_guess": false,
+       "other_fields_wrong": [
+        "decision_status",
+        "clarification_reason",
+        "result_scope"
+       ]
+      },
+      {
+       "case_id": "RG1-R08",
+       "message": "How much is it per night?",
+       "gold_action": "listing_question",
+       "gold_status": "resolved",
+       "predicted_action": "listing_question",
+       "severity": "none",
+       "strict": false,
+       "effective": true,
+       "gold_action_is_non_executed_guess": false,
+       "other_fields_wrong": [
+        "decision_status",
+        "clarification_reason",
+        "result_scope"
+       ]
+      }
+     ],
+     "incomplete_cases": []
+    }
+   }
+  }
+ },
+ "caveat_dev_non_executed_guess": "Dev has 4 cases whose gold is needs_clarification/ambiguous_action (RG4-PETS-S, RG4-ACCESS-S, RG4-PETS-X, RG4-ACCESS-X): their gold action is a non-executed guess (the frozen scorer accepts either update_search or listing_question). They are compared literally here, as requested. Excluding them, dev action accuracy is: Jev 53/54, Gemini 2.5 Flash 52/54, Gemini 3.5 Flash-Lite 51/54. Holdout has no such cases."
+}

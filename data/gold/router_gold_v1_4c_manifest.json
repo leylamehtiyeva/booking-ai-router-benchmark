@@ -1,0 +1,147 @@
+{
+  "dataset": "router_gold_v1_4c",
+  "revision": {
+    "number": 2,
+    "supersedes_rev1_sha256": {
+      "router_gold_v1_4c_primary.jsonl": "db68f119aed4c073bf7357700a983e450e5ed94396e5f9e164c78640a4350c61",
+      "router_gold_v1_4c_conditional_pending.jsonl": "17f4b0fa0360ed8744542fb77a2d5ab0f749e153a9fd09a017f02f83ef2e3215",
+      "router_gold_v1_4c_corrections.jsonl": "64c53f01b55c28f805a308ebc46753d99772e049059a3432714f74cbf8b8b580",
+      "router_gold_v1_4c_manifest.json": "92bae3aad7dca244bfe2adfd1ce05cea50924e3ac8ce734ce7ab14113c8ba76f"
+    },
+    "change": "PETS-N corrected and ACCESS-N confirmed by the owner; all 9 PETS/ACCESS pending cases back in the unified dev (rev 1 had moved them to a conditional file); the PETS-S / ACCESS-S gold routes are identical to rev 1 (review metadata re-generated)"
+  },
+  "status": "frozen",
+  "freeze": {
+    "date": "2026-11-12",
+    "approved_by": "dataset owner (corrections approved 2026-11-12); binding once committed",
+    "rule": "labels decided from owner decisions and the routing contract, never from Gemini or Jev outputs"
+  },
+  "base": {
+    "dataset": "router_gold_v1_4",
+    "commit": "d2552a208c5e5239be56c5e08160611e2296e52f",
+    "manifest_sha256": "e57df67341bfaee5f5753235a00277e9b505904a8294a3c8aa3a07375e51f136",
+    "primary_sha256": "a7bcd4de3c43c7c59a7c8929f91b8ab8c45be77afdef60592b63401f5be4bf33"
+  },
+  "versions": {
+    "base_commit": "417ff82",
+    "freeze_commit": "the commit that adds this manifest (it cannot name itself)",
+    "gemini_router": {
+      "prompt_sha256": {
+        "CONTEXT_AWARE_CONVERSATION_ROUTER_INSTRUCTION": "a7e8ab0f784f7316fcc835ae0124378d6a7c027ff96bde79c1f241e6f49b8fe6",
+        "CONTEXT_AWARE_PENDING_ROUTER_INSTRUCTION": "e85603b7008bd9ae743ae6557c4f6fb6ab6881d71b9616cfe7547523ab2fd19d",
+        "CONVERSATION_ROUTER_INSTRUCTION": "bd74ef0cf382c572857629e848fb3bfbf8abad9152bec9152d4140ef471e0573",
+        "DISCOURSE_CONTEXT_INSTRUCTION": "94be4a58a5d2d33eca3a9d4da099ed6958f6ce0422b5dd02cfa513c4d9bfd8f2",
+        "PENDING_AWARE_CONVERSATION_ROUTER_INSTRUCTION": "9c15d558b6d6a402988f89ec4aa265903c1726fdc21ba1a1442b0fb76a23c4f8",
+        "PENDING_CLARIFICATION_INSTRUCTION": "50d941be203ae6f88effd13f18c3f32688a0c2566de2ce5ac2ce6479c66bb0f2"
+      },
+      "default_profile": "gemini_default",
+      "model": "resolved from ROUTER_LLM_PROFILE / GEMINI_MODEL at run time (runner manifest)"
+    },
+    "jev_router": {
+      "model": "jev-1.14.0",
+      "include_action_reading": true,
+      "files_sha256": {
+        "jev_request_builder.py": "e3924738cb5954dda8cc4c90311d1d1634c72ee0b2b37686bc9323d0d35ce432",
+        "jev_projection.py": "17cc4254d8e2ec13901d1e20af16d491adee360db6b235e8475080d119b560ad",
+        "jev_router.py": "680835a19db5f2599f31aace49b1058b6c8af5a4afac9f1bd88ad5f85f0943a8"
+      }
+    },
+    "application": {
+      "conversation_flow_sha256": "2a5b2e061e87b161e38fedadd4bfe2bc0672b61519bc9ca3c07451c9dff7c497",
+      "top_n_default": 2
+    },
+    "evaluation": {
+      "contract.py": "c1817e38445e22e1b50cd10b921cce5ca71b56cdb943b7ab34b567cfcbbf5856",
+      "scorer.py": "a2ebca8c785ad824a786120f610ce76775844db8f277c04510a53f1e39088b3e",
+      "predictions.py": "e502f5999646477b55059af439a1043d9713ee279864b0f1dd01878dd8a54f09",
+      "runner.py": "0651d2b98382b9bf652089829581188ae36632f88eeb69561d093f46cb6094ca",
+      "validate.py": "018efdc7ec724d324c1e0a70a3c2e1adf1436e0681f0b8115426e89c4e08018a"
+    },
+    "changes_vs_v1_3": {
+      "runtime": {
+        "evaluation/experiments/jev_routing/jev_projection.py": {
+          "v1_3": "044a3b2acf5b6f93ac78d317b5e86505a999cbe5de61a6883dee7b3f2c76acd9",
+          "v1_4": "17cc4254d8e2ec13901d1e20af16d491adee360db6b235e8475080d119b560ad"
+        }
+      },
+      "unchanged": [
+        "gemini prompts (all *_INSTRUCTION)",
+        "jev_request_builder.py (Choice questions)",
+        "jev_router.py",
+        "app/logic/conversation_flow.py",
+        "runner.py",
+        "contract.py",
+        "scorer.py",
+        "predictions.py",
+        "validate.py"
+      ]
+    }
+  },
+  "benchmark_configuration": {
+    "discourse_context": "True for every primary case: each RouterInput is captured from a production replay of the source history with the discourse feature on (app_state.discourse_replay)",
+    "router_input": "the runner passes the stored RouterInput verbatim; neither router reads TurnConfig",
+    "systems": {
+      "gemini": {
+        "router": "app.logic.conversation_router.route_conversation_async",
+        "provider": "google",
+        "profile": "gemini_default",
+        "model": "gemini-2.5-flash",
+        "fallback_models": [],
+        "env_required": {
+          "ROUTER_LLM_PROFILE": "gemini_default",
+          "GEMINI_MODEL": "gemini-2.5-flash",
+          "GEMINI_FALLBACK_MODELS": "unset"
+        }
+      },
+      "jev": {
+        "path": "RouterInput -> build_jev_request -> Jev -> project_jev_prediction",
+        "model": "jev-1.14.0",
+        "include_action_reading": true,
+        "retry": false,
+        "fallback": false
+      },
+      "run": {
+        "max_attempts": 1,
+        "timeout_seconds": 20.0,
+        "order": "interleaved, first system alternating by case",
+        "reference_date": "2026-11-06"
+      },
+      "scoring": {
+        "scorer": "evaluation/tasks/router_gold/scorer.py",
+        "contract": "evaluation/tasks/router_gold/contract.py",
+        "file_hashes": "versions.evaluation"
+      }
+    }
+  },
+  "files": {
+    "primary": "evaluation/datasets/router/router_gold_v1_4c_primary.jsonl",
+    "corrections": "evaluation/datasets/router/router_gold_v1_4c_corrections.jsonl"
+  },
+  "statistics": {
+    "primary": 139,
+    "partition": {
+      "dev": 58,
+      "holdout": 81
+    },
+    "gold_changed": [
+      "RG4-ACCESS-S",
+      "RG4-PETS-N",
+      "RG4-PETS-S"
+    ],
+    "gold_confirmed_metadata_only": [
+      "RG4-ACCESS-N"
+    ],
+    "records_byte_identical_to_v1_4": 135,
+    "holdout_byte_identical": true,
+    "router_inputs_identical_to_v1_4": true,
+    "case_order_identical_to_v1_4": true
+  },
+  "notes": {
+    "pending_family_provenance": "the 9 PETS/ACCESS pending RouterInputs carry the ambiguous_action pending production creates after an ambiguous_action abstention on the opening; with the corrected openings they test pending resolution conditionally on that state (owner keeps them in the unified dev)",
+    "action_accuracy": "for gold unresolved pending cases (RG4-PETS-X, RG4-ACCESS-X) the gold action is a non-executed guess (scorer accepts update_search or listing_question)"
+  },
+  "sha256": {
+    "router_gold_v1_4c_primary.jsonl": "0b0aba84b505ba6d3c34007ea95451e7e5f4ec4c96ab0c616810ab412c4aa7a8",
+    "router_gold_v1_4c_corrections.jsonl": "f0481dc8f24b712d571520d3f3142e5415a55122621931c4230fb754fb7c2151"
+  }
+}

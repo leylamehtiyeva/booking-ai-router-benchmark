@@ -1,0 +1,1778 @@
+{
+ "schema_version": 1,
+ "description": "Expected historical values for offline reproduction. Values are copied from the historical reports named in 'source'; none is recomputed by this file's builder.",
+ "suites": {
+  "primary": "final V1.4c rev2 values: 6 routing metrics + p50/p95 latency + recorded and no-cache estimated cost, per system and split (10 x 3 x 2 = 60 assertions)",
+  "frozen_v1_4": "consistency with the frozen per-run score reports on V1.4 gold (7 metrics x 3 systems x 2 splits = 42 assertions)"
+ },
+ "comparisons": {
+  "exact": "equality (integers, n/of pairs, latency milliseconds as stored)",
+  "round4": "equality after rounding to 4 decimals (the historical report stores 4 decimals)"
+ },
+ "assertions": [
+  {
+   "comparison": "exact",
+   "expected": {
+    "n": 55,
+    "of": 58
+   },
+   "gold": "v1_4c",
+   "id": "A001",
+   "method": "literal action match (definition in results/historical/action_accuracy.json)",
+   "metric": "action_accuracy_literal",
+   "source": {
+    "file": "results/historical/v1_4c_rev2_rescoring.json",
+    "sha256": "e39b622871fc2b2d07c43a981c31f51e9ce45aa45e1d071e354285b597ead78a",
+    "pointer": "dev58_corrected.jev_1_14_0.action"
+   },
+   "split": "dev",
+   "suite": "primary",
+   "system": "jev_1_14_0"
+  },
+  {
+   "comparison": "exact",
+   "expected": {
+    "n": 52,
+    "of": 58
+   },
+   "gold": "v1_4c",
+   "id": "A002",
+   "method": "frozen scorer on V1.4c rev2 gold",
+   "metric": "strict_accuracy",
+   "source": {
+    "file": "results/historical/v1_4c_rev2_rescoring.json",
+    "sha256": "e39b622871fc2b2d07c43a981c31f51e9ce45aa45e1d071e354285b597ead78a",
+    "pointer": "dev58_corrected.jev_1_14_0.strict"
+   },
+   "split": "dev",
+   "suite": "primary",
+   "system": "jev_1_14_0"
+  },
+  {
+   "comparison": "exact",
+   "expected": {
+    "n": 55,
+    "of": 58
+   },
+   "gold": "v1_4c",
+   "id": "A003",
+   "method": "frozen scorer on V1.4c rev2 gold",
+   "metric": "effective_accuracy",
+   "source": {
+    "file": "results/historical/v1_4c_rev2_rescoring.json",
+    "sha256": "e39b622871fc2b2d07c43a981c31f51e9ce45aa45e1d071e354285b597ead78a",
+    "pointer": "dev58_corrected.jev_1_14_0.effective"
+   },
+   "split": "dev",
+   "suite": "primary",
+   "system": "jev_1_14_0"
+  },
+  {
+   "comparison": "exact",
+   "expected": 2,
+   "gold": "v1_4c",
+   "id": "A004",
+   "method": "frozen scorer on V1.4c rev2 gold",
+   "metric": "critical_errors",
+   "source": {
+    "file": "results/historical/v1_4c_rev2_rescoring.json",
+    "sha256": "e39b622871fc2b2d07c43a981c31f51e9ce45aa45e1d071e354285b597ead78a",
+    "pointer": "dev58_corrected.jev_1_14_0.critical"
+   },
+   "split": "dev",
+   "suite": "primary",
+   "system": "jev_1_14_0"
+  },
+  {
+   "comparison": "exact",
+   "expected": 0,
+   "gold": "v1_4c",
+   "id": "A005",
+   "method": "frozen scorer on V1.4c rev2 gold",
+   "metric": "major_errors",
+   "source": {
+    "file": "results/historical/v1_4c_rev2_rescoring.json",
+    "sha256": "e39b622871fc2b2d07c43a981c31f51e9ce45aa45e1d071e354285b597ead78a",
+    "pointer": "dev58_corrected.jev_1_14_0.major"
+   },
+   "split": "dev",
+   "suite": "primary",
+   "system": "jev_1_14_0"
+  },
+  {
+   "comparison": "exact",
+   "expected": 1,
+   "gold": "v1_4c",
+   "id": "A006",
+   "method": "frozen scorer on V1.4c rev2 gold",
+   "metric": "incomplete",
+   "source": {
+    "file": "results/historical/v1_4c_rev2_rescoring.json",
+    "sha256": "e39b622871fc2b2d07c43a981c31f51e9ce45aa45e1d071e354285b597ead78a",
+    "pointer": "dev58_corrected.jev_1_14_0.incomplete"
+   },
+   "split": "dev",
+   "suite": "primary",
+   "system": "jev_1_14_0"
+  },
+  {
+   "comparison": "exact",
+   "expected": 458.8855,
+   "gold": "v1_4c",
+   "id": "A007",
+   "method": "telemetry.percentile over meta.latency_ms",
+   "metric": "latency_p50_ms",
+   "source": {
+    "file": "eval_runs:router_latency_cost_v1_4c_rev2/latency_cost.json",
+    "sha256": "fd93af9401035360931ca129390182b0d214736a0566e4d5f2f2b554e8119102",
+    "shipped": false,
+    "pointer": "jev_1_14_0/dev.p50_ms"
+   },
+   "split": "dev",
+   "suite": "primary",
+   "system": "jev_1_14_0"
+  },
+  {
+   "comparison": "exact",
+   "expected": 762.2404,
+   "gold": "v1_4c",
+   "id": "A008",
+   "method": "telemetry.percentile over meta.latency_ms",
+   "metric": "latency_p95_ms",
+   "source": {
+    "file": "eval_runs:router_latency_cost_v1_4c_rev2/latency_cost.json",
+    "sha256": "fd93af9401035360931ca129390182b0d214736a0566e4d5f2f2b554e8119102",
+    "shipped": false,
+    "pointer": "jev_1_14_0/dev.p95_ms"
+   },
+   "split": "dev",
+   "suite": "primary",
+   "system": "jev_1_14_0"
+  },
+  {
+   "comparison": "round4",
+   "expected": 0.1082,
+   "gold": "v1_4c",
+   "id": "A009",
+   "method": "sum(meta.cost_usd) / n * 1000 (aggregate of stored per-call estimates)",
+   "metric": "estimated_cost_per_1k_recorded_usd",
+   "source": {
+    "file": "eval_runs:router_latency_cost_v1_4c_rev2/latency_cost.json",
+    "sha256": "fd93af9401035360931ca129390182b0d214736a0566e4d5f2f2b554e8119102",
+    "shipped": false,
+    "pointer": "jev_1_14_0/dev.cost_per_1k_usd"
+   },
+   "split": "dev",
+   "suite": "primary",
+   "system": "jev_1_14_0"
+  },
+  {
+   "comparison": "round4",
+   "expected": 0.1082,
+   "gold": "v1_4c",
+   "id": "A010",
+   "method": "identity with recorded cost: no cached input, output free (historical Jev pricing)",
+   "metric": "estimated_cost_per_1k_no_cache_usd",
+   "source": {
+    "file": "eval_runs:router_latency_cost_v1_4c_rev2/latency_cost.json",
+    "sha256": "fd93af9401035360931ca129390182b0d214736a0566e4d5f2f2b554e8119102",
+    "shipped": false,
+    "pointer": "jev_1_14_0/dev.cost_per_1k_usd (usage_totals.billable_cached_input_tokens == 0)"
+   },
+   "split": "dev",
+   "suite": "primary",
+   "system": "jev_1_14_0"
+  },
+  {
+   "comparison": "exact",
+   "expected": {
+    "n": 53,
+    "of": 58
+   },
+   "gold": "v1_4c",
+   "id": "A011",
+   "method": "literal action match (definition in results/historical/action_accuracy.json)",
+   "metric": "action_accuracy_literal",
+   "source": {
+    "file": "results/historical/v1_4c_rev2_rescoring.json",
+    "sha256": "e39b622871fc2b2d07c43a981c31f51e9ce45aa45e1d071e354285b597ead78a",
+    "pointer": "dev58_corrected.gemini_2_5_flash.action"
+   },
+   "split": "dev",
+   "suite": "primary",
+   "system": "gemini_2_5_flash"
+  },
+  {
+   "comparison": "exact",
+   "expected": {
+    "n": 51,
+    "of": 58
+   },
+   "gold": "v1_4c",
+   "id": "A012",
+   "method": "frozen scorer on V1.4c rev2 gold",
+   "metric": "strict_accuracy",
+   "source": {
+    "file": "results/historical/v1_4c_rev2_rescoring.json",
+    "sha256": "e39b622871fc2b2d07c43a981c31f51e9ce45aa45e1d071e354285b597ead78a",
+    "pointer": "dev58_corrected.gemini_2_5_flash.strict"
+   },
+   "split": "dev",
+   "suite": "primary",
+   "system": "gemini_2_5_flash"
+  },
+  {
+   "comparison": "exact",
+   "expected": {
+    "n": 54,
+    "of": 58
+   },
+   "gold": "v1_4c",
+   "id": "A013",
+   "method": "frozen scorer on V1.4c rev2 gold",
+   "metric": "effective_accuracy",
+   "source": {
+    "file": "results/historical/v1_4c_rev2_rescoring.json",
+    "sha256": "e39b622871fc2b2d07c43a981c31f51e9ce45aa45e1d071e354285b597ead78a",
+    "pointer": "dev58_corrected.gemini_2_5_flash.effective"
+   },
+   "split": "dev",
+   "suite": "primary",
+   "system": "gemini_2_5_flash"
+  },
+  {
+   "comparison": "exact",
+   "expected": 2,
+   "gold": "v1_4c",
+   "id": "A014",
+   "method": "frozen scorer on V1.4c rev2 gold",
+   "metric": "critical_errors",
+   "source": {
+    "file": "results/historical/v1_4c_rev2_rescoring.json",
+    "sha256": "e39b622871fc2b2d07c43a981c31f51e9ce45aa45e1d071e354285b597ead78a",
+    "pointer": "dev58_corrected.gemini_2_5_flash.critical"
+   },
+   "split": "dev",
+   "suite": "primary",
+   "system": "gemini_2_5_flash"
+  },
+  {
+   "comparison": "exact",
+   "expected": 2,
+   "gold": "v1_4c",
+   "id": "A015",
+   "method": "frozen scorer on V1.4c rev2 gold",
+   "metric": "major_errors",
+   "source": {
+    "file": "results/historical/v1_4c_rev2_rescoring.json",
+    "sha256": "e39b622871fc2b2d07c43a981c31f51e9ce45aa45e1d071e354285b597ead78a",
+    "pointer": "dev58_corrected.gemini_2_5_flash.major"
+   },
+   "split": "dev",
+   "suite": "primary",
+   "system": "gemini_2_5_flash"
+  },
+  {
+   "comparison": "exact",
+   "expected": 0,
+   "gold": "v1_4c",
+   "id": "A016",
+   "method": "frozen scorer on V1.4c rev2 gold",
+   "metric": "incomplete",
+   "source": {
+    "file": "results/historical/v1_4c_rev2_rescoring.json",
+    "sha256": "e39b622871fc2b2d07c43a981c31f51e9ce45aa45e1d071e354285b597ead78a",
+    "pointer": "dev58_corrected.gemini_2_5_flash.incomplete"
+   },
+   "split": "dev",
+   "suite": "primary",
+   "system": "gemini_2_5_flash"
+  },
+  {
+   "comparison": "exact",
+   "expected": 2067.9596,
+   "gold": "v1_4c",
+   "id": "A017",
+   "method": "telemetry.percentile over meta.latency_ms",
+   "metric": "latency_p50_ms",
+   "source": {
+    "file": "eval_runs:router_latency_cost_v1_4c_rev2/latency_cost.json",
+    "sha256": "fd93af9401035360931ca129390182b0d214736a0566e4d5f2f2b554e8119102",
+    "shipped": false,
+    "pointer": "gemini_2_5_flash/dev.p50_ms"
+   },
+   "split": "dev",
+   "suite": "primary",
+   "system": "gemini_2_5_flash"
+  },
+  {
+   "comparison": "exact",
+   "expected": 3132.3912,
+   "gold": "v1_4c",
+   "id": "A018",
+   "method": "telemetry.percentile over meta.latency_ms",
+   "metric": "latency_p95_ms",
+   "source": {
+    "file": "eval_runs:router_latency_cost_v1_4c_rev2/latency_cost.json",
+    "sha256": "fd93af9401035360931ca129390182b0d214736a0566e4d5f2f2b554e8119102",
+    "shipped": false,
+    "pointer": "gemini_2_5_flash/dev.p95_ms"
+   },
+   "split": "dev",
+   "suite": "primary",
+   "system": "gemini_2_5_flash"
+  },
+  {
+   "comparison": "round4",
+   "expected": 1.286,
+   "gold": "v1_4c",
+   "id": "A019",
+   "method": "sum(meta.cost_usd) / n * 1000 (aggregate of stored per-call estimates)",
+   "metric": "estimated_cost_per_1k_recorded_usd",
+   "source": {
+    "file": "eval_runs:router_latency_cost_v1_4c_rev2/latency_cost.json",
+    "sha256": "fd93af9401035360931ca129390182b0d214736a0566e4d5f2f2b554e8119102",
+    "shipped": false,
+    "pointer": "gemini_2_5_flash/dev.cost_per_1k_usd"
+   },
+   "split": "dev",
+   "suite": "primary",
+   "system": "gemini_2_5_flash"
+  },
+  {
+   "comparison": "round4",
+   "expected": 1.7767,
+   "gold": "v1_4c",
+   "id": "A020",
+   "method": "sum(input_tokens*input_rate + output_tokens*output_rate)/1e6 / n * 1000",
+   "metric": "estimated_cost_per_1k_no_cache_usd",
+   "source": {
+    "file": "eval_runs:router_latency_cost_v1_4c_rev2/latency_cost.json",
+    "sha256": "fd93af9401035360931ca129390182b0d214736a0566e4d5f2f2b554e8119102",
+    "shipped": false,
+    "pointer": "_sensitivity_no_cache.gemini_2_5_flash/dev.no_cache_per_1k"
+   },
+   "split": "dev",
+   "suite": "primary",
+   "system": "gemini_2_5_flash"
+  },
+  {
+   "comparison": "exact",
+   "expected": {
+    "n": 54,
+    "of": 58
+   },
+   "gold": "v1_4c",
+   "id": "A021",
+   "method": "literal action match (definition in results/historical/action_accuracy.json)",
+   "metric": "action_accuracy_literal",
+   "source": {
+    "file": "results/historical/v1_4c_rev2_rescoring.json",
+    "sha256": "e39b622871fc2b2d07c43a981c31f51e9ce45aa45e1d071e354285b597ead78a",
+    "pointer": "dev58_corrected.gemini_3_5_flash_lite.action"
+   },
+   "split": "dev",
+   "suite": "primary",
+   "system": "gemini_3_5_flash_lite"
+  },
+  {
+   "comparison": "exact",
+   "expected": {
+    "n": 48,
+    "of": 58
+   },
+   "gold": "v1_4c",
+   "id": "A022",
+   "method": "frozen scorer on V1.4c rev2 gold",
+   "metric": "strict_accuracy",
+   "source": {
+    "file": "results/historical/v1_4c_rev2_rescoring.json",
+    "sha256": "e39b622871fc2b2d07c43a981c31f51e9ce45aa45e1d071e354285b597ead78a",
+    "pointer": "dev58_corrected.gemini_3_5_flash_lite.strict"
+   },
+   "split": "dev",
+   "suite": "primary",
+   "system": "gemini_3_5_flash_lite"
+  },
+  {
+   "comparison": "exact",
+   "expected": {
+    "n": 51,
+    "of": 58
+   },
+   "gold": "v1_4c",
+   "id": "A023",
+   "method": "frozen scorer on V1.4c rev2 gold",
+   "metric": "effective_accuracy",
+   "source": {
+    "file": "results/historical/v1_4c_rev2_rescoring.json",
+    "sha256": "e39b622871fc2b2d07c43a981c31f51e9ce45aa45e1d071e354285b597ead78a",
+    "pointer": "dev58_corrected.gemini_3_5_flash_lite.effective"
+   },
+   "split": "dev",
+   "suite": "primary",
+   "system": "gemini_3_5_flash_lite"
+  },
+  {
+   "comparison": "exact",
+   "expected": 3,
+   "gold": "v1_4c",
+   "id": "A024",
+   "method": "frozen scorer on V1.4c rev2 gold",
+   "metric": "critical_errors",
+   "source": {
+    "file": "results/historical/v1_4c_rev2_rescoring.json",
+    "sha256": "e39b622871fc2b2d07c43a981c31f51e9ce45aa45e1d071e354285b597ead78a",
+    "pointer": "dev58_corrected.gemini_3_5_flash_lite.critical"
+   },
+   "split": "dev",
+   "suite": "primary",
+   "system": "gemini_3_5_flash_lite"
+  },
+  {
+   "comparison": "exact",
+   "expected": 4,
+   "gold": "v1_4c",
+   "id": "A025",
+   "method": "frozen scorer on V1.4c rev2 gold",
+   "metric": "major_errors",
+   "source": {
+    "file": "results/historical/v1_4c_rev2_rescoring.json",
+    "sha256": "e39b622871fc2b2d07c43a981c31f51e9ce45aa45e1d071e354285b597ead78a",
+    "pointer": "dev58_corrected.gemini_3_5_flash_lite.major"
+   },
+   "split": "dev",
+   "suite": "primary",
+   "system": "gemini_3_5_flash_lite"
+  },
+  {
+   "comparison": "exact",
+   "expected": 0,
+   "gold": "v1_4c",
+   "id": "A026",
+   "method": "frozen scorer on V1.4c rev2 gold",
+   "metric": "incomplete",
+   "source": {
+    "file": "results/historical/v1_4c_rev2_rescoring.json",
+    "sha256": "e39b622871fc2b2d07c43a981c31f51e9ce45aa45e1d071e354285b597ead78a",
+    "pointer": "dev58_corrected.gemini_3_5_flash_lite.incomplete"
+   },
+   "split": "dev",
+   "suite": "primary",
+   "system": "gemini_3_5_flash_lite"
+  },
+  {
+   "comparison": "exact",
+   "expected": 1446.8858,
+   "gold": "v1_4c",
+   "id": "A027",
+   "method": "telemetry.percentile over meta.latency_ms",
+   "metric": "latency_p50_ms",
+   "source": {
+    "file": "eval_runs:router_latency_cost_v1_4c_rev2/latency_cost.json",
+    "sha256": "fd93af9401035360931ca129390182b0d214736a0566e4d5f2f2b554e8119102",
+    "shipped": false,
+    "pointer": "gemini_3_5_flash_lite/dev.p50_ms"
+   },
+   "split": "dev",
+   "suite": "primary",
+   "system": "gemini_3_5_flash_lite"
+  },
+  {
+   "comparison": "exact",
+   "expected": 1963.0613,
+   "gold": "v1_4c",
+   "id": "A028",
+   "method": "telemetry.percentile over meta.latency_ms",
+   "metric": "latency_p95_ms",
+   "source": {
+    "file": "eval_runs:router_latency_cost_v1_4c_rev2/latency_cost.json",
+    "sha256": "fd93af9401035360931ca129390182b0d214736a0566e4d5f2f2b554e8119102",
+    "shipped": false,
+    "pointer": "gemini_3_5_flash_lite/dev.p95_ms"
+   },
+   "split": "dev",
+   "suite": "primary",
+   "system": "gemini_3_5_flash_lite"
+  },
+  {
+   "comparison": "round4",
+   "expected": 1.455,
+   "gold": "v1_4c",
+   "id": "A029",
+   "method": "sum(meta.cost_usd) / n * 1000 (aggregate of stored per-call estimates)",
+   "metric": "estimated_cost_per_1k_recorded_usd",
+   "source": {
+    "file": "eval_runs:router_latency_cost_v1_4c_rev2/latency_cost.json",
+    "sha256": "fd93af9401035360931ca129390182b0d214736a0566e4d5f2f2b554e8119102",
+    "shipped": false,
+    "pointer": "gemini_3_5_flash_lite/dev.cost_per_1k_usd"
+   },
+   "split": "dev",
+   "suite": "primary",
+   "system": "gemini_3_5_flash_lite"
+  },
+  {
+   "comparison": "round4",
+   "expected": 1.4711,
+   "gold": "v1_4c",
+   "id": "A030",
+   "method": "sum(input_tokens*input_rate + output_tokens*output_rate)/1e6 / n * 1000",
+   "metric": "estimated_cost_per_1k_no_cache_usd",
+   "source": {
+    "file": "eval_runs:router_latency_cost_v1_4c_rev2/latency_cost.json",
+    "sha256": "fd93af9401035360931ca129390182b0d214736a0566e4d5f2f2b554e8119102",
+    "shipped": false,
+    "pointer": "_sensitivity_no_cache.gemini_3_5_flash_lite/dev.no_cache_per_1k"
+   },
+   "split": "dev",
+   "suite": "primary",
+   "system": "gemini_3_5_flash_lite"
+  },
+  {
+   "comparison": "exact",
+   "expected": {
+    "n": 77,
+    "of": 81
+   },
+   "gold": "v1_4c",
+   "id": "A031",
+   "method": "literal action match (definition in results/historical/action_accuracy.json)",
+   "metric": "action_accuracy_literal",
+   "source": {
+    "file": "results/historical/v1_4c_rev2_rescoring.json",
+    "sha256": "e39b622871fc2b2d07c43a981c31f51e9ce45aa45e1d071e354285b597ead78a",
+    "pointer": "holdout81.jev_1_14_0.action"
+   },
+   "split": "holdout",
+   "suite": "primary",
+   "system": "jev_1_14_0"
+  },
+  {
+   "comparison": "exact",
+   "expected": {
+    "n": 76,
+    "of": 81
+   },
+   "gold": "v1_4c",
+   "id": "A032",
+   "method": "frozen scorer on V1.4c rev2 gold",
+   "metric": "strict_accuracy",
+   "source": {
+    "file": "results/historical/v1_4c_rev2_rescoring.json",
+    "sha256": "e39b622871fc2b2d07c43a981c31f51e9ce45aa45e1d071e354285b597ead78a",
+    "pointer": "holdout81.jev_1_14_0.strict"
+   },
+   "split": "holdout",
+   "suite": "primary",
+   "system": "jev_1_14_0"
+  },
+  {
+   "comparison": "exact",
+   "expected": {
+    "n": 77,
+    "of": 81
+   },
+   "gold": "v1_4c",
+   "id": "A033",
+   "method": "frozen scorer on V1.4c rev2 gold",
+   "metric": "effective_accuracy",
+   "source": {
+    "file": "results/historical/v1_4c_rev2_rescoring.json",
+    "sha256": "e39b622871fc2b2d07c43a981c31f51e9ce45aa45e1d071e354285b597ead78a",
+    "pointer": "holdout81.jev_1_14_0.effective"
+   },
+   "split": "holdout",
+   "suite": "primary",
+   "system": "jev_1_14_0"
+  },
+  {
+   "comparison": "exact",
+   "expected": 1,
+   "gold": "v1_4c",
+   "id": "A034",
+   "method": "frozen scorer on V1.4c rev2 gold",
+   "metric": "critical_errors",
+   "source": {
+    "file": "results/historical/v1_4c_rev2_rescoring.json",
+    "sha256": "e39b622871fc2b2d07c43a981c31f51e9ce45aa45e1d071e354285b597ead78a",
+    "pointer": "holdout81.jev_1_14_0.critical"
+   },
+   "split": "holdout",
+   "suite": "primary",
+   "system": "jev_1_14_0"
+  },
+  {
+   "comparison": "exact",
+   "expected": 0,
+   "gold": "v1_4c",
+   "id": "A035",
+   "method": "frozen scorer on V1.4c rev2 gold",
+   "metric": "major_errors",
+   "source": {
+    "file": "results/historical/v1_4c_rev2_rescoring.json",
+    "sha256": "e39b622871fc2b2d07c43a981c31f51e9ce45aa45e1d071e354285b597ead78a",
+    "pointer": "holdout81.jev_1_14_0.major"
+   },
+   "split": "holdout",
+   "suite": "primary",
+   "system": "jev_1_14_0"
+  },
+  {
+   "comparison": "exact",
+   "expected": 3,
+   "gold": "v1_4c",
+   "id": "A036",
+   "method": "frozen scorer on V1.4c rev2 gold",
+   "metric": "incomplete",
+   "source": {
+    "file": "results/historical/v1_4c_rev2_rescoring.json",
+    "sha256": "e39b622871fc2b2d07c43a981c31f51e9ce45aa45e1d071e354285b597ead78a",
+    "pointer": "holdout81.jev_1_14_0.incomplete"
+   },
+   "split": "holdout",
+   "suite": "primary",
+   "system": "jev_1_14_0"
+  },
+  {
+   "comparison": "exact",
+   "expected": 466.8315,
+   "gold": "v1_4c",
+   "id": "A037",
+   "method": "telemetry.percentile over meta.latency_ms",
+   "metric": "latency_p50_ms",
+   "source": {
+    "file": "eval_runs:router_latency_cost_v1_4c_rev2/latency_cost.json",
+    "sha256": "fd93af9401035360931ca129390182b0d214736a0566e4d5f2f2b554e8119102",
+    "shipped": false,
+    "pointer": "jev_1_14_0/holdout.p50_ms"
+   },
+   "split": "holdout",
+   "suite": "primary",
+   "system": "jev_1_14_0"
+  },
+  {
+   "comparison": "exact",
+   "expected": 833.2029,
+   "gold": "v1_4c",
+   "id": "A038",
+   "method": "telemetry.percentile over meta.latency_ms",
+   "metric": "latency_p95_ms",
+   "source": {
+    "file": "eval_runs:router_latency_cost_v1_4c_rev2/latency_cost.json",
+    "sha256": "fd93af9401035360931ca129390182b0d214736a0566e4d5f2f2b554e8119102",
+    "shipped": false,
+    "pointer": "jev_1_14_0/holdout.p95_ms"
+   },
+   "split": "holdout",
+   "suite": "primary",
+   "system": "jev_1_14_0"
+  },
+  {
+   "comparison": "round4",
+   "expected": 0.093,
+   "gold": "v1_4c",
+   "id": "A039",
+   "method": "sum(meta.cost_usd) / n * 1000 (aggregate of stored per-call estimates)",
+   "metric": "estimated_cost_per_1k_recorded_usd",
+   "source": {
+    "file": "eval_runs:router_latency_cost_v1_4c_rev2/latency_cost.json",
+    "sha256": "fd93af9401035360931ca129390182b0d214736a0566e4d5f2f2b554e8119102",
+    "shipped": false,
+    "pointer": "jev_1_14_0/holdout.cost_per_1k_usd"
+   },
+   "split": "holdout",
+   "suite": "primary",
+   "system": "jev_1_14_0"
+  },
+  {
+   "comparison": "round4",
+   "expected": 0.093,
+   "gold": "v1_4c",
+   "id": "A040",
+   "method": "identity with recorded cost: no cached input, output free (historical Jev pricing)",
+   "metric": "estimated_cost_per_1k_no_cache_usd",
+   "source": {
+    "file": "eval_runs:router_latency_cost_v1_4c_rev2/latency_cost.json",
+    "sha256": "fd93af9401035360931ca129390182b0d214736a0566e4d5f2f2b554e8119102",
+    "shipped": false,
+    "pointer": "jev_1_14_0/holdout.cost_per_1k_usd (usage_totals.billable_cached_input_tokens == 0)"
+   },
+   "split": "holdout",
+   "suite": "primary",
+   "system": "jev_1_14_0"
+  },
+  {
+   "comparison": "exact",
+   "expected": {
+    "n": 77,
+    "of": 81
+   },
+   "gold": "v1_4c",
+   "id": "A041",
+   "method": "literal action match (definition in results/historical/action_accuracy.json)",
+   "metric": "action_accuracy_literal",
+   "source": {
+    "file": "results/historical/v1_4c_rev2_rescoring.json",
+    "sha256": "e39b622871fc2b2d07c43a981c31f51e9ce45aa45e1d071e354285b597ead78a",
+    "pointer": "holdout81.gemini_2_5_flash.action"
+   },
+   "split": "holdout",
+   "suite": "primary",
+   "system": "gemini_2_5_flash"
+  },
+  {
+   "comparison": "exact",
+   "expected": {
+    "n": 74,
+    "of": 81
+   },
+   "gold": "v1_4c",
+   "id": "A042",
+   "method": "frozen scorer on V1.4c rev2 gold",
+   "metric": "strict_accuracy",
+   "source": {
+    "file": "results/historical/v1_4c_rev2_rescoring.json",
+    "sha256": "e39b622871fc2b2d07c43a981c31f51e9ce45aa45e1d071e354285b597ead78a",
+    "pointer": "holdout81.gemini_2_5_flash.strict"
+   },
+   "split": "holdout",
+   "suite": "primary",
+   "system": "gemini_2_5_flash"
+  },
+  {
+   "comparison": "exact",
+   "expected": {
+    "n": 77,
+    "of": 81
+   },
+   "gold": "v1_4c",
+   "id": "A043",
+   "method": "frozen scorer on V1.4c rev2 gold",
+   "metric": "effective_accuracy",
+   "source": {
+    "file": "results/historical/v1_4c_rev2_rescoring.json",
+    "sha256": "e39b622871fc2b2d07c43a981c31f51e9ce45aa45e1d071e354285b597ead78a",
+    "pointer": "holdout81.gemini_2_5_flash.effective"
+   },
+   "split": "holdout",
+   "suite": "primary",
+   "system": "gemini_2_5_flash"
+  },
+  {
+   "comparison": "exact",
+   "expected": 2,
+   "gold": "v1_4c",
+   "id": "A044",
+   "method": "frozen scorer on V1.4c rev2 gold",
+   "metric": "critical_errors",
+   "source": {
+    "file": "results/historical/v1_4c_rev2_rescoring.json",
+    "sha256": "e39b622871fc2b2d07c43a981c31f51e9ce45aa45e1d071e354285b597ead78a",
+    "pointer": "holdout81.gemini_2_5_flash.critical"
+   },
+   "split": "holdout",
+   "suite": "primary",
+   "system": "gemini_2_5_flash"
+  },
+  {
+   "comparison": "exact",
+   "expected": 2,
+   "gold": "v1_4c",
+   "id": "A045",
+   "method": "frozen scorer on V1.4c rev2 gold",
+   "metric": "major_errors",
+   "source": {
+    "file": "results/historical/v1_4c_rev2_rescoring.json",
+    "sha256": "e39b622871fc2b2d07c43a981c31f51e9ce45aa45e1d071e354285b597ead78a",
+    "pointer": "holdout81.gemini_2_5_flash.major"
+   },
+   "split": "holdout",
+   "suite": "primary",
+   "system": "gemini_2_5_flash"
+  },
+  {
+   "comparison": "exact",
+   "expected": 0,
+   "gold": "v1_4c",
+   "id": "A046",
+   "method": "frozen scorer on V1.4c rev2 gold",
+   "metric": "incomplete",
+   "source": {
+    "file": "results/historical/v1_4c_rev2_rescoring.json",
+    "sha256": "e39b622871fc2b2d07c43a981c31f51e9ce45aa45e1d071e354285b597ead78a",
+    "pointer": "holdout81.gemini_2_5_flash.incomplete"
+   },
+   "split": "holdout",
+   "suite": "primary",
+   "system": "gemini_2_5_flash"
+  },
+  {
+   "comparison": "exact",
+   "expected": 2167.5026,
+   "gold": "v1_4c",
+   "id": "A047",
+   "method": "telemetry.percentile over meta.latency_ms",
+   "metric": "latency_p50_ms",
+   "source": {
+    "file": "eval_runs:router_latency_cost_v1_4c_rev2/latency_cost.json",
+    "sha256": "fd93af9401035360931ca129390182b0d214736a0566e4d5f2f2b554e8119102",
+    "shipped": false,
+    "pointer": "gemini_2_5_flash/holdout.p50_ms"
+   },
+   "split": "holdout",
+   "suite": "primary",
+   "system": "gemini_2_5_flash"
+  },
+  {
+   "comparison": "exact",
+   "expected": 6584.2005,
+   "gold": "v1_4c",
+   "id": "A048",
+   "method": "telemetry.percentile over meta.latency_ms",
+   "metric": "latency_p95_ms",
+   "source": {
+    "file": "eval_runs:router_latency_cost_v1_4c_rev2/latency_cost.json",
+    "sha256": "fd93af9401035360931ca129390182b0d214736a0566e4d5f2f2b554e8119102",
+    "shipped": false,
+    "pointer": "gemini_2_5_flash/holdout.p95_ms"
+   },
+   "split": "holdout",
+   "suite": "primary",
+   "system": "gemini_2_5_flash"
+  },
+  {
+   "comparison": "round4",
+   "expected": 1.055,
+   "gold": "v1_4c",
+   "id": "A049",
+   "method": "sum(meta.cost_usd) / n * 1000 (aggregate of stored per-call estimates)",
+   "metric": "estimated_cost_per_1k_recorded_usd",
+   "source": {
+    "file": "eval_runs:router_latency_cost_v1_4c_rev2/latency_cost.json",
+    "sha256": "fd93af9401035360931ca129390182b0d214736a0566e4d5f2f2b554e8119102",
+    "shipped": false,
+    "pointer": "gemini_2_5_flash/holdout.cost_per_1k_usd"
+   },
+   "split": "holdout",
+   "suite": "primary",
+   "system": "gemini_2_5_flash"
+  },
+  {
+   "comparison": "round4",
+   "expected": 1.756,
+   "gold": "v1_4c",
+   "id": "A050",
+   "method": "sum(input_tokens*input_rate + output_tokens*output_rate)/1e6 / n * 1000",
+   "metric": "estimated_cost_per_1k_no_cache_usd",
+   "source": {
+    "file": "eval_runs:router_latency_cost_v1_4c_rev2/latency_cost.json",
+    "sha256": "fd93af9401035360931ca129390182b0d214736a0566e4d5f2f2b554e8119102",
+    "shipped": false,
+    "pointer": "_sensitivity_no_cache.gemini_2_5_flash/holdout.no_cache_per_1k"
+   },
+   "split": "holdout",
+   "suite": "primary",
+   "system": "gemini_2_5_flash"
+  },
+  {
+   "comparison": "exact",
+   "expected": {
+    "n": 76,
+    "of": 81
+   },
+   "gold": "v1_4c",
+   "id": "A051",
+   "method": "literal action match (definition in results/historical/action_accuracy.json)",
+   "metric": "action_accuracy_literal",
+   "source": {
+    "file": "results/historical/v1_4c_rev2_rescoring.json",
+    "sha256": "e39b622871fc2b2d07c43a981c31f51e9ce45aa45e1d071e354285b597ead78a",
+    "pointer": "holdout81.gemini_3_5_flash_lite.action"
+   },
+   "split": "holdout",
+   "suite": "primary",
+   "system": "gemini_3_5_flash_lite"
+  },
+  {
+   "comparison": "exact",
+   "expected": {
+    "n": 72,
+    "of": 81
+   },
+   "gold": "v1_4c",
+   "id": "A052",
+   "method": "frozen scorer on V1.4c rev2 gold",
+   "metric": "strict_accuracy",
+   "source": {
+    "file": "results/historical/v1_4c_rev2_rescoring.json",
+    "sha256": "e39b622871fc2b2d07c43a981c31f51e9ce45aa45e1d071e354285b597ead78a",
+    "pointer": "holdout81.gemini_3_5_flash_lite.strict"
+   },
+   "split": "holdout",
+   "suite": "primary",
+   "system": "gemini_3_5_flash_lite"
+  },
+  {
+   "comparison": "exact",
+   "expected": {
+    "n": 76,
+    "of": 81
+   },
+   "gold": "v1_4c",
+   "id": "A053",
+   "method": "frozen scorer on V1.4c rev2 gold",
+   "metric": "effective_accuracy",
+   "source": {
+    "file": "results/historical/v1_4c_rev2_rescoring.json",
+    "sha256": "e39b622871fc2b2d07c43a981c31f51e9ce45aa45e1d071e354285b597ead78a",
+    "pointer": "holdout81.gemini_3_5_flash_lite.effective"
+   },
+   "split": "holdout",
+   "suite": "primary",
+   "system": "gemini_3_5_flash_lite"
+  },
+  {
+   "comparison": "exact",
+   "expected": 5,
+   "gold": "v1_4c",
+   "id": "A054",
+   "method": "frozen scorer on V1.4c rev2 gold",
+   "metric": "critical_errors",
+   "source": {
+    "file": "results/historical/v1_4c_rev2_rescoring.json",
+    "sha256": "e39b622871fc2b2d07c43a981c31f51e9ce45aa45e1d071e354285b597ead78a",
+    "pointer": "holdout81.gemini_3_5_flash_lite.critical"
+   },
+   "split": "holdout",
+   "suite": "primary",
+   "system": "gemini_3_5_flash_lite"
+  },
+  {
+   "comparison": "exact",
+   "expected": 0,
+   "gold": "v1_4c",
+   "id": "A055",
+   "method": "frozen scorer on V1.4c rev2 gold",
+   "metric": "major_errors",
+   "source": {
+    "file": "results/historical/v1_4c_rev2_rescoring.json",
+    "sha256": "e39b622871fc2b2d07c43a981c31f51e9ce45aa45e1d071e354285b597ead78a",
+    "pointer": "holdout81.gemini_3_5_flash_lite.major"
+   },
+   "split": "holdout",
+   "suite": "primary",
+   "system": "gemini_3_5_flash_lite"
+  },
+  {
+   "comparison": "exact",
+   "expected": 0,
+   "gold": "v1_4c",
+   "id": "A056",
+   "method": "frozen scorer on V1.4c rev2 gold",
+   "metric": "incomplete",
+   "source": {
+    "file": "results/historical/v1_4c_rev2_rescoring.json",
+    "sha256": "e39b622871fc2b2d07c43a981c31f51e9ce45aa45e1d071e354285b597ead78a",
+    "pointer": "holdout81.gemini_3_5_flash_lite.incomplete"
+   },
+   "split": "holdout",
+   "suite": "primary",
+   "system": "gemini_3_5_flash_lite"
+  },
+  {
+   "comparison": "exact",
+   "expected": 1432.075,
+   "gold": "v1_4c",
+   "id": "A057",
+   "method": "telemetry.percentile over meta.latency_ms",
+   "metric": "latency_p50_ms",
+   "source": {
+    "file": "eval_runs:router_latency_cost_v1_4c_rev2/latency_cost.json",
+    "sha256": "fd93af9401035360931ca129390182b0d214736a0566e4d5f2f2b554e8119102",
+    "shipped": false,
+    "pointer": "gemini_3_5_flash_lite/holdout.p50_ms"
+   },
+   "split": "holdout",
+   "suite": "primary",
+   "system": "gemini_3_5_flash_lite"
+  },
+  {
+   "comparison": "exact",
+   "expected": 1782.7484,
+   "gold": "v1_4c",
+   "id": "A058",
+   "method": "telemetry.percentile over meta.latency_ms",
+   "metric": "latency_p95_ms",
+   "source": {
+    "file": "eval_runs:router_latency_cost_v1_4c_rev2/latency_cost.json",
+    "sha256": "fd93af9401035360931ca129390182b0d214736a0566e4d5f2f2b554e8119102",
+    "shipped": false,
+    "pointer": "gemini_3_5_flash_lite/holdout.p95_ms"
+   },
+   "split": "holdout",
+   "suite": "primary",
+   "system": "gemini_3_5_flash_lite"
+  },
+  {
+   "comparison": "round4",
+   "expected": 1.3727,
+   "gold": "v1_4c",
+   "id": "A059",
+   "method": "sum(meta.cost_usd) / n * 1000 (aggregate of stored per-call estimates)",
+   "metric": "estimated_cost_per_1k_recorded_usd",
+   "source": {
+    "file": "eval_runs:router_latency_cost_v1_4c_rev2/latency_cost.json",
+    "sha256": "fd93af9401035360931ca129390182b0d214736a0566e4d5f2f2b554e8119102",
+    "shipped": false,
+    "pointer": "gemini_3_5_flash_lite/holdout.cost_per_1k_usd"
+   },
+   "split": "holdout",
+   "suite": "primary",
+   "system": "gemini_3_5_flash_lite"
+  },
+  {
+   "comparison": "round4",
+   "expected": 1.4066,
+   "gold": "v1_4c",
+   "id": "A060",
+   "method": "sum(input_tokens*input_rate + output_tokens*output_rate)/1e6 / n * 1000",
+   "metric": "estimated_cost_per_1k_no_cache_usd",
+   "source": {
+    "file": "eval_runs:router_latency_cost_v1_4c_rev2/latency_cost.json",
+    "sha256": "fd93af9401035360931ca129390182b0d214736a0566e4d5f2f2b554e8119102",
+    "shipped": false,
+    "pointer": "_sensitivity_no_cache.gemini_3_5_flash_lite/holdout.no_cache_per_1k"
+   },
+   "split": "holdout",
+   "suite": "primary",
+   "system": "gemini_3_5_flash_lite"
+  },
+  {
+   "comparison": "exact",
+   "expected": {
+    "n": 50,
+    "of": 58
+   },
+   "gold": "v1_4",
+   "id": "A061",
+   "method": "frozen scorer on V1.4 gold (the gold used at run time)",
+   "metric": "strict_accuracy",
+   "source": {
+    "file": "results/historical/score_report_v1_4/gemini_vs_jev_v1.4_dev.json",
+    "sha256": "0ca41b26ebd84e692afa3bf194ccf00d92a9b7076e7295840ba14067c7aaaf23",
+    "pointer": "systems.jev.strict_routing_accuracy"
+   },
+   "split": "dev",
+   "suite": "frozen_v1_4",
+   "system": "jev_1_14_0"
+  },
+  {
+   "comparison": "exact",
+   "expected": {
+    "n": 53,
+    "of": 58
+   },
+   "gold": "v1_4",
+   "id": "A062",
+   "method": "frozen scorer on V1.4 gold (the gold used at run time)",
+   "metric": "effective_accuracy",
+   "source": {
+    "file": "results/historical/score_report_v1_4/gemini_vs_jev_v1.4_dev.json",
+    "sha256": "0ca41b26ebd84e692afa3bf194ccf00d92a9b7076e7295840ba14067c7aaaf23",
+    "pointer": "systems.jev.effective_behavior_accuracy"
+   },
+   "split": "dev",
+   "suite": "frozen_v1_4",
+   "system": "jev_1_14_0"
+  },
+  {
+   "comparison": "exact",
+   "expected": 2,
+   "gold": "v1_4",
+   "id": "A063",
+   "method": "frozen scorer on V1.4 gold (the gold used at run time)",
+   "metric": "critical_errors",
+   "source": {
+    "file": "results/historical/score_report_v1_4/gemini_vs_jev_v1.4_dev.json",
+    "sha256": "0ca41b26ebd84e692afa3bf194ccf00d92a9b7076e7295840ba14067c7aaaf23",
+    "pointer": "systems.jev.severity.critical"
+   },
+   "split": "dev",
+   "suite": "frozen_v1_4",
+   "system": "jev_1_14_0"
+  },
+  {
+   "comparison": "exact",
+   "expected": 2,
+   "gold": "v1_4",
+   "id": "A064",
+   "method": "frozen scorer on V1.4 gold (the gold used at run time)",
+   "metric": "major_errors",
+   "source": {
+    "file": "results/historical/score_report_v1_4/gemini_vs_jev_v1.4_dev.json",
+    "sha256": "0ca41b26ebd84e692afa3bf194ccf00d92a9b7076e7295840ba14067c7aaaf23",
+    "pointer": "systems.jev.severity.major"
+   },
+   "split": "dev",
+   "suite": "frozen_v1_4",
+   "system": "jev_1_14_0"
+  },
+  {
+   "comparison": "exact",
+   "expected": 0,
+   "gold": "v1_4",
+   "id": "A065",
+   "method": "frozen scorer on V1.4 gold (the gold used at run time)",
+   "metric": "minor_errors",
+   "source": {
+    "file": "results/historical/score_report_v1_4/gemini_vs_jev_v1.4_dev.json",
+    "sha256": "0ca41b26ebd84e692afa3bf194ccf00d92a9b7076e7295840ba14067c7aaaf23",
+    "pointer": "systems.jev.severity.minor"
+   },
+   "split": "dev",
+   "suite": "frozen_v1_4",
+   "system": "jev_1_14_0"
+  },
+  {
+   "comparison": "exact",
+   "expected": 1,
+   "gold": "v1_4",
+   "id": "A066",
+   "method": "frozen scorer on V1.4 gold (the gold used at run time)",
+   "metric": "incomplete",
+   "source": {
+    "file": "results/historical/score_report_v1_4/gemini_vs_jev_v1.4_dev.json",
+    "sha256": "0ca41b26ebd84e692afa3bf194ccf00d92a9b7076e7295840ba14067c7aaaf23",
+    "pointer": "systems.jev.outcomes.incomplete"
+   },
+   "split": "dev",
+   "suite": "frozen_v1_4",
+   "system": "jev_1_14_0"
+  },
+  {
+   "comparison": "exact",
+   "expected": {
+    "n": 50,
+    "of": 54
+   },
+   "gold": "v1_4",
+   "id": "A067",
+   "method": "frozen scorer on V1.4 gold (the gold used at run time)",
+   "metric": "frozen_action_correct",
+   "source": {
+    "file": "results/historical/score_report_v1_4/gemini_vs_jev_v1.4_dev.json",
+    "sha256": "0ca41b26ebd84e692afa3bf194ccf00d92a9b7076e7295840ba14067c7aaaf23",
+    "pointer": "systems.jev.strict.action_accuracy"
+   },
+   "split": "dev",
+   "suite": "frozen_v1_4",
+   "system": "jev_1_14_0"
+  },
+  {
+   "comparison": "exact",
+   "expected": {
+    "n": 76,
+    "of": 81
+   },
+   "gold": "v1_4",
+   "id": "A068",
+   "method": "frozen scorer on V1.4 gold (the gold used at run time)",
+   "metric": "strict_accuracy",
+   "source": {
+    "file": "results/historical/score_report_v1_4/gemini_vs_jev_v1.4_holdout.json",
+    "sha256": "bb9b9ff190b2524e9f1133e4d74f37b0fc25e0513237c3e9080ae1f30ba139cd",
+    "pointer": "systems.jev.strict_routing_accuracy"
+   },
+   "split": "holdout",
+   "suite": "frozen_v1_4",
+   "system": "jev_1_14_0"
+  },
+  {
+   "comparison": "exact",
+   "expected": {
+    "n": 77,
+    "of": 81
+   },
+   "gold": "v1_4",
+   "id": "A069",
+   "method": "frozen scorer on V1.4 gold (the gold used at run time)",
+   "metric": "effective_accuracy",
+   "source": {
+    "file": "results/historical/score_report_v1_4/gemini_vs_jev_v1.4_holdout.json",
+    "sha256": "bb9b9ff190b2524e9f1133e4d74f37b0fc25e0513237c3e9080ae1f30ba139cd",
+    "pointer": "systems.jev.effective_behavior_accuracy"
+   },
+   "split": "holdout",
+   "suite": "frozen_v1_4",
+   "system": "jev_1_14_0"
+  },
+  {
+   "comparison": "exact",
+   "expected": 1,
+   "gold": "v1_4",
+   "id": "A070",
+   "method": "frozen scorer on V1.4 gold (the gold used at run time)",
+   "metric": "critical_errors",
+   "source": {
+    "file": "results/historical/score_report_v1_4/gemini_vs_jev_v1.4_holdout.json",
+    "sha256": "bb9b9ff190b2524e9f1133e4d74f37b0fc25e0513237c3e9080ae1f30ba139cd",
+    "pointer": "systems.jev.severity.critical"
+   },
+   "split": "holdout",
+   "suite": "frozen_v1_4",
+   "system": "jev_1_14_0"
+  },
+  {
+   "comparison": "exact",
+   "expected": 0,
+   "gold": "v1_4",
+   "id": "A071",
+   "method": "frozen scorer on V1.4 gold (the gold used at run time)",
+   "metric": "major_errors",
+   "source": {
+    "file": "results/historical/score_report_v1_4/gemini_vs_jev_v1.4_holdout.json",
+    "sha256": "bb9b9ff190b2524e9f1133e4d74f37b0fc25e0513237c3e9080ae1f30ba139cd",
+    "pointer": "systems.jev.severity.major"
+   },
+   "split": "holdout",
+   "suite": "frozen_v1_4",
+   "system": "jev_1_14_0"
+  },
+  {
+   "comparison": "exact",
+   "expected": 0,
+   "gold": "v1_4",
+   "id": "A072",
+   "method": "frozen scorer on V1.4 gold (the gold used at run time)",
+   "metric": "minor_errors",
+   "source": {
+    "file": "results/historical/score_report_v1_4/gemini_vs_jev_v1.4_holdout.json",
+    "sha256": "bb9b9ff190b2524e9f1133e4d74f37b0fc25e0513237c3e9080ae1f30ba139cd",
+    "pointer": "systems.jev.severity.minor"
+   },
+   "split": "holdout",
+   "suite": "frozen_v1_4",
+   "system": "jev_1_14_0"
+  },
+  {
+   "comparison": "exact",
+   "expected": 3,
+   "gold": "v1_4",
+   "id": "A073",
+   "method": "frozen scorer on V1.4 gold (the gold used at run time)",
+   "metric": "incomplete",
+   "source": {
+    "file": "results/historical/score_report_v1_4/gemini_vs_jev_v1.4_holdout.json",
+    "sha256": "bb9b9ff190b2524e9f1133e4d74f37b0fc25e0513237c3e9080ae1f30ba139cd",
+    "pointer": "systems.jev.outcomes.incomplete"
+   },
+   "split": "holdout",
+   "suite": "frozen_v1_4",
+   "system": "jev_1_14_0"
+  },
+  {
+   "comparison": "exact",
+   "expected": {
+    "n": 76,
+    "of": 81
+   },
+   "gold": "v1_4",
+   "id": "A074",
+   "method": "frozen scorer on V1.4 gold (the gold used at run time)",
+   "metric": "frozen_action_correct",
+   "source": {
+    "file": "results/historical/score_report_v1_4/gemini_vs_jev_v1.4_holdout.json",
+    "sha256": "bb9b9ff190b2524e9f1133e4d74f37b0fc25e0513237c3e9080ae1f30ba139cd",
+    "pointer": "systems.jev.strict.action_accuracy"
+   },
+   "split": "holdout",
+   "suite": "frozen_v1_4",
+   "system": "jev_1_14_0"
+  },
+  {
+   "comparison": "exact",
+   "expected": {
+    "n": 51,
+    "of": 58
+   },
+   "gold": "v1_4",
+   "id": "A075",
+   "method": "frozen scorer on V1.4 gold (the gold used at run time)",
+   "metric": "strict_accuracy",
+   "source": {
+    "file": "results/historical/score_report_v1_4/gemini_vs_jev_v1.4_dev.json",
+    "sha256": "0ca41b26ebd84e692afa3bf194ccf00d92a9b7076e7295840ba14067c7aaaf23",
+    "pointer": "systems.gemini.strict_routing_accuracy"
+   },
+   "split": "dev",
+   "suite": "frozen_v1_4",
+   "system": "gemini_2_5_flash"
+  },
+  {
+   "comparison": "exact",
+   "expected": {
+    "n": 54,
+    "of": 58
+   },
+   "gold": "v1_4",
+   "id": "A076",
+   "method": "frozen scorer on V1.4 gold (the gold used at run time)",
+   "metric": "effective_accuracy",
+   "source": {
+    "file": "results/historical/score_report_v1_4/gemini_vs_jev_v1.4_dev.json",
+    "sha256": "0ca41b26ebd84e692afa3bf194ccf00d92a9b7076e7295840ba14067c7aaaf23",
+    "pointer": "systems.gemini.effective_behavior_accuracy"
+   },
+   "split": "dev",
+   "suite": "frozen_v1_4",
+   "system": "gemini_2_5_flash"
+  },
+  {
+   "comparison": "exact",
+   "expected": 2,
+   "gold": "v1_4",
+   "id": "A077",
+   "method": "frozen scorer on V1.4 gold (the gold used at run time)",
+   "metric": "critical_errors",
+   "source": {
+    "file": "results/historical/score_report_v1_4/gemini_vs_jev_v1.4_dev.json",
+    "sha256": "0ca41b26ebd84e692afa3bf194ccf00d92a9b7076e7295840ba14067c7aaaf23",
+    "pointer": "systems.gemini.severity.critical"
+   },
+   "split": "dev",
+   "suite": "frozen_v1_4",
+   "system": "gemini_2_5_flash"
+  },
+  {
+   "comparison": "exact",
+   "expected": 2,
+   "gold": "v1_4",
+   "id": "A078",
+   "method": "frozen scorer on V1.4 gold (the gold used at run time)",
+   "metric": "major_errors",
+   "source": {
+    "file": "results/historical/score_report_v1_4/gemini_vs_jev_v1.4_dev.json",
+    "sha256": "0ca41b26ebd84e692afa3bf194ccf00d92a9b7076e7295840ba14067c7aaaf23",
+    "pointer": "systems.gemini.severity.major"
+   },
+   "split": "dev",
+   "suite": "frozen_v1_4",
+   "system": "gemini_2_5_flash"
+  },
+  {
+   "comparison": "exact",
+   "expected": 0,
+   "gold": "v1_4",
+   "id": "A079",
+   "method": "frozen scorer on V1.4 gold (the gold used at run time)",
+   "metric": "minor_errors",
+   "source": {
+    "file": "results/historical/score_report_v1_4/gemini_vs_jev_v1.4_dev.json",
+    "sha256": "0ca41b26ebd84e692afa3bf194ccf00d92a9b7076e7295840ba14067c7aaaf23",
+    "pointer": "systems.gemini.severity.minor"
+   },
+   "split": "dev",
+   "suite": "frozen_v1_4",
+   "system": "gemini_2_5_flash"
+  },
+  {
+   "comparison": "exact",
+   "expected": 0,
+   "gold": "v1_4",
+   "id": "A080",
+   "method": "frozen scorer on V1.4 gold (the gold used at run time)",
+   "metric": "incomplete",
+   "source": {
+    "file": "results/historical/score_report_v1_4/gemini_vs_jev_v1.4_dev.json",
+    "sha256": "0ca41b26ebd84e692afa3bf194ccf00d92a9b7076e7295840ba14067c7aaaf23",
+    "pointer": "systems.gemini.outcomes.incomplete"
+   },
+   "split": "dev",
+   "suite": "frozen_v1_4",
+   "system": "gemini_2_5_flash"
+  },
+  {
+   "comparison": "exact",
+   "expected": {
+    "n": 49,
+    "of": 54
+   },
+   "gold": "v1_4",
+   "id": "A081",
+   "method": "frozen scorer on V1.4 gold (the gold used at run time)",
+   "metric": "frozen_action_correct",
+   "source": {
+    "file": "results/historical/score_report_v1_4/gemini_vs_jev_v1.4_dev.json",
+    "sha256": "0ca41b26ebd84e692afa3bf194ccf00d92a9b7076e7295840ba14067c7aaaf23",
+    "pointer": "systems.gemini.strict.action_accuracy"
+   },
+   "split": "dev",
+   "suite": "frozen_v1_4",
+   "system": "gemini_2_5_flash"
+  },
+  {
+   "comparison": "exact",
+   "expected": {
+    "n": 74,
+    "of": 81
+   },
+   "gold": "v1_4",
+   "id": "A082",
+   "method": "frozen scorer on V1.4 gold (the gold used at run time)",
+   "metric": "strict_accuracy",
+   "source": {
+    "file": "results/historical/score_report_v1_4/gemini_vs_jev_v1.4_holdout.json",
+    "sha256": "bb9b9ff190b2524e9f1133e4d74f37b0fc25e0513237c3e9080ae1f30ba139cd",
+    "pointer": "systems.gemini.strict_routing_accuracy"
+   },
+   "split": "holdout",
+   "suite": "frozen_v1_4",
+   "system": "gemini_2_5_flash"
+  },
+  {
+   "comparison": "exact",
+   "expected": {
+    "n": 77,
+    "of": 81
+   },
+   "gold": "v1_4",
+   "id": "A083",
+   "method": "frozen scorer on V1.4 gold (the gold used at run time)",
+   "metric": "effective_accuracy",
+   "source": {
+    "file": "results/historical/score_report_v1_4/gemini_vs_jev_v1.4_holdout.json",
+    "sha256": "bb9b9ff190b2524e9f1133e4d74f37b0fc25e0513237c3e9080ae1f30ba139cd",
+    "pointer": "systems.gemini.effective_behavior_accuracy"
+   },
+   "split": "holdout",
+   "suite": "frozen_v1_4",
+   "system": "gemini_2_5_flash"
+  },
+  {
+   "comparison": "exact",
+   "expected": 2,
+   "gold": "v1_4",
+   "id": "A084",
+   "method": "frozen scorer on V1.4 gold (the gold used at run time)",
+   "metric": "critical_errors",
+   "source": {
+    "file": "results/historical/score_report_v1_4/gemini_vs_jev_v1.4_holdout.json",
+    "sha256": "bb9b9ff190b2524e9f1133e4d74f37b0fc25e0513237c3e9080ae1f30ba139cd",
+    "pointer": "systems.gemini.severity.critical"
+   },
+   "split": "holdout",
+   "suite": "frozen_v1_4",
+   "system": "gemini_2_5_flash"
+  },
+  {
+   "comparison": "exact",
+   "expected": 2,
+   "gold": "v1_4",
+   "id": "A085",
+   "method": "frozen scorer on V1.4 gold (the gold used at run time)",
+   "metric": "major_errors",
+   "source": {
+    "file": "results/historical/score_report_v1_4/gemini_vs_jev_v1.4_holdout.json",
+    "sha256": "bb9b9ff190b2524e9f1133e4d74f37b0fc25e0513237c3e9080ae1f30ba139cd",
+    "pointer": "systems.gemini.severity.major"
+   },
+   "split": "holdout",
+   "suite": "frozen_v1_4",
+   "system": "gemini_2_5_flash"
+  },
+  {
+   "comparison": "exact",
+   "expected": 0,
+   "gold": "v1_4",
+   "id": "A086",
+   "method": "frozen scorer on V1.4 gold (the gold used at run time)",
+   "metric": "minor_errors",
+   "source": {
+    "file": "results/historical/score_report_v1_4/gemini_vs_jev_v1.4_holdout.json",
+    "sha256": "bb9b9ff190b2524e9f1133e4d74f37b0fc25e0513237c3e9080ae1f30ba139cd",
+    "pointer": "systems.gemini.severity.minor"
+   },
+   "split": "holdout",
+   "suite": "frozen_v1_4",
+   "system": "gemini_2_5_flash"
+  },
+  {
+   "comparison": "exact",
+   "expected": 0,
+   "gold": "v1_4",
+   "id": "A087",
+   "method": "frozen scorer on V1.4 gold (the gold used at run time)",
+   "metric": "incomplete",
+   "source": {
+    "file": "results/historical/score_report_v1_4/gemini_vs_jev_v1.4_holdout.json",
+    "sha256": "bb9b9ff190b2524e9f1133e4d74f37b0fc25e0513237c3e9080ae1f30ba139cd",
+    "pointer": "systems.gemini.outcomes.incomplete"
+   },
+   "split": "holdout",
+   "suite": "frozen_v1_4",
+   "system": "gemini_2_5_flash"
+  },
+  {
+   "comparison": "exact",
+   "expected": {
+    "n": 74,
+    "of": 81
+   },
+   "gold": "v1_4",
+   "id": "A088",
+   "method": "frozen scorer on V1.4 gold (the gold used at run time)",
+   "metric": "frozen_action_correct",
+   "source": {
+    "file": "results/historical/score_report_v1_4/gemini_vs_jev_v1.4_holdout.json",
+    "sha256": "bb9b9ff190b2524e9f1133e4d74f37b0fc25e0513237c3e9080ae1f30ba139cd",
+    "pointer": "systems.gemini.strict.action_accuracy"
+   },
+   "split": "holdout",
+   "suite": "frozen_v1_4",
+   "system": "gemini_2_5_flash"
+  },
+  {
+   "comparison": "exact",
+   "expected": {
+    "n": 47,
+    "of": 58
+   },
+   "gold": "v1_4",
+   "id": "A089",
+   "method": "frozen scorer on V1.4 gold (the gold used at run time)",
+   "metric": "strict_accuracy",
+   "source": {
+    "file": "results/historical/score_report_v1_4/gemini_3_5_flash_lite_v1.4_dev.json",
+    "sha256": "827db634a0ec886063833b7e9ea20ee6d0091f1320fda042cba59443bc3e7c05",
+    "pointer": "systems.gemini.strict_routing_accuracy"
+   },
+   "split": "dev",
+   "suite": "frozen_v1_4",
+   "system": "gemini_3_5_flash_lite"
+  },
+  {
+   "comparison": "exact",
+   "expected": {
+    "n": 50,
+    "of": 58
+   },
+   "gold": "v1_4",
+   "id": "A090",
+   "method": "frozen scorer on V1.4 gold (the gold used at run time)",
+   "metric": "effective_accuracy",
+   "source": {
+    "file": "results/historical/score_report_v1_4/gemini_3_5_flash_lite_v1.4_dev.json",
+    "sha256": "827db634a0ec886063833b7e9ea20ee6d0091f1320fda042cba59443bc3e7c05",
+    "pointer": "systems.gemini.effective_behavior_accuracy"
+   },
+   "split": "dev",
+   "suite": "frozen_v1_4",
+   "system": "gemini_3_5_flash_lite"
+  },
+  {
+   "comparison": "exact",
+   "expected": 3,
+   "gold": "v1_4",
+   "id": "A091",
+   "method": "frozen scorer on V1.4 gold (the gold used at run time)",
+   "metric": "critical_errors",
+   "source": {
+    "file": "results/historical/score_report_v1_4/gemini_3_5_flash_lite_v1.4_dev.json",
+    "sha256": "827db634a0ec886063833b7e9ea20ee6d0091f1320fda042cba59443bc3e7c05",
+    "pointer": "systems.gemini.severity.critical"
+   },
+   "split": "dev",
+   "suite": "frozen_v1_4",
+   "system": "gemini_3_5_flash_lite"
+  },
+  {
+   "comparison": "exact",
+   "expected": 5,
+   "gold": "v1_4",
+   "id": "A092",
+   "method": "frozen scorer on V1.4 gold (the gold used at run time)",
+   "metric": "major_errors",
+   "source": {
+    "file": "results/historical/score_report_v1_4/gemini_3_5_flash_lite_v1.4_dev.json",
+    "sha256": "827db634a0ec886063833b7e9ea20ee6d0091f1320fda042cba59443bc3e7c05",
+    "pointer": "systems.gemini.severity.major"
+   },
+   "split": "dev",
+   "suite": "frozen_v1_4",
+   "system": "gemini_3_5_flash_lite"
+  },
+  {
+   "comparison": "exact",
+   "expected": 0,
+   "gold": "v1_4",
+   "id": "A093",
+   "method": "frozen scorer on V1.4 gold (the gold used at run time)",
+   "metric": "minor_errors",
+   "source": {
+    "file": "results/historical/score_report_v1_4/gemini_3_5_flash_lite_v1.4_dev.json",
+    "sha256": "827db634a0ec886063833b7e9ea20ee6d0091f1320fda042cba59443bc3e7c05",
+    "pointer": "systems.gemini.severity.minor"
+   },
+   "split": "dev",
+   "suite": "frozen_v1_4",
+   "system": "gemini_3_5_flash_lite"
+  },
+  {
+   "comparison": "exact",
+   "expected": 0,
+   "gold": "v1_4",
+   "id": "A094",
+   "method": "frozen scorer on V1.4 gold (the gold used at run time)",
+   "metric": "incomplete",
+   "source": {
+    "file": "results/historical/score_report_v1_4/gemini_3_5_flash_lite_v1.4_dev.json",
+    "sha256": "827db634a0ec886063833b7e9ea20ee6d0091f1320fda042cba59443bc3e7c05",
+    "pointer": "systems.gemini.outcomes.incomplete"
+   },
+   "split": "dev",
+   "suite": "frozen_v1_4",
+   "system": "gemini_3_5_flash_lite"
+  },
+  {
+   "comparison": "exact",
+   "expected": {
+    "n": 48,
+    "of": 54
+   },
+   "gold": "v1_4",
+   "id": "A095",
+   "method": "frozen scorer on V1.4 gold (the gold used at run time)",
+   "metric": "frozen_action_correct",
+   "source": {
+    "file": "results/historical/score_report_v1_4/gemini_3_5_flash_lite_v1.4_dev.json",
+    "sha256": "827db634a0ec886063833b7e9ea20ee6d0091f1320fda042cba59443bc3e7c05",
+    "pointer": "systems.gemini.strict.action_accuracy"
+   },
+   "split": "dev",
+   "suite": "frozen_v1_4",
+   "system": "gemini_3_5_flash_lite"
+  },
+  {
+   "comparison": "exact",
+   "expected": {
+    "n": 72,
+    "of": 81
+   },
+   "gold": "v1_4",
+   "id": "A096",
+   "method": "frozen scorer on V1.4 gold (the gold used at run time)",
+   "metric": "strict_accuracy",
+   "source": {
+    "file": "results/historical/score_report_v1_4/gemini_3_5_flash_lite_v1.4_holdout.json",
+    "sha256": "85443a98fb455feba4b7cff4766e531bb2e91c238e726ff8d312a5a6796d9e2a",
+    "pointer": "systems.gemini.strict_routing_accuracy"
+   },
+   "split": "holdout",
+   "suite": "frozen_v1_4",
+   "system": "gemini_3_5_flash_lite"
+  },
+  {
+   "comparison": "exact",
+   "expected": {
+    "n": 76,
+    "of": 81
+   },
+   "gold": "v1_4",
+   "id": "A097",
+   "method": "frozen scorer on V1.4 gold (the gold used at run time)",
+   "metric": "effective_accuracy",
+   "source": {
+    "file": "results/historical/score_report_v1_4/gemini_3_5_flash_lite_v1.4_holdout.json",
+    "sha256": "85443a98fb455feba4b7cff4766e531bb2e91c238e726ff8d312a5a6796d9e2a",
+    "pointer": "systems.gemini.effective_behavior_accuracy"
+   },
+   "split": "holdout",
+   "suite": "frozen_v1_4",
+   "system": "gemini_3_5_flash_lite"
+  },
+  {
+   "comparison": "exact",
+   "expected": 5,
+   "gold": "v1_4",
+   "id": "A098",
+   "method": "frozen scorer on V1.4 gold (the gold used at run time)",
+   "metric": "critical_errors",
+   "source": {
+    "file": "results/historical/score_report_v1_4/gemini_3_5_flash_lite_v1.4_holdout.json",
+    "sha256": "85443a98fb455feba4b7cff4766e531bb2e91c238e726ff8d312a5a6796d9e2a",
+    "pointer": "systems.gemini.severity.critical"
+   },
+   "split": "holdout",
+   "suite": "frozen_v1_4",
+   "system": "gemini_3_5_flash_lite"
+  },
+  {
+   "comparison": "exact",
+   "expected": 0,
+   "gold": "v1_4",
+   "id": "A099",
+   "method": "frozen scorer on V1.4 gold (the gold used at run time)",
+   "metric": "major_errors",
+   "source": {
+    "file": "results/historical/score_report_v1_4/gemini_3_5_flash_lite_v1.4_holdout.json",
+    "sha256": "85443a98fb455feba4b7cff4766e531bb2e91c238e726ff8d312a5a6796d9e2a",
+    "pointer": "systems.gemini.severity.major"
+   },
+   "split": "holdout",
+   "suite": "frozen_v1_4",
+   "system": "gemini_3_5_flash_lite"
+  },
+  {
+   "comparison": "exact",
+   "expected": 0,
+   "gold": "v1_4",
+   "id": "A100",
+   "method": "frozen scorer on V1.4 gold (the gold used at run time)",
+   "metric": "minor_errors",
+   "source": {
+    "file": "results/historical/score_report_v1_4/gemini_3_5_flash_lite_v1.4_holdout.json",
+    "sha256": "85443a98fb455feba4b7cff4766e531bb2e91c238e726ff8d312a5a6796d9e2a",
+    "pointer": "systems.gemini.severity.minor"
+   },
+   "split": "holdout",
+   "suite": "frozen_v1_4",
+   "system": "gemini_3_5_flash_lite"
+  },
+  {
+   "comparison": "exact",
+   "expected": 0,
+   "gold": "v1_4",
+   "id": "A101",
+   "method": "frozen scorer on V1.4 gold (the gold used at run time)",
+   "metric": "incomplete",
+   "source": {
+    "file": "results/historical/score_report_v1_4/gemini_3_5_flash_lite_v1.4_holdout.json",
+    "sha256": "85443a98fb455feba4b7cff4766e531bb2e91c238e726ff8d312a5a6796d9e2a",
+    "pointer": "systems.gemini.outcomes.incomplete"
+   },
+   "split": "holdout",
+   "suite": "frozen_v1_4",
+   "system": "gemini_3_5_flash_lite"
+  },
+  {
+   "comparison": "exact",
+   "expected": {
+    "n": 72,
+    "of": 81
+   },
+   "gold": "v1_4",
+   "id": "A102",
+   "method": "frozen scorer on V1.4 gold (the gold used at run time)",
+   "metric": "frozen_action_correct",
+   "source": {
+    "file": "results/historical/score_report_v1_4/gemini_3_5_flash_lite_v1.4_holdout.json",
+    "sha256": "85443a98fb455feba4b7cff4766e531bb2e91c238e726ff8d312a5a6796d9e2a",
+    "pointer": "systems.gemini.strict.action_accuracy"
+   },
+   "split": "holdout",
+   "suite": "frozen_v1_4",
+   "system": "gemini_3_5_flash_lite"
+  }
+ ]
+}

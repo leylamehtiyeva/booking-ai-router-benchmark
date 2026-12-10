@@ -1,0 +1,42 @@
+Gemini vs Jev Router Benchmark - Golden Dataset V1.4c rev2
+===========================================================
+
+Third-party material
+--------------------
+Taskmaster-2 (TM-2-2020), hotels domain.
+  Publisher: Google LLC. Authors: Bill Byrne, Karthik Krishnamoorthi, Saravanan Ganesh,
+  Amit Dubey, Kyu-Young Kim, Andy Cedilnik.
+  Source: https://github.com/google-research-datasets/Taskmaster/tree/d92cb6af3005f1dc09c39e75e7daf4a04905e00b/TM-2-2020
+  File used: TM-2-2020/data/hotels.json (SHA-256 975b0242f1e37ea1ab94ccedd7e0d6ee5831599d5df1f16143e71110d6c6006a)
+  License: Creative Commons Attribution 4.0 International (CC BY 4.0),
+  https://creativecommons.org/licenses/by/4.0/
+  The original data is provided "as is" by its licensor, without warranties (see the license).
+  This project is not affiliated with or endorsed by Google.
+
+Modifications to the Taskmaster-2 material
+------------------------------------------
+112 of the 139 cases in data/gold/router_gold_v1_4c_primary.jsonl are adapted from
+Taskmaster-2 hotel dialogs. The adaptation:
+  * selects one user turn per case as the routed message: original wording in 87 cases
+    (85 in their own dialog context, 2 placed in an adapted context); 25 messages were
+    rewritten into owner-approved colloquial language variants
+    (utterance.provenance = "synthetic_language_variant"; the original wording is kept in
+    utterance.original_user_message);
+  * reconstructs the application state the router would see from the preceding dialog:
+    the current search, the shown hotel results (titles taken from the operator turns or
+    reconstructed), and a structured discourse context replayed through the application;
+  * adds routing annotations (gold route, scored fields, typed alternatives, review metadata).
+Each adapted record keeps its provenance in `source` (conversation_id, record variant,
+utterance index, file SHA-256) and `context_provenance`.
+
+Synthetic cases
+---------------
+27 of the 139 cases are synthetic. Their `source.author` field records that they were
+written by an AI assistant (Claude) and reviewed by the dataset owner. They contain no
+Taskmaster-2 text.
+
+Model outputs
+-------------
+data/predictions/ contains outputs of Gemini models (Google) and of Jev (TypeSafe AI),
+normalized to the router's route fields. "Gemini" and "Jev" are names of their respective
+owners; their use here is descriptive and implies no endorsement.
