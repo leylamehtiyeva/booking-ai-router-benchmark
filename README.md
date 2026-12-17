@@ -7,6 +7,10 @@ It lets you recompute those results offline and without API keys. It repeats the
 **calculations** on saved outputs; it cannot repeat the historical API calls. It does not
 rank the pipelines or recommend one of them.
 
+## Published write-up
+
+This benchmark is featured in Eventum.ai's [Jev Builds: Booking Assistant Routing](https://www.eventum.ai/jev-builds/booking-assistant-routing). The article covers the experimental architecture, evaluation results, and limitations.
+
 ## Original Project — Booking AI
 
 This benchmark is based on the conversation-routing component of Booking AI System, a
